@@ -94,6 +94,25 @@
     .booking-visitor-list { margin: 0; padding-left: 1.2rem; color: #1b4332; }
     .booking-visitor-list li + li { margin-top: 0.35rem; }
     .booking-receipt-image { display: block; max-width: 100%; max-height: 480px; margin-top: 0.5rem; object-fit: contain; }
+    .booking-feedback {
+      display: none;
+      margin: 1rem 1.25rem;
+      padding: 1rem;
+      border: 1px solid #dbe8df;
+      border-radius: 12px;
+      background: #f7fbf8;
+    }
+    .booking-feedback.open { display: block; }
+    .booking-feedback h4 { margin: 0 0 .25rem; color: #1b4332; }
+    .booking-feedback p { margin: 0 0 .75rem; color: #6b7280; font-size: .82rem; }
+    .feedback-stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: .2rem; margin-bottom: .75rem; }
+    .feedback-stars input { position: absolute; opacity: 0; pointer-events: none; }
+    .feedback-stars label { color: #cbd5d0; cursor: pointer; font-size: 1.65rem; line-height: 1; }
+    .feedback-stars label:hover,
+    .feedback-stars label:hover ~ label,
+    .feedback-stars input:checked ~ label { color: #f2b134; }
+    .booking-feedback textarea { width: 100%; box-sizing: border-box; min-height: 76px; resize: vertical; border: 1px solid #ccdcd1; border-radius: 8px; padding: .65rem; font: inherit; }
+    .feedback-actions { display: flex; justify-content: flex-end; margin-top: .65rem; }
     .booking-modal-actions {
       display: none;
       justify-content: flex-end;
@@ -145,6 +164,7 @@
         <a href="sales-monitoring.html"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Sales Monitoring</a>
         <a href="revenue-report.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>Revenue Report</a>
         <a class="active" href="online-booking.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Online Booking</a>
+          <a href="feedback-ratings.html">Feedback &amp; Ratings</a>
         <a href="walk-in-transaction.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Walk-In Transaction</a>
         <a href="transaction-history.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Transaction History</a>
         <a href="system-configuration.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="m4.22 4.22 1.42 1.42"/><path d="m18.36 18.36 1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="m4.22 19.78 1.42-1.42"/><path d="m18.36 5.64 1.42-1.42"/></svg>System Configuration</a>
@@ -199,7 +219,7 @@
             <label for="searchBooking">Search Booking</label>
             <input id="searchBooking" type="search" placeholder="ID, name, or contact..." />
           </div>
-          <div class="filter-field date-range-field" data-date-range data-default="month">
+          <div class="filter-field date-range-field" data-date-range data-default="day">
             <label>Date Range</label>
             <div class="date-range">
               <select data-preset-select aria-label="Date range">
@@ -267,6 +287,19 @@
         <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close">&times;</button>
       </div>
       <div class="booking-modal-body" id="bookingDetailBody"></div>
+      <form class="booking-feedback" id="bookingFeedbackForm">
+        <h4>Customer Feedback</h4>
+        <p>Record the customer's rating for this completed booking.</p>
+        <div class="feedback-stars" role="radiogroup" aria-label="Rating from one to five stars">
+          <input id="feedbackStar5" type="radio" name="feedbackRating" value="5" required /><label for="feedbackStar5" title="5 stars">★</label>
+          <input id="feedbackStar4" type="radio" name="feedbackRating" value="4" /><label for="feedbackStar4" title="4 stars">★</label>
+          <input id="feedbackStar3" type="radio" name="feedbackRating" value="3" /><label for="feedbackStar3" title="3 stars">★</label>
+          <input id="feedbackStar2" type="radio" name="feedbackRating" value="2" /><label for="feedbackStar2" title="2 stars">★</label>
+          <input id="feedbackStar1" type="radio" name="feedbackRating" value="1" /><label for="feedbackStar1" title="1 star">★</label>
+        </div>
+        <textarea id="feedbackComment" maxlength="1000" placeholder="Write a comment (optional)"></textarea>
+        <div class="feedback-actions"><button type="submit" class="btn btn-primary">Save Feedback</button></div>
+      </form>
       <div class="booking-modal-actions" id="bookingModalActions">
         <button type="button" class="booking-action-btn reject" id="rejectBookingBtn">Reject</button>
         <button type="button" class="booking-action-btn release" id="releaseBookingBtn">Release Cottage</button>
@@ -284,6 +317,8 @@
     const headerSearch = document.querySelector(".top-actions .search-group input[type='search']");
     const bookingModal = document.getElementById("bookingModal");
     const bookingDetailBody = document.getElementById("bookingDetailBody");
+    const bookingFeedbackForm = document.getElementById("bookingFeedbackForm");
+    const feedbackComment = document.getElementById("feedbackComment");
     const closeBookingModal = document.getElementById("closeBookingModal");
     const bookingModalActions = document.getElementById("bookingModalActions");
     const acceptBookingBtn = document.getElementById("acceptBookingBtn");
@@ -407,12 +442,23 @@
       const currentStatus = String(booking.status || "").toLowerCase();
       const isPending = currentStatus === "pending";
       const isConfirmed = currentStatus === "confirmed" || currentStatus === "approved";
+      bookingFeedbackForm.classList.toggle("open", currentStatus === "completed");
+      bookingFeedbackForm.dataset.bookingId = booking.id;
+      bookingFeedbackForm.reset();
       bookingModalActions.classList.toggle("open", isPending || isConfirmed);
       acceptBookingBtn.hidden = !isPending;
       rejectBookingBtn.hidden = !isPending;
       releaseBookingBtn.hidden = !isConfirmed;
       bookingModal.classList.add("open");
       bookingModal.setAttribute("aria-hidden", "false");
+      if (currentStatus === "completed") {
+        MaslogDB.getBookingFeedback(booking.id).then((feedback) => {
+          if (selectedBooking !== booking || !feedback) return;
+          const rating = bookingFeedbackForm.querySelector(`input[value="${feedback.rating}"]`);
+          if (rating) rating.checked = true;
+          feedbackComment.value = feedback.comment || "";
+        }).catch(() => {});
+      }
       try {
         const details = await MaslogDB.getAdminBookingDetails(booking.id);
         if (selectedBooking !== booking || !visitorCell.isConnected) return;
@@ -458,7 +504,6 @@
       try {
         await MaslogDB.updateBookingStatus(selectedBooking.id, status);
         adminBookings = await MaslogDB.listAdminBookings();
-        updateBookingStats(adminBookings);
         renderBookings();
         window.dispatchEvent(new Event("maslog:booking-status-changed"));
         closeDetails();
@@ -485,6 +530,7 @@
         const matchesStatus = wantedStatus === "all status" || String(b.status).toLowerCase() === wantedStatus;
         return matchesText && matchesStatus && isInActiveRange(b);
       });
+      updateBookingStats(filtered);
 
       if (!filtered.length) {
         bookingBody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#6b7280;padding:1.2rem;">No online bookings found in the database</td></tr>';
@@ -532,6 +578,23 @@
         changeSelectedBookingStatus("completed");
       }
     });
+    bookingFeedbackForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const bookingId = bookingFeedbackForm.dataset.bookingId;
+      const rating = bookingFeedbackForm.querySelector("input[name='feedbackRating']:checked")?.value;
+      const button = bookingFeedbackForm.querySelector("[type='submit']");
+      if (!bookingId || !rating || button.disabled) return;
+      button.disabled = true;
+      try {
+        await MaslogDB.saveBookingFeedback(bookingId, rating, feedbackComment.value);
+        button.textContent = "Feedback Saved";
+      } catch (error) {
+        alert(error.message || "Could not save feedback");
+      } finally {
+        button.disabled = false;
+        setTimeout(() => { button.textContent = "Save Feedback"; }, 1500);
+      }
+    });
     closeBookingModal.addEventListener("click", closeDetails);
     bookingModal.addEventListener("click", (e) => {
       if (e.target === bookingModal) closeDetails();
@@ -543,7 +606,6 @@
     (async function initBookingMonitor() {
       try {
         adminBookings = await MaslogDB.listAdminBookings();
-        updateBookingStats(adminBookings);
         renderBookings();
       } catch (err) {
         bookingBody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#b42318;padding:1.2rem;">${err.message || "Failed to load online bookings"}</td></tr>`;

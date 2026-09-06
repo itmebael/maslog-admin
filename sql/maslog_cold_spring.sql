@@ -455,6 +455,24 @@ CREATE INDEX IF NOT EXISTS idx_book_client ON bookings(client_user_id);
 CREATE INDEX IF NOT EXISTS idx_book_date   ON bookings(booking_date);
 CREATE INDEX IF NOT EXISTS idx_book_status ON bookings(booking_status);
 
+-- Customer feedback: one rating and comment per completed booking.
+CREATE TABLE IF NOT EXISTS booking_feedback (
+  id              BIGSERIAL PRIMARY KEY,
+  booking_id      BIGINT NOT NULL UNIQUE REFERENCES bookings(id) ON DELETE CASCADE,
+  client_user_id  BIGINT NULL REFERENCES users(id) ON DELETE SET NULL,
+  rating          SMALLINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  comment         TEXT NULL,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at      TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_booking_feedback_client ON booking_feedback(client_user_id);
+
+DROP TRIGGER IF EXISTS trg_booking_feedback_updated ON booking_feedback;
+CREATE TRIGGER trg_booking_feedback_updated
+  BEFORE UPDATE ON booking_feedback
+  FOR EACH ROW EXECUTE PROCEDURE set_updated_at();
+
 DROP TRIGGER IF EXISTS trg_bookings_updated ON bookings;
 CREATE TRIGGER trg_bookings_updated
   BEFORE UPDATE ON bookings

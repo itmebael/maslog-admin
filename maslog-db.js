@@ -921,11 +921,11 @@
       if (!pics.length) return;
       const rows = pics.map((photo, i) => ({
         property_id: Number(propertyId),
-        photo_path: saveLocalAsset("staff_property_photo", propertyId, i + 1, photo),
+        photo_path: photo,
         sort_order: i + 1,
       }));
       const { error } = await sb().from("staff_property_photos").insert(rows);
-      if (error) console.warn("Unable to save staff property photos", error);
+      if (error) throw error;
     }
 
     if (item.id && !String(item.id).startsWith("p")) {
@@ -974,7 +974,7 @@
       fee_per_hour: p.perHour,
       fee_per_day: p.perDay,
       description: p.description,
-      logo_path: saveLocalAsset("partnership_logo", p.id || "new", 1, p.logo),
+      logo_path: p.logo || "logo.png",
       is_available: p.available !== false,
       updated_at: new Date().toISOString(),
     };
@@ -1338,6 +1338,78 @@
       receipt: resolveLocalDoc(data.receipt_path),
       hasReceipt: !!data.receipt_path,
     };
+  };
+
+  db.getBookingFeedback = async function (bookingId) {
+    const { data, error } = await sb()
+      .from("booking_feedback")
+      .select("id, booking_id, client_user_id, rating, comment, created_at, updated_at")
+      .eq("booking_id", bookingId)
+      .maybeSingle();
+    if (error) throw error;
+    return data || null;
+  };
+
+  db.saveBookingFeedback = async function (bookingId, rating, comment) {
+    const numericRating = Number(rating);
+    if (!Number.isInteger(numericRating) || numericRating < 1 || numericRating > 5) {
+      throw new Error("Choose a rating from 1 to 5 stars.");
+    }
+    const { data: booking, error: bookingError } = await sb()
+      .from("bookings")
+      .select("id, client_user_id, booking_status")
+      .eq("id", bookingId)
+      .single();
+    if (bookingError) throw bookingError;
+    if (!booking || !["completed"].includes(String(booking.booking_status).toLowerCase())) {
+      throw new Error("Feedback is available after the booking is completed.");
+    }
+    const { data, error } = await sb()
+      .from("booking_feedback")
+      .upsert({
+        booking_id: booking.id,
+        client_user_id: booking.client_user_id,
+        rating: numericRating,
+        comment: String(comment || "").trim() || null,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: "booking_id" })
+      .select("id, booking_id, client_user_id, rating, comment, created_at, updated_at")
+      .single();
+    if (error) throw error;
+    return data;
+  };
+
+  db.listAdminFeedback = async function () {
+    const { data, error } = await sb()
+      .from("booking_feedback")
+      .select("id, booking_id, client_user_id, rating, comment, created_at, updated_at, bookings(booking_code, booking_date, property_name)")
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+
+    const userIds = [...new Set((data || []).map((row) => row.client_user_id).filter(Boolean))];
+    let usersById = {};
+    if (userIds.length) {
+      const { data: users, error: userError } = await sb()
+        .from("users")
+        .select("id, full_name, email")
+        .in("id", userIds);
+      if (userError) throw userError;
+      usersById = Object.fromEntries((users || []).map((user) => [String(user.id), user]));
+    }
+
+    return (data || []).map((row) => ({
+      id: row.id,
+      bookingId: row.booking_id,
+      bookingCode: row.bookings?.booking_code || "",
+      bookingDate: row.bookings?.booking_date || "",
+      propertyName: row.bookings?.property_name || "Entrance Fee Only",
+      customer: usersById[String(row.client_user_id)]?.full_name || "Customer",
+      email: usersById[String(row.client_user_id)]?.email || "",
+      rating: Number(row.rating),
+      comment: row.comment || "",
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    }));
   };
 
   db.countPendingBookings = async function () {

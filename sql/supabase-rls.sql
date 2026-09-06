@@ -13,7 +13,7 @@ BEGIN
     'property_types','staff_properties','staff_property_photos','partnership_fees',
     'gcash_settings','booking_settings','unavailable_dates','bookings',
     'booking_line_items','booking_guest_details','walk_in_transactions','walk_in_items','receipts',
-    'qr_verifications','notifications','daily_sales_summary','audit_logs'
+    'qr_verifications','notifications','daily_sales_summary','audit_logs','booking_feedback'
   ]
   LOOP
     EXECUTE format('ALTER TABLE IF EXISTS %I ENABLE ROW LEVEL SECURITY', t);
