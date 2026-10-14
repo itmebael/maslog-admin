@@ -33,7 +33,8 @@ BEGIN
  UPDATE booking_settings SET
   entrance_adult=(SELECT amount FROM admin_entrance_fees WHERE fee_key='adult'),
   entrance_child=(SELECT amount FROM admin_entrance_fees WHERE fee_key='child'),
-  entrance_senior=(SELECT amount FROM admin_entrance_fees WHERE fee_key='senior');
+  entrance_senior=(SELECT amount FROM admin_entrance_fees WHERE fee_key='senior')
+ WHERE id IS NOT NULL;
  RETURN NULL;
 END $$;
 DROP TRIGGER IF EXISTS shared_entrance_fees_sync ON public.admin_entrance_fees;

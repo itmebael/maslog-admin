@@ -491,6 +491,7 @@ html:not(.portal-nav-ready) .profile {
   gap: 1rem;
 }
 
+.stats-row.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .stats-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
 .stats-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
 
@@ -905,6 +906,7 @@ tr:last-child td { border-bottom: none; }
 }
 
 @media (max-width: 560px) {
+  .stats-row.cols-2,
   .stats-row.cols-4,
   .stats-row.cols-3 { grid-template-columns: 1fr; }
   .nav { grid-template-columns: 1fr; }

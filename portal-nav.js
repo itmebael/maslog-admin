@@ -5,7 +5,7 @@
   const page = (location.pathname.split("/").pop() || "").toLowerCase();
   function getSavedSession() {
     try {
-      return JSON.parse(localStorage.getItem("maslog_session_v2") || "null");
+      return window.MaslogConfig?.getSession() || null;
     } catch {
       return null;
     }
@@ -22,6 +22,14 @@
       }
       localStorage.setItem("portal", "admin");
       refreshPendingBookingBadge();
+      const nav = document.querySelector(".sidebar .nav");
+      if (nav && !nav.querySelector('a[href="system-logs.html"]')) {
+        const link = document.createElement("a");
+        link.href = "system-logs.html";
+        link.innerHTML = '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg>System Logs';
+        if (page === "system-logs.html") link.className = "active";
+        nav.appendChild(link);
+      }
       setupMobileMenu();
     } finally {
       if (!redirecting) document.documentElement.classList.add("portal-nav-ready");
@@ -59,6 +67,8 @@
     toggle.className = "mobile-menu-toggle";
     toggle.setAttribute("aria-label", "Open menu");
     toggle.setAttribute("aria-expanded", "false");
+    if (!sidebar.id) sidebar.id = "admin-sidebar";
+    toggle.setAttribute("aria-controls", sidebar.id);
     toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
 
     const backdrop = document.createElement("div");
@@ -89,6 +99,7 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeMenu();
     });
+    window.matchMedia("(max-width: 900px)").addEventListener("change", closeMenu);
   }
 
   function findOnlineBookingLink() {
@@ -134,4 +145,8 @@
     applyShell();
   }
   window.addEventListener("maslog:booking-status-changed", refreshPendingBookingBadge);
+  // Re-check pages restored from the back/forward cache after an explicit logout.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && getSavedSession()?.role !== "admin") location.replace("index.html");
+  });
 })();

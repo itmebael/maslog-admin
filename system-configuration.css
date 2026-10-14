@@ -1,0 +1,169 @@
+
+/* Scoped to System Configuration; shared portal pages retain their own layout. */
+.configuration-page { --config-ink: #233c32; --config-muted: #65746c; --config-line: #dfe6e1; }
+.configuration-page .main { background: #f5f7f6; }
+.configuration-page .shell .hero {
+  height: auto; min-height: 0; padding: 2rem 2rem 1.5rem;
+  background: #fff; border-bottom: 1px solid var(--config-line);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem;
+}
+.configuration-page .hero .page-title { min-width: 0; }
+.configuration-page .hero .page-title h2 { color: var(--config-ink); text-shadow: none; font-size: 1.75rem; font-weight: 600; }
+.configuration-page .hero .page-title p { color: var(--config-muted); text-shadow: none; line-height: 1.6; }
+.configuration-page .hero .profile { box-shadow: none; border: 1px solid var(--config-line); border-radius: 10px; padding: .5rem .8rem; }
+.configuration-page .hero .avatar-fallback { background: #e6eee9; color: #28513e; }
+.configuration-page .hero > .search-group { grid-column: 1 / -1; width: 100%; max-width: 460px; border: 1px solid var(--config-line); box-shadow: none; min-height: 44px; }
+.configuration-page .hero .btn-search { background: #244f3c; color: white; font-size: .75rem; letter-spacing: .04em; }
+.configuration-page .shell .main > .content { margin-top: 0; padding: 1.5rem 2rem 2.5rem; gap: 1.5rem; }
+.configuration-page .content > .card:first-child { padding: 0; background: transparent; box-shadow: none; border: 0; border-radius: 0; }
+.configuration-page .config-tabs { gap: 1.4rem; border-bottom: 1px solid var(--config-line); flex-wrap: wrap; }
+.configuration-page .config-tabs button { background: transparent; border: 0; border-bottom: 2px solid transparent; padding: .8rem .1rem; border-radius: 0; color: var(--config-muted); font-weight: 500; min-height: 44px; }
+.configuration-page .config-tabs button.active { color: #244f3c; border-bottom-color: #244f3c; font-weight: 600; }
+.configuration-page .card { background: white; border: 1px solid var(--config-line); border-radius: 12px; box-shadow: 0 2px 4px #213c2d04; }
+.configuration-page .resort-info-layout { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 1.25rem; align-items: start; }
+.configuration-page .config-panel { min-width: 0; }
+.configuration-page .settings-grid,
+.configuration-page .form-grid,
+.configuration-page .fees-layout,
+.configuration-page .pic-grid,
+.configuration-page .prop-list { min-width: 0; }
+.configuration-page .form-field,
+.configuration-page .card,
+.configuration-page .editor-card,
+.configuration-page .list-head > *,
+.configuration-page .toggle-row > span { min-width: 0; }
+.configuration-page .form-field input,
+.configuration-page .form-field select,
+.configuration-page .form-field textarea,
+.configuration-page #feeSearch { width: 100%; max-width: 100%; box-sizing: border-box; }
+.configuration-page textarea { overflow-wrap: anywhere; }
+.configuration-page .config-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.3rem; }
+.configuration-page .config-eyebrow { display: block; font-size: .67rem; letter-spacing: .12em; font-weight: 600; color: var(--config-muted); margin-bottom: .4rem; }
+.configuration-page .config-section-heading h3 { font-size: 1.4rem; font-weight: 600; color: var(--config-ink); }
+.configuration-page .config-section-heading p,
+.configuration-page .section-caption { margin-top: .35rem; font-size: .83rem; color: var(--config-muted); line-height: 1.6; }
+.configuration-page .config-timezone { font-size: .73rem; color: #355843; white-space: nowrap; padding: .55rem .8rem; background: #eaf2ed; border-radius: 30px; }
+.configuration-page .availability-toolbar { display: flex; align-items: flex-end; gap: .75rem; background: #f6f8f7; border: 1px solid #e8ede9; border-radius: 8px; padding: .85rem; }
+.configuration-page .availability-toolbar .form-field { flex: 1; min-width: 0; }
+.configuration-page .availability-note { font-size: .75rem; line-height: 1.6; color: var(--config-muted); margin-bottom: 1rem; }
+.configuration-page .availability-heading { display: block; font-size: .74rem; font-weight: 600; color: #355843; }
+.configuration-page .time-slot-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .4rem; }
+.configuration-page .time-slot { padding: .4rem .5rem; border: 1px solid #e0e9e3; border-radius: 5px; background: #f3f7f4; color: #345a44; font-size: .7rem; font-variant-numeric: tabular-nums; text-align: center; }
+.configuration-page .whole-day-status,
+.configuration-page .availability-state { display: block; font-size: .72rem; color: var(--config-muted); }
+.configuration-page .form-field label { font-size: .77rem; color: #42574b; font-weight: 500; }
+.configuration-page .form-field input,
+.configuration-page .form-field select,
+.configuration-page .form-field textarea { background: #fff; border-color: #d6dfd9; border-radius: 7px; min-height: 42px; color: #243a2e; }
+.configuration-page .form-field input:focus,
+.configuration-page .form-field select:focus,
+.configuration-page .form-field textarea:focus { border-color: #527e63; box-shadow: 0 0 0 3px #527e6315; }
+.configuration-page .btn { min-height: 42px; border-radius: 7px; font-size: .76rem; padding: .6rem .85rem; }
+.configuration-page .btn-primary { background: #244f3c; color: #fff; }
+.configuration-page .btn-primary:hover { background: #193e2d; }
+.configuration-page .btn-ghost { border: 1px solid #d6dfd9; background: white; color: #42574b; }
+.configuration-page .editor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-top: 1rem; }
+.configuration-page #propForm .editor-actions {
+  flex-direction: row;
+  gap: .75rem;
+  margin-top: .5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e3eee6;
+}
+.configuration-page #propForm .editor-actions .btn {
+  min-height: 44px;
+  justify-content: center;
+  padding: .65rem 1rem;
+}
+.configuration-page #btnDeleteProp {
+  margin-right: auto;
+  color: #b42318;
+  border-color: #f3c7c3;
+  background: #fff;
+}
+.configuration-page #btnDeleteProp:hover { background: #fff1f0; border-color: #e79a93; }
+.configuration-page #propForm .editor-actions .btn:focus-visible {
+  outline: 2px solid #397254;
+  outline-offset: 3px;
+}
+.configuration-page #propForm .editor-actions .btn:disabled { opacity: .6; cursor: not-allowed; }
+.configuration-page :is(button,
+a):focus-visible { outline: 2px solid #397254; outline-offset: 3px; }
+.configuration-page .availability-overview { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.configuration-page .whole-day-status { padding: .3rem .5rem; background: #f2f3f2; border-radius: 5px; }
+.configuration-page .whole-day-status.is-free { color: #286041; background: #eaf5ee; }
+.configuration-page .available-ranges { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+.configuration-page .available-range { font-size: .78rem; line-height: 1.6; color: #355843; padding: .25rem .55rem; border-left: 2px solid #78a78b; background: #f1f7f3; border-radius: 0 5px 5px 0; }
+.configuration-page .hourly-details { margin-top: .4rem; }
+.configuration-page .hourly-details summary { cursor: pointer; width: fit-content; padding: .75rem 0; font-size: .75rem; color: #466852; min-height: 44px; }
+.configuration-page .hourly-details summary:focus-visible { outline: 2px solid #397254; outline-offset: 2px; border-radius: 4px; }
+.configuration-page .availability-state { padding: .5rem 0; line-height: 1.6; }
+.configuration-page .availability-state.is-booked { color: #8c5a22; }
+.configuration-page .field-optional { color: var(--config-muted); font-weight: 400; }
+
+@media (max-width: 900px) {
+.configuration-page .shell .hero { padding: 4.5rem 1.25rem 1.25rem; grid-template-columns: minmax(0, 1fr); }
+.configuration-page .hero .top-actions { width: 100%; align-items: stretch; }
+.configuration-page .hero .profile { align-self: flex-start; }
+.configuration-page .hero > .search-group { max-width: none; }
+.configuration-page .shell .main > .content { padding: 1.25rem; }
+.configuration-page .config-tabs { gap: .3rem 1rem; }
+.configuration-page .config-tabs button { flex: 0 1 auto; }
+.configuration-page .resort-info-layout { grid-template-columns: minmax(0, 1fr); }
+.configuration-page .logo-box { justify-self: start; width: min(100%, 220px); }
+}
+@media (max-width: 540px) {
+.configuration-page .shell .hero { padding: 4.25rem 1rem 1rem; gap: .85rem; }
+.configuration-page .hero .page-title h2 { font-size: 1.45rem; }
+.configuration-page .hero .page-title p { font-size: .86rem; }
+.configuration-page .hero .profile { width: 100%; }
+.configuration-page .hero > .search-group { flex-wrap: wrap; overflow: visible; border-radius: 10px; }
+.configuration-page .hero .search-group .field { min-height: 44px; }
+.configuration-page .hero .btn-search { width: 100%; border-radius: 0 0 9px 9px; }
+.configuration-page .shell .main > .content { padding: 1rem; gap: 1rem; }
+.configuration-page .card { padding: 1rem; }
+.configuration-page .config-tabs { display: grid; grid-template-columns: minmax(0, 1fr); gap: .15rem; border-bottom: 0; }
+.configuration-page .config-tabs button { justify-content: flex-start; width: 100%; padding: .75rem; border: 1px solid var(--config-line); border-radius: 8px; text-align: left; }
+.configuration-page .config-tabs button.active { background: #eaf2ed; border-color: #bcd3c5; }
+.configuration-page .resort-info-layout,
+.configuration-page .settings-grid,
+.configuration-page .form-grid,
+.configuration-page .fees-layout { grid-template-columns: minmax(0, 1fr); }
+.configuration-page .form-field.span-2 { grid-column: auto; }
+.configuration-page .list-head { align-items: stretch; flex-direction: column; }
+.configuration-page .list-head .btn,
+.configuration-page #btnSaveEntrance,
+.configuration-page #btnNewProp,
+.configuration-page #feeSearch { width: 100%; justify-content: center; }
+.configuration-page .filter-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.configuration-page .filter-chips button { min-height: 40px; }
+.configuration-page .prop-list .prop-item { grid-template-columns: 56px minmax(0, 1fr); align-items: start; }
+.configuration-page .prop-list .prop-item .price { grid-column: 1 / -1; justify-self: stretch; white-space: normal; text-align: right; }
+.configuration-page .pic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.configuration-page .toggle-row { align-items: flex-start; }
+.configuration-page .editor-actions,
+.configuration-page #propForm .editor-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    align-items: stretch;
+  }
+.configuration-page .editor-actions .btn,
+.configuration-page #propForm .editor-actions .btn {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    justify-content: center;
+    margin-right: 0;
+    flex: none;
+  }
+.configuration-page .config-section-heading { align-items: flex-start; flex-direction: column; }
+.configuration-page .availability-toolbar { align-items: stretch; flex-direction: column; }
+.configuration-page .time-slot-list { grid-template-columns: minmax(0, 1fr); }
+.configuration-page .available-ranges { display: grid; grid-template-columns: minmax(0, 1fr); }
+.configuration-page .available-range { overflow-wrap: anywhere; }
+}

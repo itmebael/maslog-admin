@@ -32,6 +32,7 @@ async function check(fail) {
     currentTotals: () => ({ subtotal: 100, tax: 12, discount: 0, total: 112 }),
     receiptApprover: () => 'Staff', fmt: String,
     alert: message => alerts.push(message), refreshAvailability: async () => {},
+    loadWalkinHistory: async () => {},
     openReceiptPopup: () => previews++, MaslogDB: db,
     window: { MaslogDB: db, print: () => { assert.equal(context.currentReceiptSaved, true); prints++; } },
   };

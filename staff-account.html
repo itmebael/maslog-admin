@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css?v=7" />
-  <link rel="stylesheet" href="admin-extra.css?v=5" />
+  <link rel="stylesheet" href="admin-extra.css?v=7" />
   <script>try{const s=JSON.parse(localStorage.getItem("maslog_session_v2")||"null");localStorage.setItem("portal",s?.role==="staff"?"staff":"admin");}catch{localStorage.setItem("portal","admin");}</script>
-  <script src="portal-nav.js?v=2" defer></script>
-  <script src="admin-logout.js" defer></script>
+  <script src="portal-nav.js?v=9" defer></script>
+  <script src="admin-logout.js?v=5" defer></script>
   <style>
     .staff-modal-overlay {
       position: fixed;
@@ -65,19 +65,31 @@
     .staff-modal form {
       padding: 1.1rem 1.35rem 1.35rem;
     }
-    .password-field {
+    .staff-modal .form-field { min-width: 0; }
+    .staff-modal .form-field input { min-width: 0; width: 100%; }
+    @media (max-width: 640px) {
+      .staff-modal { max-height: 90dvh; }
+      .staff-modal .form-field input { font-size: 16px; }
+    }
+    .password-control {
       position: relative;
+      min-width: 0;
     }
     .password-field input {
       width: 100%;
       padding-right: 2.8rem;
+      min-height: 44px;
     }
+    .password-field input::-ms-reveal,
+    .password-field input::-ms-clear { display: none; }
     .password-toggle {
       position: absolute;
-      right: 0.45rem;
-      bottom: 0.35rem;
-      width: 2rem;
-      height: 2rem;
+      right: 0;
+      top: 0;
+      width: 44px;
+      height: 44px;
+      z-index: 1;
+      flex-shrink: 0;
       border: 0;
       border-radius: 50%;
       background: transparent;
@@ -140,7 +152,33 @@
     .performance-table th, .performance-table td { padding: 0.7rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.8rem; }
     .performance-table th { color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; }
     @media (max-width: 640px) { .performance-stats { grid-template-columns: 1fr; } .performance-custom.open { flex-wrap: wrap; } }
+    @media (max-width: 560px) {
+      .account-stats.stats-row.cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+      .account-stats .stat-card {
+        min-width: 0;
+        padding: 0.85rem;
+        border-radius: 20px;
+        gap: 0.4rem;
+      }
+      .account-stats .stat-card:first-child {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.65rem;
+        background: #eff9f2;
+      }
+      .account-stats .stat-card:nth-child(2) { background: #f7f1fc; }
+      .account-stats .stat-card:nth-child(3) { background: #eff6ff; }
+      .account-stats .stat-icon { margin-bottom: 0; }
+      .account-stats .label { font-size: 0.78rem; overflow-wrap: anywhere; }
+      .account-stats .value { font-size: 1.5rem; overflow-wrap: anywhere; }
+    }
   </style>
+  <link rel="stylesheet" href="admin-responsive.css?v=2" />
 </head>
 <body>
   <div class="shell">
@@ -157,14 +195,13 @@
       <p class="menu-label">Main Menu</p>
       <nav class="nav">
         <a href="admin-dashboard.html"><svg viewBox="0 0 24 24"><path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M2 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="M19.07 4.93l-1.41 1.41"/><path d="M20 12h2"/><path d="M12 20v2"/><path d="m16 16 3 3"/><path d="M12 13v5"/></svg>Dashboard</a>
-        <a class="active" href="staff-account.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Staff Account</a>
         <a href="user-management.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Management</a>
         <a href="sales-monitoring.html"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Sales Monitoring</a>
         <a href="revenue-report.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>Revenue Report</a>
         <a href="online-booking.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Online Booking</a>
         <a href="walk-in-transaction.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Walk-In Transaction</a>
         <a href="transaction-history.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Transaction History</a>
-        <a href="feedback-ratings.html">Feedback &amp; Ratings</a>
+        <a href="feedback-ratings.html"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4-5.6-3 1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg>Feedback &amp; Ratings</a>
         <a href="system-configuration.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="m4.22 4.22 1.42 1.42"/><path d="m18.36 18.36 1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="m4.22 19.78 1.42-1.42"/><path d="m18.36 5.64 1.42-1.42"/></svg>System Configuration</a>
         </nav>
       <a class="btn-logout" href="index.html"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log-Out</a>
@@ -177,6 +214,10 @@
           <p>Create, update, and manage cashier accounts.</p>
         </div>
         <div class="top-actions">
+          <div class="profile">
+            <div class="avatar-fallback">AD</div>
+            <div><strong>Admin</strong><span>Administrator</span></div>
+          </div>
           <form class="search-group" onsubmit="return false;">
             <div class="field">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -184,15 +225,11 @@
             </div>
             <button class="btn-search" type="submit">SEARCH</button>
           </form>
-          <div class="profile">
-            <div class="avatar-fallback">AB</div>
-            <div><strong>Arianne B.</strong><span>Administrator</span></div>
-          </div>
         </div>
       </header>
 
       <div class="content">
-        <section class="stats-row cols-3">
+        <section class="stats-row cols-3 account-stats">
           <article class="stat-card">
             <div class="stat-icon icon-green"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <p class="label">Total Accounts</p>
@@ -317,9 +354,17 @@
       <form id="staffForm">
         <input type="hidden" id="staffId" />
         <div class="form-grid">
+          <div class="form-field">
+            <label for="staffFirstName">First Name</label>
+            <input id="staffFirstName" type="text" maxlength="80" autocomplete="given-name" placeholder="e.g. Juan" pattern="[\p{L}\p{M} ]+" title="Use letters and spaces only" required />
+          </div>
+          <div class="form-field">
+            <label for="staffMiddleName">Middle Name (optional)</label>
+            <input id="staffMiddleName" type="text" maxlength="80" autocomplete="additional-name" placeholder="e.g. Santos" pattern="[\p{L}\p{M} ]+" title="Use letters and spaces only" />
+          </div>
           <div class="form-field span-2">
-            <label for="staffName">Full Name</label>
-            <input id="staffName" type="text" placeholder="e.g. Juan Dela Cruz" required />
+            <label for="staffLastName">Last Name</label>
+            <input id="staffLastName" type="text" maxlength="80" autocomplete="family-name" placeholder="e.g. Dela Cruz" pattern="[\p{L}\p{M} ]+" title="Use letters and spaces only" required />
           </div>
           <div class="form-field">
             <label for="staffEmail">Email</label>
@@ -327,7 +372,7 @@
           </div>
           <div class="form-field">
             <label for="staffPhone">Mobile Number</label>
-            <input id="staffPhone" type="tel" placeholder="+63 9XX XXX XXXX" />
+            <input id="staffPhone" type="tel" inputmode="numeric" placeholder="09XXXXXXXXX" minlength="11" maxlength="11" pattern="[0-9]{11}" title="Enter exactly 11 digits" required />
           </div>
           <div class="form-field">
             <label for="staffRole">Role</label>
@@ -345,17 +390,21 @@
           </div>
           <div class="form-field password-field" id="staffPasswordField">
             <label for="staffPassword">Password</label>
-            <input id="staffPassword" type="password" placeholder="Min. 6 characters" minlength="6" />
+            <div class="password-control">
+            <input id="staffPassword" type="password" placeholder="Exactly 6 characters" minlength="6" maxlength="6" autocomplete="new-password" />
             <button type="button" class="password-toggle" data-password-target="staffPassword" aria-label="Show password" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
             </button>
+            </div>
           </div>
           <div class="form-field password-field" id="staffConfirmField">
             <label for="staffConfirm">Confirm Password</label>
-            <input id="staffConfirm" type="password" placeholder="Re-enter password" />
+            <div class="password-control">
+            <input id="staffConfirm" type="password" placeholder="Re-enter password" minlength="6" maxlength="6" autocomplete="new-password" />
             <button type="button" class="password-toggle" data-password-target="staffConfirm" aria-label="Show confirm password" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
             </button>
+            </div>
             <span class="password-match-error">Passwords do not match.</span>
           </div>
         </div>
@@ -370,8 +419,8 @@
   <div class="toast-staff" id="staffToast" role="status"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="maslog-db.js"></script>
+  <script src="supabase-config.js?v=2"></script>
+  <script src="maslog-db.js?v=6"></script>
 
   <script>
     const AVATAR_COLORS = ["#27ae60", "#9b59b6", "#3498db", "#e67e22", "#1abc9c", "#2980b9", "#8e44ad", "#16a085"];
@@ -379,10 +428,24 @@
     let staffList = [];
     let editingId = null;
     let performanceTransactions = [];
+    const currentUserId = String(MaslogConfig.getSession()?.userId || "");
 
     const staffPassword = document.getElementById("staffPassword");
     const staffConfirm = document.getElementById("staffConfirm");
     const staffConfirmField = document.getElementById("staffConfirmField");
+
+    function capitalizeNameStart(value) {
+      return value.replace(/^(\s*)(\p{L})/u, (_, spaces, letter) => spaces + letter.toUpperCase());
+    }
+
+    ["staffFirstName", "staffMiddleName", "staffLastName"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", (event) => {
+        event.target.value = capitalizeNameStart(event.target.value.replace(/[^\p{L}\p{M} ]/gu, ""));
+      });
+    });
+    document.getElementById("staffPhone").addEventListener("input", (event) => {
+      event.target.value = event.target.value.replace(/\D/g, "").slice(0, 11);
+    });
 
     document.querySelectorAll(".password-toggle").forEach((toggle) => {
       toggle.addEventListener("click", () => {
@@ -395,6 +458,9 @@
     });
 
     function updatePasswordMatch() {
+      staffPassword.value = staffPassword.value.slice(0, 6);
+      staffConfirm.value = staffConfirm.value.slice(0, 6);
+      staffConfirm.required = !editingId || Boolean(staffPassword.value);
       const mismatch = Boolean(staffConfirm.value) && staffPassword.value !== staffConfirm.value;
       staffConfirmField.classList.toggle("mismatch", mismatch);
       staffConfirm.setCustomValidity(mismatch ? "Passwords do not match" : "");
@@ -444,6 +510,7 @@
         const color = AVATAR_COLORS[i % AVATAR_COLORS.length];
         const tag = roleTagClass(s.role);
         const statusCls = s.status === "Active" ? "active" : "inactive";
+        const isCurrentUser = String(s.id) === currentUserId;
         return `
             <tr data-role="${s.role}" data-status="${s.status}" data-id="${s.id}">
             <td><input class="checkbox" type="checkbox" /></td>
@@ -453,8 +520,8 @@
             <td>${formatDate(s.createdAt)}</td>
             <td><span class="status-dot ${statusCls}">${escapeHtml(s.status)}</span></td>
             <td><div class="actions">
-              <button class="edit" type="button" data-id="${s.id}" aria-label="Edit"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
-              <button class="archive" type="button" data-id="${s.id}" aria-label="Archive"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></button>
+              ${isCurrentUser ? '<span class="muted">Current account</span>' : `<button class="edit" type="button" data-id="${s.id}" aria-label="Edit"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+              <button class="archive" type="button" data-id="${s.id}" aria-label="Archive"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></button>`}
             </div></td>
           </tr>`;
       }).join("");
@@ -470,10 +537,16 @@
     }
 
     function openModal(editItem) {
+      if (editItem && String(editItem.id) === currentUserId) {
+        showToast("You cannot edit your own account here");
+        return;
+      }
       editingId = editItem?.id || null;
       document.getElementById("staffModalTitle").textContent = editingId ? "Edit Staff Account" : "Add Staff Account";
       document.getElementById("staffId").value = editingId || "";
-      document.getElementById("staffName").value = editItem?.name || "";
+      document.getElementById("staffFirstName").value = editItem?.firstName || "";
+      document.getElementById("staffMiddleName").value = editItem?.middleName || "";
+      document.getElementById("staffLastName").value = editItem?.lastName || "";
       document.getElementById("staffEmail").value = editItem?.email || "";
       document.getElementById("staffPhone").value = editItem?.phone || "";
       document.getElementById("staffRole").value = editItem?.role || "Staff";
@@ -482,6 +555,10 @@
       document.getElementById("staffConfirm").value = "";
       staffPassword.type = "password";
       staffConfirm.type = "password";
+      document.querySelectorAll(".password-toggle").forEach((toggle) => {
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.setAttribute("aria-label", toggle.dataset.passwordTarget === "staffPassword" ? "Show password" : "Show confirm password");
+      });
       staffConfirmField.classList.remove("mismatch");
       staffConfirm.setCustomValidity("");
       document.getElementById("staffPassword").required = !editingId;
@@ -512,6 +589,10 @@
     }
 
     async function archiveStaff(item) {
+      if (String(item.id) === currentUserId) {
+        showToast("You cannot archive your own account");
+        return;
+      }
       if (!confirm(`Archive ${item.name}? This keeps the staff member's sales records and only makes the account inactive.`)) return;
       try {
         await MaslogDB.archiveStaffAccount(item.id);
@@ -537,7 +618,9 @@
 
     document.getElementById("staffForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("staffName").value.trim();
+      const firstName = capitalizeNameStart(document.getElementById("staffFirstName").value.trim());
+      const middleName = capitalizeNameStart(document.getElementById("staffMiddleName").value.trim());
+      const lastName = capitalizeNameStart(document.getElementById("staffLastName").value.trim());
       const email = document.getElementById("staffEmail").value.trim().toLowerCase();
       const phone = document.getElementById("staffPhone").value.trim();
       const role = document.getElementById("staffRole").value;
@@ -545,15 +628,23 @@
       const password = document.getElementById("staffPassword").value;
       const confirm = document.getElementById("staffConfirm").value;
 
-      if (!name || !email) {
-        showToast("Name and email are required");
+      if (!firstName || !lastName || !email) {
+        showToast("First name, last name, and email are required");
         return;
       }
-      if (!editingId && (!password || password.length < 6)) {
-        showToast("Password must be at least 6 characters");
+      if ([firstName, lastName, ...(middleName ? [middleName] : [])].some((name) => !/^[\p{L}][\p{L}\p{M} ]*$/u.test(name))) {
+        showToast("Names must contain letters and spaces only");
         return;
       }
-      if (password && password !== confirm) {
+      if (!/^[0-9]{11}$/.test(phone)) {
+        showToast("Contact number must contain exactly 11 digits");
+        return;
+      }
+      if ((!editingId || password) && password.length !== 6) {
+        showToast("Password must be exactly 6 characters");
+        return;
+      }
+      if (password !== confirm) {
         showToast("Passwords do not match");
         return;
       }
@@ -565,7 +656,7 @@
       const saveBtn = document.getElementById("saveStaff");
       saveBtn.disabled = true;
       try {
-        await MaslogDB.saveStaffAccount({ name, email, phone, role, status, password }, editingId);
+        await MaslogDB.saveStaffAccount({ firstName, middleName, lastName, email, phone, role, status, password }, editingId);
         showToast(editingId ? "Staff account updated" : "Staff account added");
         await reloadStaffList();
         closeModal();
@@ -597,6 +688,28 @@
       return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
     }
 
+    function limitPerformanceDates() {
+      const today = dateInputValue(new Date());
+      ["performanceFrom", "performanceTo"].forEach((id) => {
+        const input = document.getElementById(id);
+        input.max = today;
+        if (input.value && input.value > today) input.value = today;
+      });
+      const from = document.getElementById("performanceFrom");
+      const to = document.getElementById("performanceTo");
+      from.max = to.value || today;
+      to.min = from.value || "";
+      const invalid = Boolean(from.value && to.value && from.value > to.value);
+      from.setCustomValidity(invalid ? "From date must be earlier than or equal to To date." : "");
+      to.setCustomValidity(invalid ? "To date must be later than or equal to From date." : "");
+      return !invalid;
+    }
+
+    limitPerformanceDates();
+    ["performanceFrom", "performanceTo"].forEach((id) => {
+      document.getElementById(id).addEventListener("focus", limitPerformanceDates);
+    });
+
     function performanceRange() {
       const period = document.getElementById("performancePeriod").value;
       const now = new Date();
@@ -612,6 +725,7 @@
         from = new Date(now.getFullYear(), 0, 1);
         to = new Date(now.getFullYear(), 11, 31);
       } else if (period === "custom") {
+        if (!limitPerformanceDates()) return null;
         from = new Date(`${document.getElementById("performanceFrom").value}T00:00:00`);
         to = new Date(`${document.getElementById("performanceTo").value}T23:59:59`);
       } else {
@@ -680,8 +794,13 @@
       }
       renderPerformance();
     });
-    document.getElementById("performanceFrom").addEventListener("change", renderPerformance);
-    document.getElementById("performanceTo").addEventListener("change", renderPerformance);
+    ["performanceFrom", "performanceTo"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", (event) => {
+        limitPerformanceDates();
+        event.target.reportValidity();
+        renderPerformance();
+      });
+    });
 
     (async function init() {
       try {

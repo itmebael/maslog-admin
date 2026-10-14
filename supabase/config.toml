@@ -1,0 +1,3 @@
+[functions.admin-documents]
+# This function checks its own opaque admin session, not a Supabase Auth JWT.
+verify_jwt = false

@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css?v=7" />
-  <link rel="stylesheet" href="admin-extra.css?v=5" />
+  <link rel="stylesheet" href="admin-extra.css?v=7" />
   <link rel="stylesheet" href="date-range.css?v=2" />
-  <script src="date-range.js?v=2" defer></script>
+  <script src="date-range.js?v=6" defer></script>
   <style>
     .walk-layout {
       display: grid;
@@ -199,11 +199,6 @@
 
     .cottage-card.is-busy { opacity: 0.72; }
 
-    .partnership-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
 
     .order-panel {
       background: var(--white);
@@ -592,8 +587,9 @@
       .side-receipt::backdrop { background: transparent; }
     }
   </style>
-  <script src="portal-nav.js?v=2" defer></script>
-  <script src="admin-logout.js" defer></script>
+  <script src="portal-nav.js?v=9" defer></script>
+  <script src="admin-logout.js?v=5" defer></script>
+  <link rel="stylesheet" href="admin-responsive.css?v=2" />
 </head>
 <body>
   <div class="shell">
@@ -610,14 +606,13 @@
       <p class="menu-label">Main Menu</p>
       <nav class="nav">
         <a href="admin-dashboard.html"><svg viewBox="0 0 24 24"><path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M2 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="M19.07 4.93l-1.41 1.41"/><path d="M20 12h2"/><path d="M12 20v2"/><path d="m16 16 3 3"/><path d="M12 13v5"/></svg>Dashboard</a>
-        <a href="staff-account.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Staff Account</a>
         <a href="user-management.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Management</a>
         <a href="sales-monitoring.html"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Sales Monitoring</a>
         <a href="revenue-report.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>Revenue Report</a>
         <a href="online-booking.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Online Booking</a>
         <a class="active" href="walk-in-transaction.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Walk-In Transaction</a>
         <a href="transaction-history.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Transaction History</a>
-        <a href="feedback-ratings.html">Feedback &amp; Ratings</a>
+        <a href="feedback-ratings.html"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4-5.6-3 1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg>Feedback &amp; Ratings</a>
         <a href="system-configuration.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="m4.22 4.22 1.42 1.42"/><path d="m18.36 18.36 1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="m4.22 19.78 1.42-1.42"/><path d="m18.36 5.64 1.42-1.42"/></svg>System Configuration</a>
         </nav>
       <a class="btn-logout" href="index.html"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log-Out</a>
@@ -630,6 +625,11 @@
           <p id="liveStamp">Tuesday, June 10, 2025 • 10:42 AM</p>
         </div>
         <div class="top-actions">
+          <div class="profile">
+            <div class="avatar-fallback" aria-hidden="true">AD</div>
+            <div><strong>Admin</strong><span>Administrator</span></div>
+          </div>
+        </div>
           <form class="search-group" onsubmit="return false;">
             <div class="field">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -637,11 +637,6 @@
             </div>
             <button class="btn-search" type="submit">SEARCH</button>
           </form>
-          <div class="profile">
-            <div class="avatar-fallback">NF</div>
-            <div><strong>Neneth Fabilla</strong><span>Staff</span></div>
-          </div>
-        </div>
       </header>
 
       <div class="content">
@@ -697,7 +692,6 @@
                 <option>Void</option>
               </select>
             </div>
-            <button type="submit" class="btn btn-primary">Filter</button>
           </form>
 
           <section class="card">
@@ -745,11 +739,6 @@
               <div class="cottage-grid" id="cottageGrid"></div>
             </section>
 
-            <section class="card">
-              <h3>Partnership</h3>
-              <p style="font-size:0.78rem;color:var(--text-muted);margin:-0.35rem 0 0.75rem;">Rates from Staff Online Booking Setup</p>
-              <div class="partnership-grid" id="partnershipGrid"></div>
-            </section>
           </div>
 
           <aside class="order-panel">
@@ -807,37 +796,11 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="maslog-db.js"></script>
+  <script src="supabase-config.js?v=2"></script>
+  <script src="maslog-db.js?v=10"></script>
   <script>
-    const STAFF_FEES_KEY = "maslog_staff_fees_v1";
-    const defaultFees = {
-      entrance: null,
-      cottages: [],
-      partnership: {
-        name: "Vendor Stall Partnership",
-        perHour: 150,
-        perDay: 1200,
-        description: "Open stall space near the spring entrance. Includes 1 table and access to power outlet.",
-        available: true,
-      },
-    };
-
-    function loadLocalPartnership() {
-      try {
-        const raw = localStorage.getItem(STAFF_FEES_KEY);
-        if (!raw) return { ...defaultFees.partnership };
-        const parsed = JSON.parse(raw);
-        return { ...defaultFees.partnership, ...(parsed.partnership || {}) };
-      } catch {
-        return { ...defaultFees.partnership };
-      }
-    }
-
     const adminFees = { entrance: null, cottages: [] };
     let propertyRentals = adminFees.cottages;
-    let partnership = loadLocalPartnership();
-    let partnerships = [partnership];
     const walkinHistoryBody = document.getElementById("walkinHistoryBody");
     const walkinSearch = document.getElementById("walkinSearch");
     const walkinStatus = document.getElementById("walkinStatus");
@@ -926,6 +889,10 @@
     walkinStatus.addEventListener("change", renderWalkinHistory);
     document.querySelector(".walkin-monitor [data-date-range]")?.addEventListener("daterangechange", renderWalkinHistory);
     loadWalkinHistory();
+    document.getElementById("walkinFilters").addEventListener("submit", (event) => {
+      event.preventDefault();
+      renderWalkinHistory();
+    });
 
     let availability = [];
     let availabilityReady = false;
@@ -947,7 +914,7 @@
         if (background === true && availabilityReady && JSON.stringify(rows) === JSON.stringify(availability)) return;
         availability = rows;
         availabilityReady = true;
-        document.getElementById("availabilityMessage").textContent = "Availability for " + day + ". Hourly times use Philippine local time.";
+        document.getElementById("availabilityMessage").textContent = "Availability for " + day + ". Property rentals reserve the whole day.";
       } catch (error) {
         if (request !== availabilityRequest || day !== rentalDate.value) return;
         availabilityReady = false;
@@ -981,8 +948,7 @@
       if (!availabilityReady || !["staff", "admin"].includes(MaslogConfig.getSession()?.role)) return;
       document.getElementById(containerId).querySelectorAll(".cottage-card").forEach((card) => {
         availability.filter((row) => row.key === type + ":" + card.dataset.id).forEach((reservation) => {
-          const time = `${String(reservation.start).padStart(2, "0")}:00–${String(reservation.end).padStart(2, "0")}:00`;
-          card.append(createReleaseButton(reservation, type === "partnership" ? "Release " + time : "Release property"));
+          card.append(createReleaseButton(reservation, "Release property"));
         });
       });
     }
@@ -995,7 +961,7 @@
       if (!onlineReservations.length) { container.textContent = "No online reserved rentals for this date."; return; }
       onlineReservations.forEach((reservation) => {
         const [type, id] = reservation.key.split(":");
-        const resource = (type === "property" ? propertyRentals : partnerships).find((row) => String(row.id) === id);
+        const resource = propertyRentals.find((row) => String(row.id) === id);
         const row = document.createElement("div");
         row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.75rem";
         const label = document.createElement("span");
@@ -1060,46 +1026,12 @@
 
       if (!propertyRentals.length) {
         document.getElementById("cottageGrid").innerHTML =
-          '<p style="font-size:0.85rem;color:var(--text-muted);padding:0.4rem 0;">No rental properties found. Add cottage, chair, or tent in Staff Fees Edit.</p>';
+          '<p style="font-size:0.85rem;color:var(--text-muted);padding:0.4rem 0;">No rental properties found. Add cottages, chairs, or tents in System Configuration.</p>';
       }
 
       addCardReleaseButtons("cottageGrid", "property");
-      renderPartnership();
       bindCatalogEvents();
       applyCatalogSearch();
-    }
-
-    function renderPartnership() {
-      const occupied = availability.concat(cart.filter((item) => item.partnershipId).map((item) => ({ key: "partnership:" + item.partnershipId, start: item.startHour, end: item.startHour + item.durationHours })));
-      const rows = partnerships && partnerships.length ? partnerships : [partnership || defaultFees.partnership];
-      const items = rows
-        .flatMap((p) => {
-          const disabled = !availabilityReady || p.available === false;
-          return [
-            { id: p.id, rate: "hour", name: `${p.name} - Hourly`, price: p.perHour, desc: p.description || "Partnership hourly rate", disabled },
-            { id: p.id, rate: "day", name: `${p.name} - Daily`, price: p.perDay, desc: p.description || "Partnership daily rate", disabled },
-          ];
-        })
-        .filter((item) => Number(item.price) > 0)
-        .map((item) => ({ ...item, disabled: item.disabled || !MaslogDB.availableStartHours(occupied, "partnership:" + item.id, item.rate === "day" ? 24 : 1).length }));
-
-      document.getElementById("partnershipGrid").innerHTML = items.length
-        ? items.map((item) => `
-            <article class="cottage-card${item.disabled ? " is-busy" : ""}" data-id="${item.id}" data-rate="${item.rate}" data-name="${item.name}" data-price="${item.price}">
-              <span class="status ${item.disabled ? "occupied" : "available"}">${item.disabled ? "Unavailable" : "Available"}</span>
-              <strong>${item.name}</strong>
-              <p class="meta">${item.desc}</p>
-              <p class="price">${money(item.price)}</p>
-              ${item.rate === "hour" && !item.disabled ? `<label>Available start hour <select class="slot-start">${MaslogDB.availableStartHours(occupied, "partnership:" + item.id, 1).map((hour) => `<option value="${hour}">${String(hour).padStart(2,"0")}:00</option>`).join("")}</select></label><label>Hours <input class="slot-duration" type="number" min="1" max="24" value="1"></label><p>Only consecutive free hours can be reserved.</p>` : ""}
-              ${
-                item.disabled
-                  ? '<button type="button" class="btn btn-ghost" disabled>Unavailable</button>'
-                  : '<button type="button" class="btn btn-primary add-partnership">+ Add</button>'
-              }
-            </article>
-          `).join("")
-        : '<p style="font-size:0.85rem;color:var(--text-muted);padding:0.4rem 0;">No partnership rate configured.</p>';
-      addCardReleaseButtons("partnershipGrid", "partnership");
     }
 
     function applyCatalogSearch() {
@@ -1140,24 +1072,11 @@
 
     function updateSelectedCards() {
       document.querySelectorAll(".cottage-card").forEach((card) => {
-        const selected = cart.some((item) => card.dataset.rate
-          ? String(item.partnershipId) === card.dataset.id
-          : String(item.propertyId) === card.dataset.id);
+        const selected = cart.some((item) => String(item.propertyId) === card.dataset.id);
         card.classList.toggle("is-selected", selected);
-        const btn = card.querySelector(".add-cottage, .add-partnership");
+        const btn = card.querySelector(".add-cottage");
         if (btn) {
           let blocked = selected;
-          if (card.dataset.rate) {
-            const occupied = availability.concat(cart.filter((item) => item.partnershipId).map((item) => ({ key: "partnership:" + item.partnershipId, start: item.startHour, end: item.startHour + item.durationHours })));
-            const hours = MaslogDB.availableStartHours(occupied, "partnership:" + card.dataset.id, card.dataset.rate === "day" ? 24 : 1);
-            blocked = !hours.length;
-            const select = card.querySelector(".slot-start");
-            if (select && Array.from(select.options, (option) => Number(option.value)).join() !== hours.join()) {
-              const previous = Number(select.value);
-              select.replaceChildren(...hours.map((hour) => new Option(String(hour).padStart(2, "0") + ":00", String(hour))));
-              if (hours.includes(previous)) select.value = String(previous);
-            }
-          }
           btn.disabled = blocked;
           btn.textContent = blocked ? "Not available" : "+ Add";
           const status = card.querySelector(".status");
@@ -1213,24 +1132,7 @@
         });
       });
 
-      document.querySelectorAll(".add-partnership").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const card = btn.closest(".cottage-card");
-          const name = card.dataset.name;
-          if (cart.some((i) => i.name === name)) return;
-          const startHour = card.dataset.rate === "day" ? 0 : Number(card.querySelector(".slot-start").value);
-          const durationHours = card.dataset.rate === "day" ? 24 : Number(card.querySelector(".slot-duration").value);
-          const key = "partnership:" + card.dataset.id;
-          const occupied = availability.concat(cart.filter((item) => item.partnershipId).map((item) => ({ key: "partnership:" + item.partnershipId, start: item.startHour, end: item.startHour + item.durationHours })));
-          if (!MaslogDB.isResourceFree(occupied, key, startHour, durationHours)) {
-            alert("Those hours overlap another reservation or cart item. Choose consecutive available hours.");
-            return;
-          }
-          cart.push({ name: name + ` (${String(startHour).padStart(2,"0")}:00 - ${String(startHour + durationHours).padStart(2,"0")}:00)`, partnershipId: Number(card.dataset.id), startHour, durationHours, price: +card.dataset.price, qty: card.dataset.rate === "day" ? 1 : durationHours, type: "partnership" });
-          card.classList.add("is-selected");
-          renderCart();
-        });
-      });
+
     }
 
     document.querySelectorAll(".pay-methods button").forEach((btn) => {
@@ -1420,16 +1322,9 @@
             features: `${String(p.type || "property").toUpperCase()}${p.description ? " - " + p.description : ""}`,
             available: p.available !== false,
           }));
-        if (fees?.partnership) {
-          partnership = { ...partnership, ...fees.partnership };
-        }
-        partnerships = Array.isArray(fees?.partnerships) && fees.partnerships.length
-          ? fees.partnerships
-          : [partnership];
         await refreshAvailability();
       } catch (error) {
         document.getElementById("feeGrid").textContent = error.message || "Entrance fees could not be loaded. Please reload.";
-        renderPartnership();
       }
     })();
 

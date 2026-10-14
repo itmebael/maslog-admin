@@ -5,17 +5,19 @@ const context = {};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('maslog-db.js','utf8'), context);
 const db = context.MaslogDB;
-const rows = [ {key:'partnership:1',start:9,end:12}, {key:'property:2',start:0,end:24} ];
+// Capacity is covered separately; this test isolates resource availability.
+db.assertVisitorCapacity = async () => {};
+const rows = [ {key:'property:1',start:9,end:12}, {key:'property:2',start:0,end:24} ];
 assert.equal(db.isResourceFree(rows,'property:2'),false);
 assert.equal(db.isResourceFree(rows,'property:3'),true);
-assert.equal(db.isResourceFree(rows,'partnership:1',0,24),false);
-assert.equal(db.isResourceFree(rows,'partnership:1',8,2),false);
-assert.equal(db.isResourceFree(rows,'partnership:1',8,1),true);
-assert.equal(db.isResourceFree(rows,'partnership:1',12,2),true);
-assert.equal(db.isResourceFree(rows,'partnership:1',23,2),false);
-assert.equal(db.isResourceFree(rows,'partnership:1',12,1.5),false);
-assert.deepEqual(Array.from(db.availableStartHours([{key:'partnership:1',start:0,end:24}],'partnership:1',1)),[]);
-assert.ok(!db.availableStartHours(rows,'partnership:1',2).includes(8));
+assert.equal(db.isResourceFree(rows,'property:1',0,24),false);
+assert.equal(db.isResourceFree(rows,'property:1',8,2),false);
+assert.equal(db.isResourceFree(rows,'property:1',8,1),true);
+assert.equal(db.isResourceFree(rows,'property:1',12,2),true);
+assert.equal(db.isResourceFree(rows,'property:1',23,2),false);
+assert.equal(db.isResourceFree(rows,'property:1',12,1.5),false);
+assert.deepEqual(Array.from(db.availableStartHours([{key:'property:1',start:0,end:24}],'property:1',1)),[]);
+assert.ok(!db.availableStartHours(rows,'property:1',2).includes(8));
 console.log('PASS: daily blocks, overlapping hours, adjacent slots, duration limits and separate resources');
 
 (async () => {

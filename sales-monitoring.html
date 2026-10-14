@@ -8,12 +8,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css?v=7" />
-  <link rel="stylesheet" href="admin-extra.css?v=5" />
+  <link rel="stylesheet" href="admin-extra.css?v=7" />
   <link rel="stylesheet" href="date-range.css?v=2" />
   <script>try{const s=JSON.parse(localStorage.getItem("maslog_session_v2")||"null");localStorage.setItem("portal",s?.role==="staff"?"staff":"admin");}catch{localStorage.setItem("portal","admin");}</script>
-  <script src="portal-nav.js?v=2" defer></script>
-  <script src="admin-logout.js" defer></script>
-  <script src="date-range.js?v=2" defer></script>
+  <script src="portal-nav.js?v=9" defer></script>
+  <script src="admin-logout.js?v=5" defer></script>
+  <script src="date-range.js?v=7" defer></script>
+  <link rel="stylesheet" href="admin-responsive.css?v=2" />
 </head>
 <body>
   <div class="shell">
@@ -30,14 +31,13 @@
       <p class="menu-label">Main Menu</p>
       <nav class="nav">
         <a href="admin-dashboard.html"><svg viewBox="0 0 24 24"><path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M2 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="M19.07 4.93l-1.41 1.41"/><path d="M20 12h2"/><path d="M12 20v2"/><path d="m16 16 3 3"/><path d="M12 13v5"/></svg>Dashboard</a>
-        <a href="staff-account.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Staff Account</a>
         <a href="user-management.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Management</a>
         <a class="active" href="sales-monitoring.html"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Sales Monitoring</a>
         <a href="revenue-report.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>Revenue Report</a>
         <a href="online-booking.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Online Booking</a>
         <a href="walk-in-transaction.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Walk-In Transaction</a>
         <a href="transaction-history.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Transaction History</a>
-          <a href="feedback-ratings.html">Feedback &amp; Ratings</a>
+          <a href="feedback-ratings.html"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4-5.6-3 1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg>Feedback &amp; Ratings</a>
         <a href="system-configuration.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="m4.22 4.22 1.42 1.42"/><path d="m18.36 18.36 1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="m4.22 19.78 1.42-1.42"/><path d="m18.36 5.64 1.42-1.42"/></svg>System Configuration</a>
         </nav>
       <a class="btn-logout" href="index.html"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log-Out</a>
@@ -50,6 +50,11 @@
           <p>Track daily sales and transactions in real time.</p>
         </div>
         <div class="top-actions">
+          <div class="profile">
+            <div class="avatar-fallback">AD</div>
+            <div><strong>Admin</strong><span>Administrator</span></div>
+          </div>
+        </div>
           <form class="search-group" onsubmit="return false;">
             <div class="field">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -57,15 +62,10 @@
             </div>
             <button class="btn-search" type="submit">SEARCH</button>
           </form>
-          <div class="profile">
-            <div class="avatar-fallback">AB</div>
-            <div><strong>Arianne B.</strong><span>Administrator</span></div>
-          </div>
-        </div>
       </header>
 
       <div class="content">
-        <section class="stats-row cols-3">
+        <section class="stats-row cols-2">
           <article class="stat-card colored blue">
             <span class="today-badge">Today</span>
             <p class="label">Total Sales</p>
@@ -78,19 +78,14 @@
             <p class="value" id="salesCount">0</p>
             <p class="meta">All monitored records</p>
           </article>
-          <article class="stat-card colored teal">
-            <span class="today-badge">Today</span>
-            <p class="label">Walk-in</p>
-            <p class="value" id="walkInCount">0</p>
-            <p class="meta">Walk-in records</p>
-          </article>
         </section>
 
         <form class="filters" onsubmit="return false;">
-          <div class="filter-field date-range-field" data-date-range data-default="week">
+          <div class="filter-field date-range-field" data-date-range data-default="all">
             <label>Date Range</label>
             <div class="date-range">
               <select data-preset-select aria-label="Date range">
+                <option value="all">All time</option>
                 <option value="day">Day</option>
                 <option value="week">Week</option>
                 <option value="month">Month</option>
@@ -106,16 +101,12 @@
           </div>
           <div class="filter-field">
             <label for="staff">Staff</label>
-            <select id="staff"><option>All Staff</option></select>
+            <select id="staff"><option value="">All Staff</option></select>
           </div>
           <div class="filter-field">
             <label for="type">Type</label>
             <select id="type"><option>All Type</option><option>Online Booking</option><option>Walk-in</option></select>
           </div>
-          <button type="submit" class="btn btn-dark">
-            <svg viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
-            Apply Filter
-          </button>
         </form>
 
         <section class="card">
@@ -123,9 +114,10 @@
             <table>
               <thead>
                 <tr>
-                  <th>Date &amp; Time</th>
+                  <th>Booking / Transaction Date &amp; Time</th>
                   <th>Receipt ID</th>
                   <th>Customer</th>
+                  <th>Staff</th>
                   <th>Type</th>
                   <th>Amount</th>
                 </tr>
@@ -138,19 +130,33 @@
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="maslog-db.js"></script>
+  <script src="supabase-config.js?v=2"></script>
+  <script src="maslog-db.js?v=7"></script>
   <script>
     const salesBody = document.getElementById("salesBody");
     const salesType = document.getElementById("type");
     const salesSearch = document.querySelector('.search-group input[type="search"]');
     let salesRows = [];
+    let staffNames = new Map();
+
+    function escapeStaffName(value) {
+      return String(value || "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[char]));
+    }
     const staffFilter = document.getElementById("staff");
     staffFilter.addEventListener("change", renderSales);
-    staffFilter.closest("form").addEventListener("submit", (event) => { event.preventDefault(); renderSales(); });
+    document.querySelectorAll("form.filters, .top-actions form.search-group").forEach((form) => {
+      form.addEventListener("submit", (event) => { event.preventDefault(); renderSales(); });
+    });
 
     function money(n) {
       return MaslogDB.formatMoney ? MaslogDB.formatMoney(n) : "PHP " + Number(n || 0).toLocaleString("en-PH");
+    }
+
+    function shortReceiptId(value) {
+      const code = String(value || "");
+      return code.length > 12 ? code.slice(0, 10) + "…" : code;
     }
 
     function dateTimeLabel(value) {
@@ -207,9 +213,8 @@
     }
 
     function updateStats(list) {
-      document.getElementById("salesTotal").textContent = money(list.reduce((sum, row) => sum + Number(row.total || 0), 0));
+      document.getElementById("salesTotal").textContent = money(list.filter(MaslogDB.isRevenueTransaction).reduce((sum, row) => sum + Number(row.total || 0), 0));
       document.getElementById("salesCount").textContent = list.length;
-      document.getElementById("walkInCount").textContent = list.filter((row) => row.source === "Walk-in").length;
     }
 
     function renderSales() {
@@ -219,44 +224,59 @@
         const text = [row.code, row.customer, row.source, row.type, row.status].join(" ").toLowerCase();
         const matchesText = !q || text.includes(q);
         const matchesType = selectedType === "all type" || row.source.toLowerCase() === selectedType;
-        return matchesText && matchesType && (!staffFilter.value || String(row.staffUserId) === staffFilter.value) && isInActiveRange(row);
+        const matchesStaff = !staffFilter.value || (row.staffUserIds || [row.staffUserId]).some((id) => String(id) === staffFilter.value);
+        return matchesText && matchesType && matchesStaff && isInActiveRange(row);
       });
       updateStats(filtered);
 
       if (!filtered.length) {
-        salesBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:1.2rem;">No sales transactions found in the database</td></tr>';
+        const accountCount = salesRows.filter((row) => !staffFilter.value ||
+          (row.staffUserIds || [row.staffUserId]).some((id) => String(id) === staffFilter.value)).length;
+        const message = accountCount
+          ? `${accountCount} transactions are recorded for this selection, but none match the current filters. Choose All time, All Type, and clear the search to see them.`
+          : "No transactions are recorded against this account ID. Accounts with similar names have separate histories.";
+        salesBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#6b7280;padding:1.2rem;">${message}</td></tr>`;
         return;
       }
 
       salesBody.innerHTML = filtered.map((row) => `
         <tr data-date="${dateKey(row.date)}">
           <td>${dateTimeLabel(row.date)}</td>
-          <td><span class="link-id">${row.code || ""}</span></td>
+          <td><span class="link-id" title="${row.code || ""}" aria-label="Receipt ID ${row.code || ""}">${shortReceiptId(row.code)}</span></td>
           <td>${row.customer || ""}</td>
+          <td>${escapeStaffName(staffNames.get(String(row.staffUserId)) || row.staffName || "Unassigned")}</td>
           <td><span class="tag ${tagClass(row.source, row.status)}">${row.source}</span></td>
           <td>${money(row.total)}</td>
         </tr>
       `).join("");
     }
 
-    salesSearch.addEventListener("input", renderSales);
-    salesType.addEventListener("change", renderSales);
-    document.querySelector("[data-date-range]")?.addEventListener("daterangechange", renderSales);
 
     async function initSalesMonitor() {
       try {
-        salesRows = (await MaslogDB.listAdminTransactions()).filter(MaslogDB.isRevenueTransaction);
+        const transactions = await MaslogDB.listAdminTransactions();
+        const staff = await MaslogDB.listTransactionStaff(transactions);
+        staffNames = new Map(staff.map((person) => [String(person.id), person.name || person.email || `Staff ${person.id}`]));
+        salesRows = transactions.slice()
+          .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
         const selectedStaff = staffFilter.value;
-        const ids = [...new Set(salesRows.map((row) => row.staffUserId).filter(Boolean))];
-        const { data: staff, error } = ids.length ? await MaslogConfig.getClient().from("users").select("id, full_name").in("id", ids) : { data: [] };
-        if (error) throw error;
-        staffFilter.replaceChildren(new Option("All Staff", ""), ...(staff || []).map((person) => new Option(person.full_name, String(person.id))));
+        const staffCounts = new Map();
+        salesRows.forEach((row) => {
+          new Set((row.staffUserIds || [row.staffUserId]).filter((id) => id != null).map(String))
+            .forEach((id) => staffCounts.set(id, (staffCounts.get(id) || 0) + 1));
+        });
+        staffFilter.replaceChildren(new Option("All Staff", ""), ...staff
+          .sort((a, b) => String(a.name || a.email || "").localeCompare(String(b.name || b.email || "")))
+          .map((person) => new Option(`${person.name || "Staff"} (ID ${person.id}) — ${staffCounts.get(String(person.id)) || 0} transactions — ${person.email || "Historical account"}`, String(person.id))));
         staffFilter.value = [...staffFilter.options].some((option) => option.value === selectedStaff) ? selectedStaff : "";
         renderSales();
       } catch (err) {
-        salesBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#b42318;padding:1.2rem;">${err.message || "Failed to load sales transactions"}</td></tr>`;
+        salesBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#b42318;padding:1.2rem;">${err.message || "Failed to load sales transactions"}</td></tr>`;
       }
     }
+    salesSearch.addEventListener("input", renderSales);
+    salesType.addEventListener("change", renderSales);
+    document.querySelector("[data-date-range]")?.addEventListener("daterangechange", renderSales);
     initSalesMonitor();
     MaslogDB.watchTransactions(initSalesMonitor);
   </script>

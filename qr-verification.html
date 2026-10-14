@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css?v=7" />
-  <link rel="stylesheet" href="admin-extra.css?v=5" />
+  <link rel="stylesheet" href="admin-extra.css?v=7" />
   <script>localStorage.setItem("portal", "staff");</script>
-  <script src="portal-nav.js?v=2" defer></script>
-  <script src="admin-logout.js" defer></script>
+  <script src="portal-nav.js?v=9" defer></script>
+  <script src="admin-logout.js?v=5" defer></script>
   <style>
     .brand p { color: #76c893; }
 
@@ -319,6 +319,7 @@
       .result-rows strong { max-width: 58%; }
     }
   </style>
+  <link rel="stylesheet" href="admin-responsive.css?v=2" />
 </head>
 <body>
   <div class="shell">
@@ -355,6 +356,11 @@
           <p>Scan or enter an online booking QR code to verify entry.</p>
         </div>
         <div class="top-actions">
+          <div class="profile">
+            <div class="avatar-fallback">NF</div>
+            <div><strong>Neneth Fabilla</strong><span>Staff</span></div>
+          </div>
+        </div>
           <form class="search-group" onsubmit="return false;">
             <div class="field">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -362,11 +368,6 @@
             </div>
             <button class="btn-search" type="submit">SEARCH</button>
           </form>
-          <div class="profile">
-            <div class="avatar-fallback">NF</div>
-            <div><strong>Neneth Fabilla</strong><span>Staff</span></div>
-          </div>
-        </div>
       </header>
 
       <div class="content">
@@ -417,8 +418,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="maslog-db.js"></script>
+  <script src="supabase-config.js?v=2"></script>
+  <script src="maslog-db.js?v=6"></script>
   <script src="https://unpkg.com/html5-qrcode/html5-qrcode.min.js"></script>
   <script>
     const qrForm = document.getElementById("qrForm");

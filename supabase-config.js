@@ -30,22 +30,38 @@
       .join("");
   }
 
-  const SESSION_KEY = "maslog_session_v2";
+  const SESSION_KEY = "maslog_admin_session_v2";
+  const LEGACY_SESSION_KEY = "maslog_session_v2";
 
   function saveSession(session) {
-    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    localStorage.setItem(session?.role === "admin" ? SESSION_KEY : LEGACY_SESSION_KEY, JSON.stringify(session));
   }
 
-  function getSession() {
+  function readSession(key) {
     try {
-      return JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      return JSON.parse(localStorage.getItem(key) || "null");
     } catch {
       return null;
     }
   }
 
+  function getSession() {
+    const saved = readSession(SESSION_KEY);
+    if (saved?.role === "admin") return saved;
+    const legacy = readSession(LEGACY_SESSION_KEY);
+    if (legacy?.role === "admin") {
+      saveSession(legacy);
+      return legacy;
+    }
+    return null;
+  }
+
   function clearSession() {
     localStorage.removeItem(SESSION_KEY);
+    // Remove an old Admin session too, so it cannot be restored after logout.
+    if (readSession(LEGACY_SESSION_KEY)?.role === "admin") {
+      localStorage.removeItem(LEGACY_SESSION_KEY);
+    }
   }
 
   global.MaslogConfig = {

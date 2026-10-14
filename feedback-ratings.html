@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css?v=7" />
+  <link rel="stylesheet" href="admin-extra.css?v=7" />
   <style>
     .feedback-page { display: flex; flex-direction: column; gap: 1.25rem; }
     .feedback-table { overflow-x: auto; }
@@ -18,6 +19,7 @@
     .feedback-date { white-space: nowrap; }
     .feedback-message { color: var(--text-muted); text-align: center; padding: 1.5rem; }
   </style>
+  <link rel="stylesheet" href="admin-responsive.css?v=2" />
 </head>
 <body>
   <div class="shell">
@@ -26,7 +28,6 @@
       <p class="menu-label">Main Menu</p>
       <nav class="nav">
         <a href="admin-dashboard.html"><svg viewBox="0 0 24 24"><path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M2 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="M19.07 4.93l-1.41 1.41"/><path d="M20 12h2"/><path d="M12 20v2"/><path d="m16 16 3 3"/><path d="M12 13v5"/></svg>Dashboard</a>
-        <a href="staff-account.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Staff Account</a>
         <a href="user-management.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Management</a>
         <a href="sales-monitoring.html"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Sales Monitoring</a>
         <a href="revenue-report.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>Revenue Report</a>
@@ -40,7 +41,7 @@
     </aside>
 
     <main class="main">
-      <header class="hero"><div class="page-title"><h2>Feedback &amp; Ratings</h2><p>Review customer ratings and comments from completed bookings.</p></div><div class="top-actions"><form class="search-group" onsubmit="return false;"><div class="field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="feedbackSearch" type="search" placeholder="Search feedback..." /></div><button class="btn-search" type="submit">SEARCH</button></form><div class="profile"><div class="avatar-fallback">AB</div><div><strong>Arianne B.</strong><span>Administrator</span></div></div></div></header>
+      <header class="hero"><div class="page-title"><h2>Feedback &amp; Ratings</h2><p>Review customer ratings and comments from completed bookings.</p></div><div class="top-actions"><div class="profile"><div class="avatar-fallback">AD</div><div><strong>Admin</strong><span>Administrator</span></div></div></div><form class="search-group" onsubmit="return false;"><div class="field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="feedbackSearch" type="search" placeholder="Search feedback..." /></div><button class="btn-search" type="submit">SEARCH</button></form></header>
       <div class="content feedback-page">
         <section class="stats-row cols-4">
           <article class="stat-card colored blue"><p class="label">Total Feedback</p><p class="value" id="feedbackTotal">0</p></article>
@@ -48,14 +49,15 @@
           <article class="stat-card colored teal"><p class="label">5-Star Ratings</p><p class="value" id="feedbackFiveStar">0</p></article>
           <article class="stat-card colored orange"><p class="label">1-Star Ratings</p><p class="value" id="feedbackOneStar">0</p></article>
         </section>
-        <section class="card feedback-table"><table><thead><tr><th>Customer</th><th>Booking</th><th>Property / Service</th><th>Rating</th><th>Comment</th><th>Submitted</th></tr></thead><tbody id="feedbackBody"><tr><td colspan="6" class="feedback-message">Loading feedback...</td></tr></tbody></table></section>
+        <section class="card feedback-table"><table><thead><tr><th scope="col">No.</th><th scope="col">Property / Service</th><th scope="col">Rating</th><th scope="col">Comment</th><th scope="col">Submitted Date</th></tr></thead><tbody id="feedbackBody"><tr><td colspan="5" class="feedback-message">Loading feedback...</td></tr></tbody></table></section>
       </div>
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="maslog-db.js"></script>
-  <script src="portal-nav.js?v=2" defer></script>
+  <script src="supabase-config.js?v=2"></script>
+  <script src="maslog-db.js?v=3"></script>
+  <script src="portal-nav.js?v=9" defer></script>
+  <script src="admin-logout.js?v=5" defer></script>
   <script>
     const feedbackBody = document.getElementById("feedbackBody");
     const feedbackSearch = document.getElementById("feedbackSearch");
@@ -72,7 +74,7 @@
 
     function renderFeedback() {
       const query = feedbackSearch.value.trim().toLowerCase();
-      const rows = feedbackRows.filter((row) => [row.customer, row.email, row.bookingCode, row.propertyName, row.comment].join(" ").toLowerCase().includes(query));
+      const rows = feedbackRows.filter((row) => [row.propertyName, row.comment].join(" ").toLowerCase().includes(query));
       const total = rows.length;
       const average = total ? rows.reduce((sum, row) => sum + row.rating, 0) / total : 0;
       document.getElementById("feedbackTotal").textContent = total;
@@ -80,10 +82,10 @@
       document.getElementById("feedbackFiveStar").textContent = rows.filter((row) => row.rating === 5).length;
       document.getElementById("feedbackOneStar").textContent = rows.filter((row) => row.rating === 1).length;
       if (!rows.length) {
-        feedbackBody.innerHTML = '<tr><td colspan="6" class="feedback-message">No feedback found.</td></tr>';
+        feedbackBody.innerHTML = '<tr><td colspan="5" class="feedback-message">No feedback found.</td></tr>';
         return;
       }
-      feedbackBody.innerHTML = rows.map((row) => `<tr><td><strong>${escapeHtml(row.customer)}</strong><br><small>${escapeHtml(row.email)}</small></td><td>${escapeHtml(row.bookingCode)}</td><td>${escapeHtml(row.propertyName)}</td><td>${stars(row.rating)}</td><td class="feedback-comment">${escapeHtml(row.comment || "No comment")}</td><td class="feedback-date">${row.createdAt ? new Date(row.createdAt).toLocaleDateString("en-PH", { month: "short", day: "numeric", year: "numeric" }) : "-"}</td></tr>`).join("");
+      feedbackBody.innerHTML = rows.map((row, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(row.propertyName)}</td><td>${stars(row.rating)}</td><td class="feedback-comment">${escapeHtml(row.comment || "No comment")}</td><td class="feedback-date">${row.createdAt ? new Date(row.createdAt).toLocaleDateString("en-PH", { month: "short", day: "numeric", year: "numeric" }) : "-"}</td></tr>`).join("");
     }
 
     feedbackSearch.addEventListener("input", renderFeedback);
@@ -92,7 +94,7 @@
         feedbackRows = await MaslogDB.listAdminFeedback();
         renderFeedback();
       } catch (error) {
-        feedbackBody.innerHTML = `<tr><td colspan="6" class="feedback-message">${escapeHtml(error.message || "Could not load feedback.")}</td></tr>`;
+        feedbackBody.innerHTML = `<tr><td colspan="5" class="feedback-message">${escapeHtml(error.message || "Could not load feedback.")}</td></tr>`;
       }
     })();
   </script>

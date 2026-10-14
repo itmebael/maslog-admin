@@ -138,13 +138,20 @@
       if (!id) return;
       if (!confirm("Delete this property?")) return;
       try {
+        let result = { status: "deleted" };
         if (window.MaslogDB?.deleteStaffProperty && !String(id).startsWith("p")) {
-          await MaslogDB.deleteStaffProperty(id);
+          result = await MaslogDB.deleteStaffProperty(id);
         }
-        state.properties = state.properties.filter((p) => p.id !== id);
+        if (result.status === "paused") {
+          state.properties = state.properties.map((p) => p.id === id ? { ...p, available: false } : p);
+        } else {
+          state.properties = state.properties.filter((p) => p.id !== id);
+        }
         resetForm(true);
         if (state.properties[0]) selectProperty(state.properties[0].id);
-        showToast("Property deleted");
+        showToast(result.status === "paused"
+          ? "Property is linked to transaction history and was paused instead of deleted."
+          : "Property deleted");
       } catch (err) {
         console.error(err);
         showToast(err?.message || "Unable to delete property");

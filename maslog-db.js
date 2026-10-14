@@ -4,6 +4,7 @@
 (function (global) {
   const db = {};
 
+
   function sb() {
     return MaslogConfig.getClient();
   }
@@ -54,6 +55,35 @@
     return localStorage.getItem(`maslog_client_doc_${code}_${kind}`) || "";
   }
 
+  async function documentBackend(body) {
+    let response;
+    try {
+      response = await fetch(`${MaslogConfig.SUPABASE_URL}/functions/v1/admin-documents`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: MaslogConfig.SUPABASE_KEY },
+        body: JSON.stringify(body),
+      });
+    } catch {
+      throw new Error("Cannot reach the admin login service. Confirm admin-documents is deployed in Supabase, then retry.");
+    }
+    const result = await response.json().catch(() => ({}));
+    if (response.status === 404 && result.code === "NOT_FOUND") {
+      throw new Error("Admin login service is not deployed. Deploy the Supabase Edge Function named admin-documents before signing in.");
+    }
+    if (!response.ok) throw new Error(result.error || "Admin document service is not deployed or unavailable");
+    return result;
+  }
+
+  async function resolveClientDocument(ref, profileId, kind) {
+    if (!ref || /^(local-doc:|data:|https?:\/\/)/i.test(String(ref))) {
+      return resolveLocalDoc(ref);
+    }
+    const session = MaslogConfig.getSession();
+    if (!session?.documentToken) throw new Error("Sign out and sign in again to view private documents.");
+    const result = await documentBackend({ action: "document", token: session.documentToken, profileId, kind });
+    return result.signedUrl || "";
+  }
+
   function saveLocalAsset(scope, ownerId, index, dataUrl) {
     if (!dataUrl) return "";
     if (!String(dataUrl).startsWith("data:")) return dataUrl;
@@ -92,36 +122,16 @@
 
   // â€”â€”â€” Auth â€”â€”â€”
   db.login = async function (email, password) {
-    const loginEmail = email.trim().toLowerCase();
-    const hash = await MaslogConfig.sha256(password);
-
-    const { data: user, error } = await sb()
-      .from("users")
-      .select("id, email, password_hash, full_name, phone, status, role_id, roles(role_code, role_name)")
-      .eq("email", loginEmail)
-      .maybeSingle();
-
-    if (error) throw error;
-    if (!user) throw new Error("Invalid email or password");
-    const validPassword = user.password_hash === hash;
-    if (!validPassword) throw new Error("Invalid email or password");
-    if (user.status !== "active") throw new Error("Account is not active (" + user.status + ")");
-
-    const roleCode = user.roles?.role_code;
-    if (roleCode !== "admin") throw new Error("Only admin accounts can access this portal");
-
-    await sb().from("users").update({ last_login_at: new Date().toISOString() }).eq("id", user.id);
-
-    const session = {
-      userId: user.id,
-      email: user.email,
-      fullName: user.full_name,
-      phone: user.phone,
-      role: "admin",
-      portal: "admin",
-    };
+    const { session } = await documentBackend({ action: "login", email: email.trim().toLowerCase(), password });
     MaslogConfig.saveSession(session);
     return session;
+  };
+
+  db.changeAdminPassword = async function (currentPassword, newPassword) {
+    const session = MaslogConfig.getSession();
+    if (!session?.documentToken) throw new Error("Sign in again before changing your password");
+    await documentBackend({ action: "changePassword", token: session.documentToken, currentPassword, newPassword });
+    MaslogConfig.clearSession();
   };
 
   db.startGoogleClientLogin = async function () {
@@ -309,6 +319,11 @@
     if (findError) throw findError;
     if (!user) throw new Error("No account found for this email");
 
+    if (user.roles?.role_code === "admin" &&
+        !/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{12,}$/s.test(String(newPassword || ""))) {
+      throw new Error("Admin password must be at least 12 characters and include uppercase and lowercase letters, a number, and a symbol");
+    }
+
     const hash = await MaslogConfig.sha256(newPassword);
     const { error: updateError } = await sb()
       .from("users")
@@ -324,7 +339,12 @@
   db.requestPasswordReset = db.sendPasswordResetCode;
 
   db.logout = function () {
+    const session = MaslogConfig.getSession();
     MaslogConfig.clearSession();
+    return Promise.allSettled([
+      session?.documentToken ? documentBackend({ action: "logout", token: session.documentToken }) : Promise.resolve(),
+      sb().auth.signOut({ scope: "local" }),
+    ]);
   };
 
   db.requireSession = function (allowedRoles) {
@@ -365,8 +385,10 @@
     if (!role) throw new Error("Client role is missing in the database");
 
     const code = "USR-" + Date.now().toString(36).toUpperCase();
-    const selfiePath = saveLocalDoc(code, "selfie", payload.selfie);
-    const validIdPath = saveLocalDoc(code, "valid-id", payload.validId);
+    // Registration documents must be available to reviewers on other devices.
+    // These TEXT columns accept the submitted data URLs as well as hosted URLs.
+    const selfiePath = payload.selfie || null;
+    const validIdPath = payload.validId || null;
 
     const userRecord = {
       role_id: role.id,
@@ -447,7 +469,11 @@
       usersById = Object.fromEntries((users || []).map((u) => [String(u.id), u]));
     }
 
-    return (data || []).map((row) => ({
+    return Promise.all((data || []).map(async (row) => {
+      const images = await Promise.allSettled([
+        resolveClientDocument(row.selfie_path, row.id, "selfie"), resolveClientDocument(row.valid_id_path, row.id, "validId"),
+      ]);
+      return ({
       id: row.id,
       userId: row.user_id,
       registrationCode: row.registration_code,
@@ -455,8 +481,10 @@
       email: usersById[String(row.user_id)]?.email || "",
       phone: usersById[String(row.user_id)]?.phone || "",
       idType: row.id_types?.name || "",
-      selfie: resolveLocalDoc(row.selfie_path),
-      validId: resolveLocalDoc(row.valid_id_path),
+      selfie: images[0].status === "fulfilled" ? images[0].value : "",
+      validId: images[1].status === "fulfilled" ? images[1].value : "",
+      selfieError: images[0].status === "rejected" ? images[0].reason.message : "",
+      validIdError: images[1].status === "rejected" ? images[1].reason.message : "",
       status: row.review_status,
       verified: {
         gmail: !!row.gmail_verified || !!row.gmail_staff_verified,
@@ -468,6 +496,7 @@
       idVerified: !!row.id_verified,
       gmailStaffVerified: !!row.gmail_staff_verified,
       submittedAt: row.submitted_at,
+      });
     }));
   };
 
@@ -589,7 +618,7 @@
   db.listStaffAccounts = async function () {
     const { data: users, error } = await sb()
       .from("users")
-      .select("id, email, full_name, phone, status, created_at, role_id, roles(role_code, role_name)")
+      .select("id, email, first_name, middle_name, last_name, full_name, phone, status, created_at, role_id, roles(role_code, role_name)")
       .order("created_at", { ascending: false });
     if (error) throw error;
 
@@ -613,6 +642,9 @@
     return (users || []).map((u) => ({
       id: String(u.id),
       name: u.full_name,
+      firstName: u.first_name || "",
+      middleName: u.middle_name || "",
+      lastName: u.last_name || "",
       email: u.email,
       phone: u.phone || "",
       role: u.roles?.role_code === "admin" ? "Admin" : "Staff",
@@ -624,15 +656,39 @@
   }
 
   db.saveStaffAccount = async function (payload, editingId) {
+    const session = MaslogConfig.getSession();
+    if (!session || session.role !== "admin") throw new Error("Only an administrator can manage staff accounts");
+    if (editingId && String(editingId) === String(session.userId)) {
+      throw new Error("You cannot edit your own account here");
+    }
+    const firstName = (payload.firstName || "").trim();
+    const middleName = (payload.middleName || "").trim();
+    const lastName = (payload.lastName || "").trim();
+    for (const [label, name, required] of [["First name", firstName, true], ["Middle name", middleName, false], ["Last name", lastName, true]]) {
+      if ((required || name) && (!/^[\p{L}][\p{L}\p{M} ]*$/u.test(name) || name.length > 80)) {
+        throw new Error(`${label} must contain letters and spaces only and be between 1 and 80 characters`);
+      }
+    }
+    const nameFields = { first_name: firstName, middle_name: middleName || null, last_name: lastName, full_name: [firstName, middleName, lastName].filter(Boolean).join(" ") };
+    if (!/^[0-9]{11}$/.test((payload.phone || "").trim())) {
+      throw new Error("Contact number must contain exactly 11 digits");
+    }
+    if ((!editingId || payload.password) && (payload.password || "").length !== 6) {
+      throw new Error("Password must be exactly 6 characters");
+    }
     const email = payload.email.trim().toLowerCase();
     const roleCode = payload.role === "Admin" ? "admin" : "staff";
     const { data: role, error: roleErr } = await sb().from("roles").select("id").eq("role_code", roleCode).single();
     if (roleErr || !role) throw roleErr || new Error("Role not found in database");
-    const status = payload.status === "Active" ? "active" : "inactive";
+    const status = payload.status === "Active" ? "active" : payload.status === "Pending" ? "pending" : "inactive";
+    const profileDetails = {};
+    for (const key of ["gender", "date_of_birth", "province", "city_municipality", "barangay", "street_address", "zip_code"]) {
+      if (payload.profileDetails && Object.hasOwn(payload.profileDetails, key)) profileDetails[key] = payload.profileDetails[key];
+    }
 
     if (editingId) {
       const updates = {
-        full_name: payload.name.trim(),
+        ...nameFields,
         email,
         phone: payload.phone.trim(),
         role_id: role.id,
@@ -665,7 +721,8 @@
         role_id: role.id,
         email,
         password_hash: hash,
-        full_name: payload.name.trim(),
+        ...nameFields,
+        ...profileDetails,
         phone: payload.phone.trim(),
         status,
       })
@@ -686,7 +743,10 @@
   };
 
   db.archiveStaffAccount = async function (userId) {
-    const sessionUserId = Number(MaslogConfig.getSession()?.userId);
+    const session = MaslogConfig.getSession();
+    if (!session || session.role !== "admin") throw new Error("Only an administrator can manage staff accounts");
+    if (String(userId) === String(session.userId)) throw new Error("You cannot archive your own account");
+    const sessionUserId = Number(session.userId);
     const { error: archiveError } = await sb().from("staff_account_archives").upsert({
       user_id: Number(userId),
       archived_by: Number.isFinite(sessionUserId) ? sessionUserId : null,
@@ -725,6 +785,33 @@
     });
     if (!rows.length) throw new Error("No entrance fees supplied.");
     const { error } = await sb().from("admin_entrance_fees").upsert(rows, { onConflict: "fee_key" });
+    if (error) throw error;
+  };
+
+  db.getSystemSettings = async function () {
+    const { data, error } = await sb().from("system_settings").select("*").limit(1).maybeSingle();
+    if (error) throw error;
+    return data;
+  };
+
+  db.saveSystemSettings = async function (settings) {
+    const textFields = ["resort_name", "contact_number", "address", "email", "receipt_header", "receipt_footer", "currency"];
+    const row = {};
+    textFields.forEach((key) => { if (settings[key] !== undefined) row[key] = settings[key]; });
+    ["vat_rate", "senior_discount_pct", "pwd_discount_pct"].forEach((key) => {
+      const value = Number(settings[key]);
+      if (settings[key] === "" || !Number.isFinite(value) || value < 0 || value > 100) throw new Error("Tax and discount rates must be between 0 and 100.");
+      row[key] = value;
+    });
+    ["auto_receipt_no", "qr_enabled", "show_logo_receipt"].forEach((key) => { row[key] = Boolean(settings[key]); });
+    if (!String(row.resort_name || "").trim()) throw new Error("Enter a resort name.");
+    if (row.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.email)) throw new Error("Enter a valid email address.");
+    row.updated_at = new Date().toISOString();
+    const existing = await db.getSystemSettings();
+    const query = existing
+      ? sb().from("system_settings").update(row).eq("id", existing.id)
+      : sb().from("system_settings").insert(row);
+    const { error } = await query;
     if (error) throw error;
   };
 
@@ -857,34 +944,13 @@
     }
   };
 
-  // â€”â€”â€” Staff properties / partnership / gcash / booking settings â€”â€”â€”
+  // â€”â€”â€” Staff properties / gcash / booking settings â€”â€”â€”
   db.loadStaffFees = async function () {
-    const [{ data: props, error: e1 }, { data: partners, error: e2 }] = await Promise.all([
-      sb()
-        .from("staff_properties")
-        .select("id, name, price, description, is_available, property_types(code), staff_property_photos(photo_path, sort_order)")
-        .order("id"),
-      sb().from("partnership_fees").select("*").order("id"),
-    ]);
-    if (e1) throw e1;
-    if (e2) throw e2;
-    const partnershipRows = (partners || []).map((partner) => ({
-      id: String(partner.id),
-      name: partner.name,
-      perHour: Number(partner.fee_per_hour),
-      perDay: Number(partner.fee_per_day),
-      description: partner.description || "",
-      logo: resolveStoredAsset(partner.logo_path) || "logo.png",
-      available: partner.is_available !== false,
-    }));
-    const defaultPartnership = {
-      name: "Vendor Stall Partnership",
-      perHour: 0,
-      perDay: 0,
-      description: "",
-      logo: "logo.png",
-      available: true,
-    };
+    const { data: props, error } = await sb()
+      .from("staff_properties")
+      .select("id, name, price, description, is_available, property_types(code), staff_property_photos(photo_path, sort_order)")
+      .order("id");
+    if (error) throw error;
 
     return {
       properties: (props || []).map((p) => {
@@ -902,8 +968,6 @@
           pictures: photos.slice(0, 5),
         };
       }),
-      partnerships: partnershipRows,
-      partnership: partnershipRows[0] || defaultPartnership,
     };
   };
 
@@ -964,34 +1028,13 @@
 
   db.deleteStaffProperty = async function (id) {
     const { error } = await sb().from("staff_properties").delete().eq("id", id);
-    if (error) throw error;
-  };
-
-  db.savePartnership = async function (p) {
-    const isExisting = p.id && !String(p.id).startsWith("new");
-    const row = {
-      name: p.name,
-      fee_per_hour: p.perHour,
-      fee_per_day: p.perDay,
-      description: p.description,
-      logo_path: p.logo || "logo.png",
-      is_available: p.available !== false,
-      updated_at: new Date().toISOString(),
-    };
-    if (isExisting) {
-      const { error } = await sb().from("partnership_fees").update(row).eq("id", p.id);
-      if (error) throw error;
-      return String(p.id);
-    } else {
-      const { data, error } = await sb().from("partnership_fees").insert(row).select("id").single();
-      if (error) throw error;
-      return String(data.id);
-    }
-  };
-
-  db.deletePartnership = async function (id) {
-    const { error } = await sb().from("partnership_fees").delete().eq("id", id);
-    if (error) throw error;
+    if (!error) return { status: "deleted" };
+    if (error.code !== "23503") throw error;
+    // Preserve transaction history if the database still has a restrictive FK.
+    const { error: pauseError } = await sb().from("staff_properties")
+      .update({ is_available: false }).eq("id", id);
+    if (pauseError) throw pauseError;
+    return { status: "paused" };
   };
 
   db.getGcashSettings = async function () {
@@ -1005,10 +1048,15 @@
   };
 
   db.saveGcashSettings = async function (g) {
-    const { data: existing } = await sb().from("gcash_settings").select("id").limit(1).maybeSingle();
+    const accountName = String(g.gcashName || "").trim();
+    const accountNumber = String(g.gcashNumber || "").trim();
+    if (!accountName || accountName.length > 150) throw new Error("Enter a GCash account name (up to 150 characters).");
+    if (!/^09\d{9}$/.test(accountNumber)) throw new Error("Enter an 11-digit GCash mobile number starting with 09.");
+    const { data: existing, error: lookupError } = await sb().from("gcash_settings").select("id").limit(1).maybeSingle();
+    if (lookupError) throw lookupError;
     const row = {
-      account_name: g.gcashName,
-      account_number: g.gcashNumber,
+      account_name: accountName,
+      account_number: accountNumber,
       qr_image_path: g.gcashQr,
       updated_by: MaslogConfig.getSession()?.userId || null,
       updated_at: new Date().toISOString(),
@@ -1088,7 +1136,7 @@
   db.listResourceAvailability = async function (date) {
     const { data, error } = await sb().from("resource_reservations").select("id, resource_key, hours, booking_id, walk_in_item_id").eq("service_date", date);
     if (error) throw new Error("Availability could not be checked. Apply sql/supabase-availability.sql and retry.");
-    return (data || []).map((row) => {
+    return (data || []).filter((row) => row.resource_key.startsWith("property:")).map((row) => {
       const [start, end] = row.hours.replace(/[\[\]()]/g, "").split(",").map(Number);
       return { id: row.id, bookingId: row.booking_id, walkInItemId: row.walk_in_item_id, key: row.resource_key, start, end };
     });
@@ -1096,9 +1144,10 @@
   db.releaseRental = async function (reservation) {
     const session = MaslogConfig.getSession();
     if (!["staff", "admin"].includes(session?.role)) throw new Error("Sign in as staff to release a rental.");
+    if (!reservation.key?.startsWith("property:")) throw new Error("Select a property rental to release.");
     let result;
     if (reservation.bookingId) {
-      const column = reservation.key.startsWith("property:") ? "property_released" : "partnership_released";
+      const column = "property_released";
       result = await sb().from("bookings").update({ [column]: true }).eq("id", reservation.bookingId).select("id").single();
     } else if (reservation.walkInItemId) {
       result = await sb().from("walk_in_items").update({ rental_released: true }).eq("id", reservation.walkInItemId).select("id").single();
@@ -1106,11 +1155,23 @@
     if (result.error) throw result.error;
   };
 
-  db.isResourceFree = (rows, key, start = 0, duration = 24) =>
+  db.formatHour = (hour) => hour === 24 ? "12:00 AM (next day)" : `${hour % 12 || 12}:00 ${hour < 12 ? "AM" : "PM"}`;
+  db.isResourceFree = (rows, key, start = 0, duration = 24, schedule) =>
     Number.isInteger(start) && Number.isInteger(duration) && start >= 0 && duration > 0 && start + duration <= 24 &&
+    (!schedule || (schedule.available !== false && ((start === 0 && duration === 24) || (start >= (schedule.openingHour ?? 0) && start + duration <= (schedule.closingHour ?? 24))))) &&
     !rows.some((row) => row.key === key && start < row.end && start + duration > row.start);
-  db.availableStartHours = (rows, key, duration) => Array.from({ length: 24 }, (_, hour) => hour)
-    .filter((hour) => db.isResourceFree(rows, key, hour, duration));
+  db.availableStartHours = (rows, key, duration, schedule) => Array.from({ length: 24 }, (_, hour) => hour)
+    .filter((hour) => db.isResourceFree(rows, key, hour, duration, schedule));
+
+  db.availableTimeRanges = function (rows, key, schedule) {
+    const ranges = [];
+    for (const hour of db.availableStartHours(rows, key, 1, schedule)) {
+      const last = ranges[ranges.length - 1];
+      if (last && last.end === hour) last.end = hour + 1;
+      else ranges.push({ start: hour, end: hour + 1 });
+    }
+    return ranges;
+  };
   db.listBookedPropertyIds = async function (bookingDate) {
     return (await db.listResourceAvailability(bookingDate)).filter((row) => row.key.startsWith("property:")).map((row) => row.key.slice(9));
   };
@@ -1156,12 +1217,6 @@
       }
     }
 
-    if (b.partner) {
-      const rows = await db.listResourceAvailability(b.date);
-      if (!b.partnershipId || !db.isResourceFree(rows, "partnership:" + b.partnershipId, b.partnerRate === "day" ? 0 : Number(b.partnerStartHour), b.partnerRate === "day" ? 24 : Number(b.partnerHours))) {
-        throw new Error("This partnership time is no longer available. Choose another slot.");
-      }
-    }
     const bookingRates = (await db.getBookingSettings()).entranceFees;
     const code = "BK" + Date.now().toString(36).toUpperCase();
     // Persist the upload with the booking so staff can view it on another device.
@@ -1177,11 +1232,6 @@
         adults: b.entrance?.adult ?? 1,
         children: b.entrance?.child || 0,
         seniors: b.entrance?.senior || 0,
-        partnership_id: b.partner ? Number(b.partnershipId) : null,
-        partner_start_hour: b.partner && b.partnerRate === "hour" ? Number(b.partnerStartHour) : null,
-        include_partner: !!b.partner,
-        partner_rate_type: b.partner ? b.partnerRate : null,
-        partner_hours: b.partner && b.partnerRate === "hour" ? b.partnerHours : null,
         payment_method: b.payment || "cash",
         payment_status: "pending",
         receipt_path: receiptPath,
@@ -1351,6 +1401,10 @@
   };
 
   db.saveBookingFeedback = async function (bookingId, rating, comment) {
+    const session = MaslogConfig.getSession();
+    if (!session?.userId || session.role !== "client") {
+      throw new Error("Only the customer who owns this booking can submit feedback.");
+    }
     const numericRating = Number(rating);
     if (!Number.isInteger(numericRating) || numericRating < 1 || numericRating > 5) {
       throw new Error("Choose a rating from 1 to 5 stars.");
@@ -1361,6 +1415,9 @@
       .eq("id", bookingId)
       .single();
     if (bookingError) throw bookingError;
+    if (!booking?.client_user_id || String(booking.client_user_id) !== String(session.userId)) {
+      throw new Error("You cannot give feedback for another customer's booking.");
+    }
     if (!booking || !["completed"].includes(String(booking.booking_status).toLowerCase())) {
       throw new Error("Feedback is available after the booking is completed.");
     }
@@ -1382,33 +1439,16 @@
   db.listAdminFeedback = async function () {
     const { data, error } = await sb()
       .from("booking_feedback")
-      .select("id, booking_id, client_user_id, rating, comment, created_at, updated_at, bookings(booking_code, booking_date, property_name)")
+      .select("rating, comment, created_at, bookings(property_name), users!client_user_id(full_name)")
       .order("created_at", { ascending: false });
     if (error) throw error;
 
-    const userIds = [...new Set((data || []).map((row) => row.client_user_id).filter(Boolean))];
-    let usersById = {};
-    if (userIds.length) {
-      const { data: users, error: userError } = await sb()
-        .from("users")
-        .select("id, full_name, email")
-        .in("id", userIds);
-      if (userError) throw userError;
-      usersById = Object.fromEntries((users || []).map((user) => [String(user.id), user]));
-    }
-
     return (data || []).map((row) => ({
-      id: row.id,
-      bookingId: row.booking_id,
-      bookingCode: row.bookings?.booking_code || "",
-      bookingDate: row.bookings?.booking_date || "",
+      customerName: row.users?.full_name?.trim() || "Name unavailable",
       propertyName: row.bookings?.property_name || "Entrance Fee Only",
-      customer: usersById[String(row.client_user_id)]?.full_name || "Customer",
-      email: usersById[String(row.client_user_id)]?.email || "",
       rating: Number(row.rating),
       comment: row.comment || "",
       createdAt: row.created_at,
-      updatedAt: row.updated_at,
     }));
   };
 
@@ -1531,12 +1571,20 @@
   }
 
   db.listAdminWalkIns = async function () {
-    const { data, error } = await sb()
-      .from("walk_in_transactions")
-      .select("*, walk_in_items(item_type, item_name, qty, line_total)")
-      .order("created_at", { ascending: false });
-    if (error) throw error;
-    return (data || []).map(mapWalkIn);
+    const rows = [];
+    const batchSize = 500;
+    while (true) {
+      const { data, error } = await sb()
+        .from("walk_in_transactions")
+        .select("*, walk_in_items(item_type, item_name, qty, line_total)")
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
+        .range(rows.length, rows.length + batchSize - 1);
+      if (error) throw error;
+      if (!data?.length) break;
+      rows.push(...data);
+    }
+    return rows.map(mapWalkIn);
   };
 
   db.listStaffDailyWalkIns = async function () {
@@ -1553,6 +1601,21 @@
       .order("created_at", { ascending: false });
     if (error) throw error;
     return (data || []).map(mapWalkIn);
+  };
+
+  db.listTransactionStaff = async function (transactions) {
+    const staff = await db.listStaffAccounts();
+    const knownIds = new Set(staff.map((person) => String(person.id)));
+    const historicalIds = [...new Set(transactions.flatMap((row) =>
+      row.staffUserIds || [row.staffUserId]).filter((id) => id != null).map(String))]
+      .filter((id) => !knownIds.has(id));
+    if (!historicalIds.length) return staff;
+    const { data, error } = await sb().from("users")
+      .select("id, full_name, email").in("id", historicalIds);
+    if (error) throw error;
+    return [...staff, ...(data || []).map((user) => ({
+      id: String(user.id), name: user.full_name, email: user.email,
+    }))];
   };
 
   db.listStaffQrVerifications = async function () {
@@ -1599,14 +1662,13 @@
     if (!cashierId) throw new Error("Please sign in before saving a walk-in transaction.");
     for (const item of items || []) {
       if (["property", "cottage"].includes(item.type) && !item.propertyId) throw new Error("Reload the property catalog before booking.");
-      if (item.type === "partnership" && !item.partnershipId) throw new Error("Select a partnership and time slot.");
     }
     const { data, error } = await sb().rpc("create_reserved_walk_in", { payload: {
       code, items, cashierId, guestName, paymentMethod: paymentMethod || "cash",
       subtotal: Number(subtotal || 0), tax: Number(tax || 0), discount: Number(discount || 0), total: Number(total || 0), qrPayload,
       serviceDate: serviceDate || new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila" }).format(new Date()),
     } });
-    if (error) throw new Error(error.code === "23P01" ? "A selected property or partnership time was just booked. Refresh availability and choose another slot." : error.message);
+    if (error) throw new Error(error.code === "23P01" ? "A selected property time was just booked. Refresh availability and choose another slot." : error.message);
     return data;
   };
 
@@ -1631,12 +1693,16 @@
           customer: b.customer,
           id: b.id,
           staffUserId: b.checkedInBy || b.reviewedBy,
+          staffUserIds: [...new Set([b.checkedInBy, b.reviewedBy].filter(Boolean).map(String))],
           staffName: b.checkedInByName || b.approvedBy,
           date: b.checkedInAt || b.reviewedAt || b.createdAt,
+          createdAt: b.createdAt,
           type: b.propertyName,
-          status: ["cancelled", "rejected", "no_show"].includes(b.status) ? b.status
-            : b.paymentStatus === "refunded" ? "refunded"
-            : b.checkedInAt && ["confirmed", "completed", "approved"].includes(b.status) ? "completed" : "awaiting_check_in",
+          status: ["cancelled", "rejected", "no_show"].includes(String(b.status).toLowerCase()) ? b.status
+            : String(b.paymentStatus).toLowerCase() === "refunded" ? "refunded"
+            : ["confirmed", "completed", "approved"].includes(String(b.status).toLowerCase())
+              ? (b.checkedInAt ? "completed" : b.status)
+              : "awaiting_check_in",
           total,
           entranceTotal: Math.min(entranceTotal, total),
           propertyTotal: Math.max(total - entranceTotal, 0),
@@ -1647,6 +1713,7 @@
         source: "Walk-in",
         id: w.id,
         staffUserId: w.cashierUserId,
+        staffUserIds: w.cashierUserId == null ? [] : [String(w.cashierUserId)],
         code: w.code,
         customer: w.customer,
         date: w.createdAt || w.date,
@@ -1736,6 +1803,73 @@
     if (prop && prop.available === false) return true;
     return (settings?.unavailablePropertyIds || []).includes(propId);
   };
+
+  // Audit entries contain action metadata only, never submitted passwords or images.
+  db.recordSystemLog = async function (action, tableName, recordId, details) {
+    const session = MaslogConfig.getSession();
+    if (!session?.userId) return;
+    try {
+      const { error } = await sb().from("audit_logs").insert({
+        user_id: session.userId, portal: session.portal || session.role,
+        action, table_name: tableName || null,
+        record_id: recordId == null ? null : String(recordId).slice(0, 80),
+        details: details || action.replace(/_/g, " "),
+      });
+      if (error) throw error;
+    } catch (error) {
+      console.warn("System log could not be saved", error);
+    }
+  };
+
+  db.fetchSystemLogs = async function (offset = 0, limit = 100) {
+    if (MaslogConfig.getSession()?.role !== "admin") throw new Error("Admin access required");
+    const { data, error } = await sb().from("audit_logs")
+      .select("id, user_id, portal, action, table_name, record_id, details, created_at, users(full_name)")
+      .order("created_at", { ascending: false }).order("id", { ascending: false })
+      .range(offset, offset + limit - 1);
+    if (error) throw error;
+    const logs = data || [];
+    const userIds = [...new Set(logs.filter(log => log.table_name === "users" && log.record_id).map(log => String(log.record_id)).filter(id => /^\d+$/.test(id)))];
+    if (userIds.length) {
+      const { data: accounts, error: accountError } = await sb().from("users").select("id, full_name").in("id", userIds);
+      if (!accountError) {
+        const names = new Map((accounts || []).map(account => [String(account.id), account.full_name]));
+        logs.forEach(log => { if (log.table_name === "users") log.record_name = names.get(String(log.record_id)) || ""; });
+      }
+    }
+    return logs;
+  };
+
+  const auditedActions = {
+    login: ["login", "users", (_, result) => result.userId],
+    saveStaffAccount: ["staff_account_saved", "users", (_, result) => result],
+    archiveStaffAccount: ["staff_account_archived", "users"],
+    updateClientVerification: ["client_verification_updated", "client_profiles"],
+    saveAdminEntranceFees: ["entrance_fees_updated", "admin_entrance_fees"],
+    saveSystemSettings: ["system_settings_updated", "system_settings"],
+    saveAdminCottages: ["cottages_updated", "admin_cottages"],
+    deleteAdminCottage: ["cottage_deleted", "admin_cottages"],
+    saveStaffProperty: ["property_saved", "staff_properties", (_, result) => result],
+    deleteStaffProperty: ["property_removed", "staff_properties"],
+    saveGcashSettings: ["gcash_settings_updated", "gcash_settings"],
+    saveBookingSettings: ["booking_settings_updated", "booking_settings"],
+    saveVisitorLimit: ["visitor_limit_updated", "visitor_capacity_settings"],
+    updateBookingStatus: ["booking_status_updated", "bookings"],
+    recordQrVerification: ["qr_verified", "qr_verifications", (args) => args[0].bookingId],
+    releaseRental: ["rental_released", "resource_reservations", (args) => args[0].id],
+    createWalkInTransaction: ["walk_in_created", "walk_in_transactions", (_, result) => result?.id],
+  };
+  Object.entries(auditedActions).forEach(([method, [action, table, identify]]) => {
+    const original = db[method];
+    db[method] = async function (...args) {
+      const result = await original.apply(this, args);
+      const id = identify ? identify(args, result) :
+        (["string", "number"].includes(typeof args[0]) ? args[0] : null);
+      const details = method === "updateBookingStatus" ? `Booking status changed to ${args[1]}` : null;
+      await db.recordSystemLog(action, table, id, details);
+      return result;
+    };
+  });
 
   global.MaslogDB = db;
   global.MaslogUser = db; // replace old localStorage helper

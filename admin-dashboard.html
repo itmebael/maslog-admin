@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
+    [hidden] { display: none !important; }
     :root {
       --green: #2ecc71;
       --green-dark: #27ae60;
@@ -397,7 +398,7 @@
     .progress > span {
       display: block;
       height: 100%;
-      width: 78%;
+      width: 0%;
       background: linear-gradient(90deg, var(--orange), #f39c12);
       border-radius: 999px;
     }
@@ -744,17 +745,40 @@
     }
 
     @media (max-width: 560px) {
-      .stats { grid-template-columns: 1fr; }
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+        align-items: stretch;
+      }
+      .stats .stat {
+        min-width: 0;
+        padding: 0.85rem;
+        border-radius: 20px;
+        gap: 0.5rem;
+        box-shadow: 0 4px 14px rgba(24, 58, 42, 0.05);
+      }
+      .stats .stat:nth-child(1) { background: #eff9f2; border-color: #d7ebde; }
+      .stats .stat:nth-child(2) { background: #eff6ff; border-color: #dbe8f7; }
+      .stats .stat:nth-child(3) { background: #fff6eb; border-color: #f2e3cf; }
+      .stats .stat:nth-child(4) { background: #f7f1fc; border-color: #e9def3; }
+      .stats .stat-top { flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+      .stats .stat-icon { width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; }
+      .stats .stat-icon svg { width: 18px; height: 18px; }
+      .stats .badge { font-size: 0.6rem; padding: 0.2rem 0.35rem; max-width: 100%; }
+      .stats .stat h3 { font-size: 0.78rem; line-height: 1.35; }
+      .stats .stat .value { font-size: clamp(1.3rem, 5.5vw, 1.8rem); overflow-wrap: anywhere; }
+      .stats .stat .meta { font-size: 0.68rem; line-height: 1.4; }
+      .stats .progress { margin-top: auto; }
       .nav { grid-template-columns: 1fr; }
       .search-group input { width: 110px; }
     }
   </style>
-  <link rel="stylesheet" href="admin-extra.css?v=5" />
+  <link rel="stylesheet" href="admin-extra.css?v=7" />
   <link rel="stylesheet" href="date-range.css?v=2" />
   <script>try{const s=JSON.parse(localStorage.getItem("maslog_session_v2")||"null");localStorage.setItem("portal",s?.role==="staff"?"staff":"admin");}catch{localStorage.setItem("portal","admin");}</script>
-  <script src="portal-nav.js?v=2" defer></script>
-  <script src="admin-logout.js" defer></script>
-  <script src="date-range.js?v=2" defer></script>
+  <script src="portal-nav.js?v=9" defer></script>
+  <script src="admin-logout.js?v=5" defer></script>
+  <script src="date-range.js?v=6" defer></script>
   <style>
     #txBody td:nth-child(7),
     #txBody td:nth-child(8),
@@ -762,6 +786,7 @@
       display: none !important;
     }
   </style>
+  <link rel="stylesheet" href="admin-responsive.css?v=2" />
 </head>
 <body>
   <div class="shell">
@@ -781,10 +806,6 @@
         <a class="active" href="admin-dashboard.html">
           <svg viewBox="0 0 24 24"><path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M2 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="M19.07 4.93l-1.41 1.41"/><path d="M20 12h2"/><path d="M12 20v2"/><path d="m16 16 3 3"/><path d="M12 13v5"/></svg>
           Dashboard
-        </a>
-        <a href="staff-account.html">
-          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Staff Account
         </a>
         <a href="user-management.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Management</a>
         <a href="sales-monitoring.html">
@@ -829,6 +850,14 @@
           <p>Overview of resort operations and revenue.</p>
         </div>
         <div class="top-actions">
+          <div class="profile">
+            <div class="avatar-fallback" aria-hidden="true">AD</div>
+            <div>
+              <strong>Admin</strong>
+              <span>Administrator</span>
+            </div>
+          </div>
+        </div>
           <form class="search-group" onsubmit="return false;">
             <div class="field">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -836,14 +865,6 @@
             </div>
             <button class="btn-search" type="submit">SEARCH</button>
           </form>
-          <div class="profile">
-            <div class="avatar-fallback" aria-hidden="true">AB</div>
-            <div>
-              <strong>Arianne B.</strong>
-              <span>Administrator</span>
-            </div>
-          </div>
-        </div>
       </header>
 
       <div class="content">
@@ -897,12 +918,12 @@
               <div class="stat-icon orange">
                 <svg viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21V12h6v9"/></svg>
               </div>
-              <span class="badge down">-2.1%</span>
+              <span class="badge down" id="dashWalkInShare" title="Walk-in share of selected transactions">0% of total</span>
             </div>
             <h3>Walk-in Transactions</h3>
             <p class="value" id="dashWalkInCount">0</p>
             <p class="meta">Total walk-in records</p>
-            <div class="progress" aria-hidden="true"><span></span></div>
+            <div class="progress" id="dashWalkInProgress" role="progressbar" aria-label="Walk-in share of selected transactions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
           </article>
 
           <article class="card stat">
@@ -918,8 +939,8 @@
           </article>
         </section>
 
-        <section class="charts" aria-label="Analytics">
-          <article class="card">
+        <section class="charts" id="dashboardCharts" aria-label="Analytics" hidden>
+          <article class="card" id="revenueChartCard" hidden>
             <div class="card-head">
               <div>
                 <h3>Revenue Trends</h3>
@@ -984,10 +1005,6 @@
                 <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                 <input type="search" id="txSearch" placeholder="Search ID or Name..." aria-label="Search transactions" />
               </div>
-              <button type="button" class="btn-filter">
-                <svg viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
-                Filter
-              </button>
             </div>
           </div>
 
@@ -1012,8 +1029,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="maslog-db.js"></script>
+  <script src="supabase-config.js?v=2"></script>
+  <script src="maslog-db.js?v=6"></script>
   <script>
     const weeklyLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
     const weeklyRevenue = [0, 0, 0, 0, 0, 0, 0];
@@ -1191,9 +1208,18 @@
     }
 
     function updateDashboardMetrics(list) {
-      document.getElementById("dashTotalAmount").textContent = dashMoney(list.filter(MaslogDB.isRevenueTransaction).reduce((sum, t) => sum + Number(t.total || 0), 0));
+      const totalAmount = list.filter(MaslogDB.isRevenueTransaction).reduce((sum, t) => sum + Number(t.total || 0), 0);
+      document.getElementById("dashTotalAmount").textContent = dashMoney(totalAmount);
+      document.getElementById("dashboardCharts").hidden = totalAmount === 0;
       document.getElementById("dashOnlineCount").textContent = list.filter((t) => t.source === "Online Booking").length;
-      document.getElementById("dashWalkInCount").textContent = list.filter((t) => t.source === "Walk-in").length;
+      const walkInCount = list.filter((t) => t.source === "Walk-in").length;
+      const walkInShare = list.length ? (walkInCount / list.length) * 100 : 0;
+      const roundedShare = Math.round(walkInShare * 10) / 10;
+      document.getElementById("dashWalkInCount").textContent = walkInCount;
+      document.getElementById("dashWalkInShare").textContent = `${roundedShare}% of total`;
+      const walkInProgress = document.getElementById("dashWalkInProgress");
+      walkInProgress.querySelector("span").style.width = `${walkInShare}%`;
+      walkInProgress.setAttribute("aria-valuenow", String(roundedShare));
       document.getElementById("dashAllCount").textContent = list.length;
     }
 
@@ -1203,7 +1229,7 @@
     }
 
     function updateRevenueChart(list) {
-      const revenueRows = list.filter((t) => isRevenueStatus(t.status));
+      const revenueRows = list.filter(MaslogDB.isRevenueTransaction);
       const activePeriod = document.querySelector(".toggle button.active")?.dataset.period || "weekly";
       const labels = activePeriod === "weekly" ? weeklyLabels : monthlyLabels;
       const revenue = labels.map(() => 0);
@@ -1230,6 +1256,9 @@
       revenueChart.data.datasets[0].data = revenue;
       revenueChart.data.datasets[1].data = entrance;
       revenueChart.data.datasets[2].data = cottages;
+      const hasRevenue = [revenue, entrance, cottages].some((values) => values.some((value) => value !== 0));
+      document.getElementById("revenueChartCard").hidden = !hasRevenue;
+      if (hasRevenue) revenueChart.resize();
       revenueChart.update();
     }
 
@@ -1261,7 +1290,7 @@
       `).join("");
     }
 
-    (async function initDashboardMonitor() {
+    async function initDashboardMonitor() {
       try {
         const [bookings, walkIns, transactions] = await Promise.all([
           MaslogDB.listAdminBookings(),
@@ -1273,7 +1302,8 @@
       } catch (err) {
         txBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#b42318;padding:1.2rem;">${err.message || "Failed to load dashboard history"}</td></tr>`;
       }
-    })();
+    }
+    initDashboardMonitor();
 
     MaslogDB.watchTransactions(async () => {
       dashboardTransactions = await MaslogDB.listAdminTransactions();
@@ -1288,11 +1318,12 @@
       txSearch.value = headerSearch.value;
       renderDashboardRows(filteredDashboardTransactions(), "No transactions found for this search");
     });
-    document.querySelector(".btn-filter")?.addEventListener("click", () => {
-      renderDashboardRows(filteredDashboardTransactions(), "No transactions found for selected date range");
-    });
     document.querySelector("[data-date-range]")?.addEventListener("daterangechange", () => {
       renderDashboardRows(filteredDashboardTransactions(), "No transactions found for selected date range");
+    });
+    headerSearch?.closest("form")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      renderDashboardRows(filteredDashboardTransactions(), "No transactions found for this search");
     });
   </script>
 </body>

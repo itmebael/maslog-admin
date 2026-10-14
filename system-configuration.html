@@ -8,26 +8,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css?v=7" />
-  <link rel="stylesheet" href="admin-extra.css?v=5" />
+  <link rel="stylesheet" href="admin-extra.css?v=7" />
   <script>try{const s=JSON.parse(localStorage.getItem("maslog_session_v2")||"null");localStorage.setItem("portal",s?.role==="staff"?"staff":"admin");}catch{localStorage.setItem("portal","admin");}</script>
-  <script src="portal-nav.js?v=2" defer></script>
-  <script src="admin-logout.js" defer></script>
+  <script src="portal-nav.js?v=9" defer></script>
+  <script src="admin-logout.js?v=5" defer></script>
   <style>
-    .list-head {
+.list-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
     }
-
-    .cottage-photo {
+.cottage-photo {
       width: 116px;
       display: grid;
       gap: 0.4rem;
     }
-
-    .cottage-photo-preview {
+.cottage-photo-preview {
       width: 96px;
       aspect-ratio: 4 / 3;
       border-radius: 8px;
@@ -36,8 +34,7 @@
       object-fit: cover;
       display: block;
     }
-
-    .cottage-photo-empty {
+.cottage-photo-empty {
       width: 96px;
       aspect-ratio: 4 / 3;
       border-radius: 8px;
@@ -49,93 +46,27 @@
       font-size: 0.72rem;
       font-weight: 650;
     }
-
-    .cottage-photo-actions {
+.cottage-photo-actions {
       display: flex;
       gap: 0.35rem;
       flex-wrap: wrap;
     }
-
-    .cottage-photo-actions button {
+.cottage-photo-actions button {
       padding: 0.3rem 0.45rem;
       border-radius: 7px;
       font-size: 0.72rem;
     }
-
-    .cottage-photo input[type="file"] {
+.cottage-photo input[type="file"] {
       display: none;
     }
 
-    #panel-partnership > p { max-width: 52rem; color: var(--text-muted); margin-bottom: 1rem; }
-    .partnership-bento {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(320px, .85fr);
-      gap: 1rem;
-      align-items: start;
-    }
-    .partnership-bento > .bento-card {
-      border: 1px solid #dce8df;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #ffffff 0%, #f5faf6 100%);
-      box-shadow: 0 12px 28px rgba(27, 67, 50, .08);
-    }
-    .partnership-catalog { min-height: 390px; padding: 1.25rem; }
-    .partnership-catalog .list-head { align-items: center; margin-bottom: 1rem; }
-    .partnership-catalog .list-head h3 { margin: 0; font-size: 1.2rem; color: #1b4332; }
-    .partnership-catalog .list-head h3::before { content: "✦"; color: #f2b134; margin-right: .45rem; }
-    .partnership-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: .75rem;
-      max-height: 520px;
-      overflow-y: auto;
-    }
-    .partnership-list .prop-item {
-      display: flex;
-      min-height: 138px;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: .8rem;
-      padding: 1rem;
-      border: 1px solid #dce8df;
-      border-radius: 14px;
-      background: rgba(255,255,255,.8);
-      box-shadow: none;
-    }
-    .partnership-list .prop-item .partnership-logo { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 12px; object-fit: cover; background: #e8f3eb; }
-    .partnership-list .prop-item:first-child .partnership-logo { width: 58px; height: 58px; flex-basis: 58px; }
-    .partnership-list .prop-item:first-child { grid-column: span 2; min-height: 156px; background: #1b4332; border-color: #1b4332; }
-    .partnership-list .prop-item:first-child strong,
-    .partnership-list .prop-item:first-child small { color: #fff; }
-    .partnership-list .prop-item:first-child .price { color: #b7e4c7; }
-    .partnership-list .prop-item:hover,
-    .partnership-list .prop-item.active { border-color: #52b788; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(27,67,50,.12); }
-    .partnership-list .prop-item strong { font-size: 1rem; }
-    .partnership-list .prop-item small { line-height: 1.4; }
-    .partnership-list .prop-item .price { font-size: .8rem; line-height: 1.7; color: #1b4332; }
-    .partnership-editor { padding: 1.25rem; position: sticky; top: 1rem; }
-    .partnership-editor h3 { margin-bottom: .3rem; font-size: 1.2rem; color: #1b4332; }
-    .partnership-editor .editor-kicker { color: var(--text-muted); font-size: .8rem; margin-bottom: 1rem; }
-    .partnership-editor .form-grid { gap: .8rem; }
-    .partnership-editor .editor-actions { padding-top: .3rem; border-top: 1px solid #e3eee6; }
-    .partnership-logo-field { display: grid; grid-template-columns: 72px 1fr; gap: .75rem; align-items: center; }
-    .partnership-logo-preview { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; border: 1px solid #dce8df; background: #edf6ef; }
-    .partnership-logo-copy { display: grid; gap: .35rem; }
-    .partnership-logo-copy small { color: var(--text-muted); font-size: .75rem; }
-    .partnership-logo-copy input[type="file"] { max-width: 100%; font-size: .78rem; }
-    @media (max-width: 900px) {
-      .partnership-bento { grid-template-columns: 1fr; }
-      .partnership-editor { position: static; }
-    }
-    @media (max-width: 560px) {
-      .partnership-list { grid-template-columns: 1fr; }
-      .partnership-list .prop-item:first-child { grid-column: auto; }
-    }
+
   </style>
   <link rel="stylesheet" href="admin-property-editor.css" />
+  <link rel="stylesheet" href="admin-responsive.css?v=2" />
+  <link rel="stylesheet" href="system-configuration.css?v=4" />
 </head>
-<body>
+<body class="configuration-page">
   <div class="shell">
     <aside class="sidebar">
       <div class="brand">
@@ -150,14 +81,13 @@
       <p class="menu-label">Main Menu</p>
       <nav class="nav">
         <a href="admin-dashboard.html"><svg viewBox="0 0 24 24"><path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M2 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="M19.07 4.93l-1.41 1.41"/><path d="M20 12h2"/><path d="M12 20v2"/><path d="m16 16 3 3"/><path d="M12 13v5"/></svg>Dashboard</a>
-        <a href="staff-account.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Staff Account</a>
         <a href="user-management.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Management</a>
         <a href="sales-monitoring.html"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Sales Monitoring</a>
         <a href="revenue-report.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>Revenue Report</a>
         <a href="online-booking.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Online Booking</a>
         <a href="walk-in-transaction.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Walk-In Transaction</a>
         <a href="transaction-history.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Transaction History</a>
-        <a href="feedback-ratings.html">Feedback &amp; Ratings</a>
+        <a href="feedback-ratings.html"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4-5.6-3 1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg>Feedback &amp; Ratings</a>
         <a class="active" href="system-configuration.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="m4.22 4.22 1.42 1.42"/><path d="m18.36 18.36 1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="m4.22 19.78 1.42-1.42"/><path d="m18.36 5.64 1.42-1.42"/></svg>System Configuration</a>
         </nav>
       <a class="btn-logout" href="index.html"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log-Out</a>
@@ -170,6 +100,11 @@
           <p>Manage pricing, entrance fees, and other system settings.</p>
         </div>
         <div class="top-actions">
+          <div class="profile">
+            <div class="avatar-fallback">AD</div>
+            <div><strong>Admin</strong><span>Administrator</span></div>
+          </div>
+        </div>
           <form class="search-group" onsubmit="return false;">
             <div class="field">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -177,11 +112,6 @@
             </div>
             <button class="btn-search" type="submit">SEARCH</button>
           </form>
-          <div class="profile">
-            <div class="avatar-fallback">AB</div>
-            <div><strong>Arianne B.</strong><span>Administrator</span></div>
-          </div>
-        </div>
       </header>
 
       <div class="content">
@@ -189,17 +119,27 @@
           <div class="config-tabs" role="tablist">
             <button type="button" class="active" data-tab="general" role="tab">General Settings</button>
             <button type="button" data-tab="entrance" role="tab">Entrance Fees</button>
+            <button type="button" data-tab="gcash" role="tab">GCash / Online Payment</button>
             <button type="button" data-tab="cottage" role="tab">Property Rates</button>
-             <button type="button" data-tab="partnership" role="tab">Partnership Rates</button>
           </div>
         </section>
 
         <div id="panel-general" class="config-panel active">
+          <section class="card" style="margin-bottom:1rem;">
+            <h3>Change Admin Password</h3>
+            <p id="adminPasswordHelp" style="margin:0.75rem 0;color:var(--text-muted);">Use at least 12 characters with uppercase and lowercase letters, a number, and a symbol. You will sign in again after saving.</p>
+            <form id="adminPasswordForm" class="settings-grid">
+              <div class="form-field"><label for="adminCurrentPassword">Current Password</label><input id="adminCurrentPassword" type="password" autocomplete="current-password" maxlength="1024" required /></div>
+              <div class="form-field"><label for="adminNewPassword">New Password</label><input id="adminNewPassword" type="password" autocomplete="new-password" minlength="12" maxlength="1024" aria-describedby="adminPasswordHelp" required /></div>
+              <div class="form-field"><label for="adminConfirmPassword">Confirm New Password</label><input id="adminConfirmPassword" type="password" autocomplete="new-password" maxlength="1024" required /></div>
+              <div><button class="btn btn-primary" id="adminPasswordSave" type="submit">Change Password</button><p id="adminPasswordStatus" role="status" style="margin-top:0.75rem;"></p></div>
+            </form>
+          </section>
         <section id="visitorCapacity" data-mode="config" aria-label="Daily visitor capacity"></section>
           <div class="settings-grid">
             <article class="card full">
               <h3 style="font-size:1.05rem;margin-bottom:1rem;">Resort Information</h3>
-              <div style="display:grid;grid-template-columns:1fr 180px;gap:1.25rem;align-items:start;">
+              <div class="resort-info-layout">
                 <div class="form-grid">
                   <div class="form-field">
                     <label for="resortName">Resort Name</label>
@@ -240,15 +180,15 @@
               <div style="margin-top:0.75rem;">
                 <div class="toggle-row">
                   <span>Auto-generate Receipt No.</span>
-                  <label class="switch"><input type="checkbox" checked /><span></span></label>
+                  <label class="switch"><input id="autoReceiptNo" type="checkbox" checked /><span></span></label>
                 </div>
                 <div class="toggle-row">
                   <span>QR Code Enabled</span>
-                  <label class="switch"><input type="checkbox" checked /><span></span></label>
+                  <label class="switch"><input id="qrEnabled" type="checkbox" checked /><span></span></label>
                 </div>
                 <div class="toggle-row">
                   <span>Show Logo on Receipt</span>
-                  <label class="switch"><input type="checkbox" checked /><span></span></label>
+                  <label class="switch"><input id="showLogoReceipt" type="checkbox" checked /><span></span></label>
                 </div>
               </div>
             </article>
@@ -279,8 +219,42 @@
             </article>
           </div>
           <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
-            <button type="button" class="btn btn-primary">Save Changes</button>
+            <button id="saveGeneralSettings" type="button" class="btn btn-primary">Save Changes</button>
           </div>
+        </div>
+
+        <div id="panel-gcash" class="config-panel">
+          <section class="card">
+            <h3>GCash for Online Booking</h3>
+            <p style="color:var(--text-muted);margin:.5rem 0 1rem;">Set the GCash account and payment QR image customers use for online bookings. View customers' uploaded GCash receipts in <a href="online-booking.html">Online Booking</a>.</p>
+            <form id="gcashForm">
+              <fieldset id="gcashFields" disabled style="border:0;padding:0;margin:0;min-width:0;">
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="gcashName">GCash Account Name</label>
+                    <input id="gcashName" type="text" maxlength="150" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="gcashNumber">GCash Mobile Number</label>
+                    <input id="gcashNumber" type="tel" inputmode="numeric" pattern="09[0-9]{9}" maxlength="11" placeholder="09XXXXXXXXX" title="Enter an 11-digit mobile number starting with 09." required />
+                  </div>
+                  <div class="form-field span-2">
+                    <label for="gcashQrFile">GCash Payment QR Image</label>
+                    <input id="gcashQrFile" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="gcashQrHelp" />
+                    <small id="gcashQrHelp">Upload a PNG, JPG, or WebP image, up to 2 MB. Changes apply after saving.</small>
+                    <img id="gcashQrPreview" alt="GCash payment QR preview" hidden style="max-width:100%;width:280px;max-height:340px;object-fit:contain;margin-top:.75rem;" />
+                    <p id="gcashQrEmpty">No QR image configured.</p>
+                    <button id="gcashQrRemove" type="button" class="btn btn-ghost">Remove QR Image</button>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+                  <button type="submit" class="btn btn-primary">Save GCash Settings</button>
+                </div>
+              </fieldset>
+              <p id="gcashStatus" role="status" style="margin-top:.75rem;">Loading GCash settings...</p>
+              <button id="gcashRetry" type="button" class="btn btn-ghost" hidden>Retry Loading</button>
+            </form>
+          </section>
         </div>
 
         <div id="panel-entrance" class="config-panel">
@@ -382,66 +356,6 @@
           </div>
         </div>
 
-        <div id="panel-partnership" class="config-panel">
-          <p>Shared partnership rates for staff, walk-in transactions, and online bookings.</p>
-          <div class="partnership-bento">
-            <section class="bento-card partnership-catalog">
-              <div class="list-head">
-                <h3>Partnership List</h3>
-                <button type="button" class="btn btn-primary" id="btnNewPartnership">+ Add Partnership</button>
-              </div>
-              <div class="partnership-list" id="partnershipList"></div>
-            </section>
-
-            <section class="bento-card partnership-editor">
-              <h3 id="partnershipEditorTitle">Add / Edit Partnership</h3>
-              <p class="editor-kicker">Update pricing and availability shared across every booking channel.</p>
-              <form id="partnershipForm" class="form-grid">
-                <input type="hidden" id="partnershipId" />
-                <div class="form-field span-2">
-                  <label for="partnershipName">Name</label>
-                  <input id="partnershipName" type="text" placeholder="e.g. Vendor Stall Partnership" required />
-                </div>
-                <div class="form-field">
-                  <label for="partnershipHourly">Hourly Rate (₱)</label>
-                  <input id="partnershipHourly" type="number" min="0" step="1" required />
-                </div>
-                <div class="form-field">
-                  <label for="partnershipDaily">Daily Rate (₱)</label>
-                  <input id="partnershipDaily" type="number" min="0" step="1" required />
-                </div>
-                <div class="form-field span-2">
-                  <label for="partnershipDescription">Description</label>
-                  <textarea id="partnershipDescription" rows="3" placeholder="What is included in this partnership..."></textarea>
-                </div>
-                <div class="form-field span-2">
-                  <label for="partnershipLogo">Logo Image</label>
-                  <div class="partnership-logo-field">
-                    <img id="partnershipLogoPreview" class="partnership-logo-preview" src="logo.png" alt="Partnership logo preview" />
-                    <div class="partnership-logo-copy">
-                      <small>Use a square image for the best card layout.</small>
-                      <input id="partnershipLogo" type="file" accept="image/*" />
-                      <button type="button" class="btn btn-ghost" id="btnClearPartnershipLogo">Remove Logo</button>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-field">
-                  <label for="partnershipAvailable">Availability for Booking</label>
-                  <select id="partnershipAvailable">
-                    <option value="true">Available</option>
-                    <option value="false">Not Available</option>
-                  </select>
-                </div>
-                <div class="form-field span-2 editor-actions">
-                  <button type="button" class="btn btn-ghost" id="btnDeletePartnership">Delete</button>
-                  <button type="button" class="btn btn-ghost" id="btnResetPartnership">Clear</button>
-                  <button type="submit" class="btn btn-primary">Save Partnership</button>
-                </div>
-              </form>
-            </section>
-          </div>
-        </div>
-
       </div>
     </main>
   </div>
@@ -449,8 +363,9 @@
   <div class="toast" id="toast" role="status" style="position:fixed;bottom:1.5rem;right:1.5rem;background:var(--green-dark);color:#fff;padding:0.7rem 1.1rem;border-radius:10px;font-size:0.88rem;font-weight:600;z-index:10000;opacity:0;transform:translateY(10px);transition:0.2s;pointer-events:none;">Saved</div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="maslog-db.js"></script>
+  <script src="supabase-config.js?v=2"></script>
+  <script src="maslog-db.js?v=10"></script>
+  <script src="admin-password.js?v=1" defer></script>
   <script>
     let fees = {
       entrance: { adult: 0, child: 0, senior: 0, infant: 0 },
@@ -461,6 +376,37 @@
       fees.entrance = await MaslogDB.getAdminEntranceFees();
 
     }
+
+    const generalSettingFields = {
+      resort_name: "resortName", contact_number: "contact", address: "address", email: "email",
+      receipt_header: "header", receipt_footer: "footer", vat_rate: "vat",
+      senior_discount_pct: "senior", pwd_discount_pct: "pwd",
+    };
+    async function loadGeneralSettings() {
+      const settings = await MaslogDB.getSystemSettings();
+      if (!settings) return;
+      Object.entries(generalSettingFields).forEach(([key, id]) => {
+        if (settings[key] != null) document.getElementById(id).value = settings[key];
+      });
+      document.getElementById("currency").selectedIndex = settings.currency === "USD" ? 1 : 0;
+      document.getElementById("autoReceiptNo").checked = settings.auto_receipt_no !== false;
+      document.getElementById("qrEnabled").checked = settings.qr_enabled !== false;
+      document.getElementById("showLogoReceipt").checked = settings.show_logo_receipt !== false;
+    }
+
+    document.getElementById("saveGeneralSettings").addEventListener("click", async () => {
+      const settings = Object.fromEntries(Object.entries(generalSettingFields).map(([key, id]) => [key, document.getElementById(id).value.trim()]));
+      settings.currency = document.getElementById("currency").selectedIndex === 1 ? "USD" : "PHP";
+      settings.auto_receipt_no = document.getElementById("autoReceiptNo").checked;
+      settings.qr_enabled = document.getElementById("qrEnabled").checked;
+      settings.show_logo_receipt = document.getElementById("showLogoReceipt").checked;
+      try {
+        await MaslogDB.saveSystemSettings(settings);
+        showToast("General settings saved.");
+      } catch (err) {
+        showToast("Save failed: " + err.message);
+      }
+    });
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -483,7 +429,7 @@
       btn.addEventListener("click", () => activateTab(btn.dataset.tab));
     });
 
-    const settingsSearch = document.querySelector(".top-actions .search-group input[type='search']");
+    const settingsSearch = document.querySelector(".hero .search-group input[type='search']");
 
     function applySettingsSearch() {
       const q = (settingsSearch?.value || "").trim().toLowerCase();
@@ -500,10 +446,10 @@
     }
 
     settingsSearch?.addEventListener("input", applySettingsSearch);
-    document.querySelector(".top-actions .search-group")?.addEventListener("submit", applySettingsSearch);
+    document.querySelector(".hero .search-group")?.addEventListener("submit", applySettingsSearch);
 
     const hash = (location.hash || "").replace("#", "");
-    if (hash === "entrance" || hash === "cottage" || hash === "partnership") activateTab(hash);
+    if (["entrance", "cottage", "gcash"].includes(hash)) activateTab(hash);
 
     function loadEntranceForm() {
       const e = fees.entrance;
@@ -514,15 +460,16 @@
     }
 
     document.getElementById("btnSaveEntrance").addEventListener("click", async () => {
-      fees.entrance = {
-        adult: Number(document.getElementById("feeAdult").value) || 0,
-        child: Number(document.getElementById("feeChild").value) || 0,
-        senior: Number(document.getElementById("feeSenior").value) || 0,
-        infant: Number(document.getElementById("feeInfant").value) || 0,
+      const entrance = {
+        adult: document.getElementById("feeAdult").value,
+        child: document.getElementById("feeChild").value,
+        senior: document.getElementById("feeSenior").value,
+        infant: document.getElementById("feeInfant").value,
       };
       try {
-        await MaslogDB.saveAdminEntranceFees(fees.entrance);
-        showToast("Entrance fees saved (Admin)");
+        await MaslogDB.saveAdminEntranceFees(entrance);
+        fees.entrance = Object.fromEntries(Object.entries(entrance).map(([key, value]) => [key, Number(value)]));
+        showToast("Shared entrance fees saved. Refresh staff and client pages to load the new rates.");
       } catch (err) {
         showToast("Save failed: " + err.message);
       }
@@ -530,6 +477,7 @@
 
     (async () => {
       try {
+        await loadGeneralSettings();
         await loadFeesFromDb();
         loadEntranceForm();
 
@@ -538,8 +486,8 @@
       }
     })();
   </script>
-  <script src="admin-property-editor.js"></script>
-  <script src="admin-partnership-editor.js"></script>
+  <script src="admin-property-editor.js?v=2"></script>
+  <script src="admin-gcash-editor.js"></script>
   <script src="visitor-capacity.js"></script>
 </body>
 </html>

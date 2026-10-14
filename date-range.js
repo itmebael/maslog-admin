@@ -38,16 +38,16 @@
   }
 
   function rangeFor(preset, fromEl, toEl) {
+    if (preset === "all") return { from: null, to: null, label: "All time" };
     const now = new Date();
     if (preset === "day") {
       return { from: startOfDay(now), to: endOfDay(now), label: "Today · " + fmt(now) };
     }
     if (preset === "week") {
+      const to = endOfDay(now);
       const from = startOfDay(now);
-      from.setDate(from.getDate() - from.getDay());
-      const to = endOfDay(new Date(from));
-      to.setDate(from.getDate() + 6);
-      return { from, to, label: "This week · " + fmt(from) + " – " + fmt(to) };
+      from.setDate(from.getDate() - 6);
+      return { from, to, label: "Last 7 days: " + fmt(from) + " - " + fmt(to) };
     }
     if (preset === "month") {
       const from = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -82,7 +82,7 @@
     let visible = 0;
     rows.forEach((row) => {
       const d = parseInputDate(row.dataset.date);
-      const show = d && d >= from && d <= to;
+      const show = (!from && !to) || (d && d >= from && d <= to);
       row.style.display = show ? "" : "none";
       if (show) visible += 1;
     });
@@ -149,8 +149,8 @@
 
       const range = rangeFor(preset, fromEl, toEl);
       if (labelEl) labelEl.textContent = range.label;
-      root.dataset.from = toInputDate(range.from);
-      root.dataset.to = toInputDate(range.to);
+      root.dataset.from = range.from ? toInputDate(range.from) : "";
+      root.dataset.to = range.to ? toInputDate(range.to) : "";
       root.dataset.preset = preset;
 
       filterRows(root, range.from, range.to);

@@ -1,4 +1,5 @@
 (function () {
+  let logoutTrigger = null;
   function ensureModal() {
     if (document.getElementById("logoutOverlay")) return;
 
@@ -32,6 +33,7 @@
       overlay.classList.remove("open");
       overlay.style.display = "none";
       overlay.setAttribute("aria-hidden", "true");
+      logoutTrigger?.focus();
     };
 
     const open = () => {
@@ -39,6 +41,7 @@
       overlay.style.display = "flex";
       overlay.classList.add("open");
       overlay.setAttribute("aria-hidden", "false");
+      document.getElementById("logoutCancel").focus();
     };
 
     document.getElementById("logoutCancel").addEventListener("click", (e) => {
@@ -46,19 +49,39 @@
       e.stopPropagation();
       close();
     });
-    document.getElementById("logoutConfirm").addEventListener("click", (e) => {
+    document.getElementById("logoutConfirm").addEventListener("click", async (e) => {
       e.preventDefault();
       e.stopPropagation();
-      if (window.MaslogDB?.logout) MaslogDB.logout();
-      else localStorage.removeItem("maslog_session_v2");
+      if (window.MaslogDB?.logout) await Promise.resolve(MaslogDB.logout()).catch(() => {});
+      else if (window.MaslogConfig?.clearSession) window.MaslogConfig.clearSession();
+      else {
+        localStorage.removeItem("maslog_admin_session_v2");
+        try {
+          if (JSON.parse(localStorage.getItem("maslog_session_v2") || "null")?.role === "admin") {
+            localStorage.removeItem("maslog_session_v2");
+          }
+        } catch { /* A malformed legacy value cannot restore an Admin session. */ }
+      }
       localStorage.removeItem("portal");
-      window.location.href = "index.html";
+      window.location.replace("index.html");
     });
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay) close();
     });
     document.addEventListener("keydown", (e) => {
+      if (overlay.hidden) return;
       if (e.key === "Escape") close();
+      if (e.key === "Tab") {
+        const cancel = document.getElementById("logoutCancel");
+        const confirm = document.getElementById("logoutConfirm");
+        if (e.shiftKey && document.activeElement === cancel) {
+          e.preventDefault();
+          confirm.focus();
+        } else if (!e.shiftKey && document.activeElement === confirm) {
+          e.preventDefault();
+          cancel.focus();
+        }
+      }
     });
 
     overlay._openLogout = open;
@@ -68,15 +91,22 @@
   function openModal(e) {
     e.preventDefault();
     e.stopPropagation();
+    logoutTrigger = e.currentTarget;
     ensureModal();
     const overlay = document.getElementById("logoutOverlay");
     if (overlay && overlay._openLogout) overlay._openLogout();
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function setupLogout() {
     ensureModal();
     document.querySelectorAll("a.btn-logout").forEach((link) => {
       link.addEventListener("click", openModal);
     });
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupLogout);
+  } else {
+    setupLogout();
+  }
 })();
