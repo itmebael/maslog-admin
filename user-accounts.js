@@ -43,7 +43,7 @@
       const initials = String(u.full_name || '?').split(/\s+/).filter(Boolean).slice(0,2).map(n => n[0]).join('').toUpperCase();
       const login = u.last_login_at ? new Date(u.last_login_at).toLocaleString('en-PH',{timeZone:'Asia/Manila',dateStyle:'medium',timeStyle:'short'}) : 'Never logged in';
       const status = u.archived ? 'archived' : accountStatus(u);
-      return `<tr><td><div class="account-person"><span class="account-avatar">${escape(initials)}</span><div><strong>${escape(u.full_name || 'Name unavailable')}</strong><small>${escape(u.phone || 'No phone number')}</small></div></div></td><td>${escape(u.email)}</td><td><span class="account-role ${escape(code)}">${escape(roleName(code))}</span></td><td><span class="account-status ${escape(status)}">${escape(status)}</span></td><td>${escape(login)}</td><td><div class="account-actions"><button type="button" data-view="${u.id}">View</button>${code === 'client' && !u.archived ? `<button type="button" data-edit="${u.id}">Edit</button>` : ''}${u.archived ? '' : `<button type="button" class="account-archive" data-archive="${u.id}" ${String(u.id) === String(MaslogConfig.getSession()?.userId) ? 'disabled title="You cannot archive your own account"' : ''}>Archive</button>`}</div></td></tr>`;
+      return `<tr><td><div class="account-person"><span class="account-avatar">${escape(initials)}</span><div><strong>${escape(u.full_name || 'Name unavailable')}</strong><small>${escape(u.phone || 'No phone number')}</small></div></div></td><td>${escape(u.email)}</td><td><span class="account-role ${escape(code)}">${escape(roleName(code))}</span></td><td><span class="account-status ${escape(status)}">${escape(status)}</span></td><td>${escape(login)}</td><td><div class="account-actions"><button type="button" data-view="${u.id}">View</button>${code === 'staff' && !u.archived ? `<button type="button" data-edit="${u.id}">Edit</button>` : ''}${u.archived ? '' : `<button type="button" class="account-archive" data-archive="${u.id}" ${String(u.id) === String(MaslogConfig.getSession()?.userId) ? 'disabled title="You cannot archive your own account"' : ''}>Archive</button>`}</div></td></tr>`;
     }).join('') || '<tr><td colspan="6">No accounts match your filters.</td></tr>';
     info.textContent = `Showing ${filtered.length ? (page-1)*8+1 : 0}–${Math.min(page*8,filtered.length)} of ${filtered.length} users`;
     section.querySelector('[data-page]').textContent = `${page} / ${pages}`;
@@ -189,6 +189,7 @@
   function openAccount(id, editing) {
     dialog.classList.remove('account-create-dialog');
     const user = users.find(u => String(u.id) === id); if (!user) return;
+    if (editing && user.roles?.role_code !== 'staff') return;
     if (!editing && user.roles?.role_code === 'client') {
       openRegistration(user);
       return;
