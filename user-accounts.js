@@ -195,6 +195,9 @@
       return;
     }
     dialog.innerHTML = `<form><h2>${editing ? 'Edit Account' : 'Account Details'}</h2><p>${escape(roleName(user.roles?.role_code))} · User ID ${user.id}</p><label>Name<input name="full_name" required maxlength="150" value="${escape(user.full_name)}"></label><label>Email<input name="email" type="email" required value="${escape(user.email)}"></label><label>Phone<input name="phone" value="${escape(user.phone)}"></label><label>Status<select name="status">${['active','inactive','pending','suspended'].map(s => `<option ${s===user.status?'selected':''}>${s}</option>`).join('')}</select></label><p data-error role="status"></p><footer>${user.roles?.role_code==='client'?'<a href="user-management.html?view=registrations">Review registration</a>':''}<button type="button" data-close>Close</button>${editing?'<button class="btn btn-primary" type="submit">Save Changes</button>':''}</footer></form>`;
+    const phoneField = dialog.querySelector('[name="phone"]');
+    phoneField.type = 'tel';
+    phoneField.inputMode = 'numeric';
     const registrationLink = dialog.querySelector('a');
     if (registrationLink) registrationLink.onclick = event => {
       event.preventDefault();

@@ -3,6 +3,23 @@
  * Publishable key is safe for browser use (RLS must be configured).
  */
 (function (global) {
+  // Keep number-only fields clean while users type or paste. Native validation
+  // continues to enforce required values, ranges, and digit counts.
+  document.addEventListener("input", (event) => {
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement)) return;
+    const numberOnly = field.type === "number" || field.type === "tel" ||
+      field.inputMode === "numeric";
+    if (!numberOnly) return;
+    const start = field.selectionStart;
+    const before = field.value;
+    const after = before.replace(/\D/g, "");
+    if (before === after) return;
+    const removedBeforeCaret = start === null ? 0 : before.slice(0, start).length - before.slice(0, start).replace(/\D/g, "").length;
+    field.value = after;
+    if (start !== null && field.type !== "number") field.setSelectionRange(Math.max(0, start - removedBeforeCaret), Math.max(0, start - removedBeforeCaret));
+  });
+
   const SUPABASE_URL = "https://ghabfpeaoksvqfntgrff.supabase.co";
   const SUPABASE_KEY = "sb_publishable_Bs7EYqOC__GO21Z1T6f6Mw_AdN8rBbo";
 
