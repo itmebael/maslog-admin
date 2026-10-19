@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="date-range.css?v=2" />
   <script>try{const s=JSON.parse(localStorage.getItem("maslog_session_v2")||"null");localStorage.setItem("portal",s?.role==="staff"?"staff":"admin");}catch{localStorage.setItem("portal","admin");}</script>
   <script src="portal-nav.js?v=12" defer></script>
-  <script src="admin-logout.js?v=5" defer></script>
+  <script src="admin-logout.js?v=6" defer></script>
   <script src="date-range.js?v=8" defer></script>
   <link rel="stylesheet" href="admin-responsive.css?v=2" />
   <link rel="stylesheet" href="sales-monitoring.css?v=2" />
@@ -138,7 +138,7 @@
     <div class="section-head sales-table-head">
       <h2 id="salesPreviewTitle">Sales Preview</h2>
       <div class="sales-preview-actions">
-        <button type="button" class="btn btn-primary" id="exportSales">Export CSV</button>
+        <button type="button" class="btn btn-primary" id="exportSales">Export Excel</button>
         <button type="button" class="btn" id="closeSalesPreview" aria-label="Close preview">Close</button>
       </div>
     </div>
@@ -148,6 +148,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
   <script src="maslog-db.js?v=7"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>
     const salesBody = document.getElementById("salesBody");
     const salesType = document.getElementById("type");
@@ -172,21 +173,20 @@
     document.getElementById("closeSalesPreview").addEventListener("click", () => salesPreview.close());
     document.getElementById("exportSales").addEventListener("click", () => {
       if (!previewSnapshot.length) return;
-      const csvCell = (value) => {
-        const safe = typeof value === "number" ? String(value) : String(value ?? "").replace(/^(\s*[=+@-])/, "'$1");
-        return '"' + safe.replace(/"/g, '""') + '"';
-      };
+      if (!window.XLSX) {
+        alert("Excel export could not load. Please refresh the page and try again.");
+        return;
+      }
       const total = previewSnapshot.reduce((sum, row) => sum + row[5], 0);
-      const csv = [salesColumns, ...previewSnapshot, ["Total Sales", "", "", "", "", total]]
-        .map((row) => row.map(csvCell).join(",")).join("\r\n");
-      const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `maslog-sales-${dateKey(new Date())}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const sheet = XLSX.utils.aoa_to_sheet([salesColumns, ...previewSnapshot, ["Total Sales", "", "", "", "", total]]);
+      sheet["!cols"] = [32, 24, 30, 24, 22, 20].map((wch) => ({ wch }));
+      sheet["!autofilter"] = { ref: `A1:F${previewSnapshot.length + 1}` };
+      for (let row = 2; row <= previewSnapshot.length + 2; row++) {
+        sheet[`F${row}`].z = '#,##0.00';
+      }
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, sheet, "Sales");
+      XLSX.writeFile(workbook, `maslog-sales-${dateKey(new Date())}.xlsx`);
     });
 
     function escapeStaffName(value) {

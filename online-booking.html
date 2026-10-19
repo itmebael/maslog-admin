@@ -11,12 +11,11 @@
   <link rel="stylesheet" href="admin-extra.css?v=7" />
   <link rel="stylesheet" href="date-range.css?v=2" />
   <script src="portal-nav.js?v=12" defer></script>
-  <script src="admin-logout.js?v=5" defer></script>
+  <script src="admin-logout.js?v=6" defer></script>
   <script src="date-range.js?v=8" defer></script>
   <style>
     .monitor-only { display: none !important; }
-    #bookingBody .actions,
-    #bookingBody td:nth-child(9) {
+    #bookingBody .actions {
       display: none !important;
     }
     #bookingBody tr[data-code] { cursor: pointer; }
@@ -232,7 +231,7 @@
             <input id="searchBooking" type="search" placeholder="ID, name, or contact..." />
           </div>
           <div class="filter-field date-range-field" data-date-range data-default="day">
-            <label for="bookingDateRange">Date Range</label>
+            <label for="bookingDateRange">Submitted Date Range</label>
             <div class="date-range">
               <select id="bookingDateRange" data-preset-select aria-label="Date range">
                 <option value="day">Day</option>
@@ -274,7 +273,8 @@
                   <th>Booking ID</th>
                   <th>Customer</th>
                   <th>Contact</th>
-                  <th>Date</th>
+                  <th>Submitted Date</th>
+                  <th>Requested Booking Date</th>
                   <th>Package / Service</th>
                   <th>Guests</th>
                   <th>Status</th>
@@ -381,7 +381,7 @@
     function isInActiveRange(booking) {
       const { from, to } = getActiveRange();
       if (!from || !to) return true;
-      const d = parseLocalDateKey(dateKey(booking.date));
+      const d = parseLocalDateKey(dateKey(booking.createdAt));
       return !!d && d >= from && d <= to;
     }
 
@@ -433,7 +433,7 @@
         ...(bookingIdLabel(booking) !== booking.code ? [["Original Booking Code", booking.code]] : []),
         ["Customer", booking.customer || "-"],
         ["Contact", booking.contact || "-"],
-        ["Date", dateLabel(booking.date) || "-"],
+        ["Requested Booking Date", dateLabel(booking.date) || "-"],
         ["Package / Service", booking.propertyName || "-"],
         ["Guests", `${booking.guests || 0} (${guestBreakdown})`],
         ["Booking Status", booking.status || "pending"],
@@ -556,16 +556,17 @@
       updateBookingStats(filtered);
 
       if (!filtered.length) {
-        bookingBody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#6b7280;padding:1.2rem;">No online bookings found in the database</td></tr>';
+        bookingBody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#6b7280;padding:1.2rem;">No online bookings found in the database</td></tr>';
         return;
       }
 
       bookingBody.innerHTML = filtered.map((b) => `
-        <tr data-code="${escapeHtml(b.code || "")}" data-date="${dateKey(b.date)}" tabindex="0">
+        <tr data-code="${escapeHtml(b.code || "")}" data-date="${dateKey(b.createdAt)}" tabindex="0">
           <td class="link-id" title="${escapeHtml(b.code || "")}">${escapeHtml(bookingIdLabel(b))}</td>
           <td>${escapeHtml(b.customer || "")}</td>
           <td>${escapeHtml(b.contact || "")}</td>
-          <td>${dateLabel(b.date)}</td>
+          <td>${dateLabel(dateKey(b.createdAt)) || "-"}</td>
+          <td>${dateLabel(b.date) || "-"}</td>
           <td>${escapeHtml(b.propertyName || "")}</td>
           <td>${b.guests || 0}</td>
           <td><span class="tag ${statusClass(b.status)}">${escapeHtml(b.status || "pending")}</span></td>
@@ -632,7 +633,7 @@
         }
         renderBookings();
       } catch (err) {
-        bookingBody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#b42318;padding:1.2rem;">${err.message || "Failed to load online bookings"}</td></tr>`;
+        bookingBody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#b42318;padding:1.2rem;">${err.message || "Failed to load online bookings"}</td></tr>`;
       }
     }
     statusFilter.addEventListener("change", renderBookings);
