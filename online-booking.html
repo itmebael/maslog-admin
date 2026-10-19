@@ -144,6 +144,18 @@
     }
   </style>
   <link rel="stylesheet" href="admin-responsive.css?v=2" />
+  <style>
+    .filters.booking-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1rem; }
+    .booking-filters .filter-field,
+    .booking-filters .date-range-field:has(.date-range-custom.open) { min-width: 0; width: 100%; max-width: none; gap: 0; }
+    .booking-filters .filter-field label { display: block; margin: 0 0 0.5rem; line-height: 1.2; }
+    .booking-filters .filter-field input,
+    .booking-filters .filter-field select { box-sizing: border-box; width: 100%; height: 46px; font: inherit; padding: 0.65rem 0.85rem; }
+    .booking-filters .date-range select { padding-right: 2rem; }
+    @media (max-width: 700px) {
+      .filters.booking-filters { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
 </head>
 <body>
   <div class="shell">
@@ -214,15 +226,15 @@
           </article>
         </section>
 
-        <form class="filters" onsubmit="return false;">
-          <div class="filter-field" style="flex:1;min-width:180px;">
+        <form class="filters booking-filters" onsubmit="return false;">
+          <div class="filter-field">
             <label for="searchBooking">Search Booking</label>
             <input id="searchBooking" type="search" placeholder="ID, name, or contact..." />
           </div>
           <div class="filter-field date-range-field" data-date-range data-default="day">
-            <label>Date Range</label>
+            <label for="bookingDateRange">Date Range</label>
             <div class="date-range">
-              <select data-preset-select aria-label="Date range">
+              <select id="bookingDateRange" data-preset-select aria-label="Date range">
                 <option value="day">Day</option>
                 <option value="week">Week</option>
                 <option value="month">Month</option>

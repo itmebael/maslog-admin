@@ -83,15 +83,15 @@
           </article>
         </section>
 
-        <form class="filters" onsubmit="return false;">
-          <div class="filter-field" style="flex:1;min-width:180px;">
+        <form class="filters history-filters" onsubmit="return false;">
+          <div class="filter-field">
             <label for="txQuery">Search</label>
             <input id="txQuery" type="search" placeholder="MS-2026-0001" />
           </div>
           <div class="filter-field date-range-field" data-date-range data-default="day">
-            <label>Date Range</label>
+            <label for="historyDateRange">Date Range</label>
             <div class="date-range">
-              <select data-preset-select aria-label="Date range">
+              <select id="historyDateRange" data-preset-select aria-label="Date range">
                 <option value="day">Day</option>
                 <option value="week">Week</option>
                 <option value="month">Month</option>
@@ -120,8 +120,8 @@
             </select>
           </div>
           <button type="button" class="btn btn-primary" id="exportExcel">
-            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-            Export Excel
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
           </button>
         </form>
 
@@ -166,6 +166,22 @@
     <div class="export-preview-actions"><button type="button" class="btn btn-primary" id="confirmExport">Download Excel</button></div>
   </dialog>
   <style>
+    .filters.history-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: start; gap: 1rem; }
+    .history-filters .filter-field,
+    .history-filters .date-range-field:has(.date-range-custom.open) { min-width: 0; width: 100%; max-width: none; gap: 0; }
+    .history-filters .filter-field label { display: block; margin: 0 0 0.5rem; line-height: 1.2; }
+    .history-filters .filter-field input,
+    .history-filters .filter-field select { box-sizing: border-box; width: 100%; height: 46px; font: inherit; padding: 0.65rem 0.85rem; }
+    .history-filters .date-range select { padding-right: 2rem; }
+    .history-filters #exportExcel { height: 46px; margin-top: calc(0.72rem * 1.2 + 0.5rem); white-space: nowrap; }
+    @media (max-width: 1100px) {
+      .filters.history-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .history-filters #exportExcel { margin-top: 0; justify-self: start; }
+    }
+    @media (max-width: 600px) {
+      .filters.history-filters { grid-template-columns: minmax(0, 1fr); }
+      .history-filters #exportExcel { width: 100%; justify-content: center; }
+    }
     #exportPreview { box-sizing: border-box; width: min(1000px, calc(100vw - 32px)); max-height: 90vh; overflow: auto; margin: auto; border: 0; border-radius: 16px; padding: 1.5rem; color: #1b4332; }
     #exportPreview::backdrop { background: rgba(8, 28, 18, 0.6); }
     .export-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
