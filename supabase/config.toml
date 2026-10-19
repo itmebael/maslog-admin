@@ -1,3 +1,7 @@
 [functions.admin-documents]
 # This function checks its own opaque admin session, not a Supabase Auth JWT.
 verify_jwt = false
+
+[functions.portal-login]
+# Validates the existing portal password before issuing a Supabase Auth session.
+verify_jwt = false
