@@ -50,12 +50,13 @@
       return { from, to, label: "Last 7 days: " + fmt(from) + " - " + fmt(to) };
     }
     if (preset === "month") {
-      const from = new Date(now.getFullYear(), now.getMonth(), 1);
-      const to = endOfDay(new Date(now.getFullYear(), now.getMonth() + 1, 0));
+      const from = startOfDay(now);
+      from.setDate(from.getDate() - 29);
+      const to = endOfDay(now);
       return {
         from: startOfDay(from),
         to,
-        label: "This month · " + from.toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+        label: "Last 30 days: " + fmt(from) + " - " + fmt(to),
       };
     }
     let from = parseInputDate(fromEl?.value) || startOfDay(now);
@@ -122,22 +123,13 @@
     const fromEl = root.querySelector("[data-from]");
     const toEl = root.querySelector("[data-to]");
     const labelEl = root.querySelector("[data-label]");
-    let applyCustomBtn = root.querySelector("[data-apply-custom]");
-    if (!applyCustomBtn && customBox) {
-      applyCustomBtn = document.createElement("button");
-      applyCustomBtn.type = "button";
-      applyCustomBtn.textContent = "Apply Dates";
-      applyCustomBtn.setAttribute("data-apply-custom", "");
-      applyCustomBtn.hidden = true;
-      customBox.appendChild(applyCustomBtn);
-    }
+    root.querySelectorAll("[data-apply-custom]").forEach(button => button.remove());
     const initial = root.dataset.default || "day";
     select.value = initial;
 
     function apply(preset) {
       select.value = preset;
       if (customBox) customBox.classList.toggle("open", preset === "custom");
-      if (applyCustomBtn) applyCustomBtn.hidden = preset !== "custom";
 
       if (preset === "custom" && fromEl && toEl && !fromEl.value) {
         const now = new Date();
@@ -171,7 +163,6 @@
     toEl?.addEventListener("change", () => {
       if (select.value === "custom") apply("custom");
     });
-    applyCustomBtn?.addEventListener("click", () => apply("custom"));
 
     const form = root.closest("form");
     form?.addEventListener("submit", (e) => {

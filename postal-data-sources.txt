@@ -1,0 +1,20 @@
+ZIP data sources:
+- philippine-zip-codes.json and philippine-zip-provinces.json:
+  https://github.com/karltanjuan/philippine_location
+  MIT license: philippine-zip-LICENSE.txt
+- philippine-postal-areas.json:
+  https://gist.github.com/chrisbjr/784565232f10cba6530856dc7fda367a
+Downloaded 2026-10-19. ZIP autofill requires an exact normalized province/city
+match and one distinct code. Missing or ambiguous entries require manual entry.
+
+Pateros municipality default: 1620; Santa Ana override: 1621.
+References:
+https://kwf.gov.ph/wp-content/uploads/2016/03/Patnubay-sa-Korepondensiya-Opisyal_ikaapat-na-edisyon_ikalawang-limbag.pdf
+https://phl.postcodequery.com/en/NjhxdQ%3D%3D.html
+
+
+Official priority dataset: philippine-official-zip-codes.json
+Source: https://phlpost.gov.ph/zip-code-locator/
+Extracted 2026-10-19: all 959 populated four-column postal records.
+Official exact province/city matches take priority over legacy datasets.
+

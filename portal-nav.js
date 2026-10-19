@@ -21,6 +21,7 @@
         return;
       }
       localStorage.setItem("portal", "admin");
+      setupBookingNotifications();
       refreshPendingBookingBadge();
       const nav = document.querySelector(".sidebar .nav");
       if (nav && !nav.querySelector('a[href="system-logs.html"]')) {
@@ -104,6 +105,89 @@
 
   function findOnlineBookingLink() {
     return document.querySelector('.sidebar .nav a[href="online-booking.html"]');
+  }
+
+  function setupBookingNotifications() {
+    const host = document.querySelector(".top-actions");
+    if (!host || document.querySelector(".booking-notifications")) return;
+    const style = document.createElement("style");
+    style.textContent = `
+      .hero .top-actions .booking-profile-actions { display:flex; flex-direction:row; align-items:center; justify-content:flex-end; gap:16px; flex:none; align-self:flex-end; max-width:100%; }
+      .hero .booking-profile-actions .profile { align-self:center; }
+      .booking-notifications { position:relative; color:#243c34; }
+      .booking-notification-bell { position:relative; width:44px; height:44px; display:grid; place-items:center; border:1px solid #dce9e2; border-radius:50%; background:white; color:#0d3b2e; cursor:pointer; }
+      .booking-notification-bell svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; }
+      .booking-notification-count { position:absolute; top:-5px; right:-7px; min-width:21px; padding:2px 5px; border-radius:20px; background:#c92b36; color:white; font-size:11px; font-weight:700; }
+      .booking-notification-panel { position:fixed; box-sizing:border-box; width:min(350px,calc(100vw - 32px)); z-index:1100; overflow-y:auto; color:#243c34; background:white; border:1px solid #dce9e2; border-radius:12px; box-shadow:0 12px 32px #102f3026; padding:16px; text-align:left; }
+      .booking-notification-panel[hidden], .booking-notification-count[hidden] { display:none!important; }
+      .booking-notification-panel h3 { font-size:16px; margin:0 0 12px; color:#0d3b2e; }
+      .booking-notification-panel a { display:flex; justify-content:space-between; gap:16px; padding:12px 4px; color:#243c34; border-bottom:1px solid #eef1f4; text-decoration:none; font-size:14px; }
+      .booking-notification-panel a:hover { background:#f0f8f3; }
+      .booking-notification-panel p { margin:12px 0 0; font-size:12px; color:#61756a; }
+    `;
+    document.head.append(style);
+    const root = document.createElement("div"); root.className = "booking-notifications";
+    root.innerHTML = `<button class="booking-notification-bell" type="button" aria-label="Booking notifications" aria-expanded="false" aria-controls="booking-notification-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="booking-notification-count" hidden></span></button><section class="booking-notification-panel" id="booking-notification-panel" aria-label="Booking notifications" hidden><h3>Booking notifications</h3><a href="online-booking.html?status=pending">Pending requests <strong data-pending>—</strong></a><a href="online-booking.html?status=cancelled">Cancelled bookings <strong data-cancelled>—</strong></a><p role="status">Loading notifications…</p></section>`;
+    const profileActions = document.createElement("div");
+    profileActions.className = "booking-profile-actions";
+    const profile = host.querySelector(".profile");
+    if (profile) {
+      profile.before(profileActions);
+      profileActions.append(root, profile);
+    } else {
+      profileActions.append(root);
+      host.prepend(profileActions);
+    }
+    const button = root.querySelector("button"), panel = root.querySelector("section");
+    const badge = root.querySelector(".booking-notification-count"), message = root.querySelector("p");
+    // Keep the dropdown outside the banner's stacking context.
+    document.body.append(panel);
+    function positionPanel() {
+      if (panel.hidden) return;
+      const rect = button.getBoundingClientRect();
+      const width = panel.getBoundingClientRect().width;
+      const top = Math.max(16, Math.min(rect.bottom + 8, window.innerHeight - 80));
+      panel.style.left = Math.max(16, Math.min(rect.right - width, window.innerWidth - width - 16)) + "px";
+      panel.style.top = top + "px";
+      panel.style.maxHeight = Math.max(48, window.innerHeight - top - 16) + "px";
+    }
+    window.addEventListener("resize", positionPanel);
+    window.addEventListener("scroll", positionPanel, true);
+    const close = () => {
+      panel.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+    };
+    button.onclick = () => {
+      panel.hidden = !panel.hidden;
+      button.setAttribute("aria-expanded", String(!panel.hidden));
+      if (!panel.hidden) { positionPanel(); refresh(); }
+    };
+    document.addEventListener("click", event => { if (!root.contains(event.target) && !panel.contains(event.target)) close(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && !panel.hidden) { close(); button.focus(); } });
+    let running = false;
+    async function refresh() {
+      if (running || document.hidden) return;
+      running = true;
+      try {
+        const db = await waitForMaslogDB();
+        if (!db?.getBookingNotificationCounts) throw Error("Notifications unavailable");
+        const counts = await db.getBookingNotificationCounts();
+        panel.querySelector("[data-pending]").textContent = counts.pending;
+        panel.querySelector("[data-cancelled]").textContent = counts.cancelled;
+        const total = counts.pending + counts.cancelled;
+        badge.textContent = total > 99 ? "99+" : String(total); badge.hidden = !total;
+        button.setAttribute("aria-label", `Booking notifications: ${counts.pending} pending requests, ${counts.cancelled} cancelled bookings`);
+        message.textContent = total ? "Current totals · refreshes every 30 seconds" : "No pending or cancelled bookings.";
+        setPendingBookingBadge(counts.pending);
+      } catch {
+        message.textContent = "Could not refresh notifications. Open the bell to retry.";
+      } finally { running = false; }
+    }
+    refresh();
+    setInterval(refresh, 30000);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("maslog:booking-status-changed", refresh);
   }
 
   function setPendingBookingBadge(count) {

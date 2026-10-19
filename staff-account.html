@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="admin.css?v=7" />
   <link rel="stylesheet" href="admin-extra.css?v=7" />
   <script>try{const s=JSON.parse(localStorage.getItem("maslog_session_v2")||"null");localStorage.setItem("portal",s?.role==="staff"?"staff":"admin");}catch{localStorage.setItem("portal","admin");}</script>
-  <script src="portal-nav.js?v=9" defer></script>
+  <script src="portal-nav.js?v=12" defer></script>
   <script src="admin-logout.js?v=5" defer></script>
   <style>
     .staff-modal-overlay {
@@ -391,7 +391,7 @@
           <div class="form-field password-field" id="staffPasswordField">
             <label for="staffPassword">Password</label>
             <div class="password-control">
-            <input id="staffPassword" type="password" placeholder="Exactly 6 characters" minlength="6" maxlength="6" autocomplete="new-password" />
+            <input id="staffPassword" type="password" placeholder="Exactly 8 characters" minlength="8" maxlength="8" autocomplete="new-password" />
             <button type="button" class="password-toggle" data-password-target="staffPassword" aria-label="Show password" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
             </button>
@@ -400,7 +400,7 @@
           <div class="form-field password-field" id="staffConfirmField">
             <label for="staffConfirm">Confirm Password</label>
             <div class="password-control">
-            <input id="staffConfirm" type="password" placeholder="Re-enter password" minlength="6" maxlength="6" autocomplete="new-password" />
+            <input id="staffConfirm" type="password" placeholder="Re-enter password" minlength="8" maxlength="8" autocomplete="new-password" />
             <button type="button" class="password-toggle" data-password-target="staffConfirm" aria-label="Show confirm password" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
             </button>
@@ -420,7 +420,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
-  <script src="maslog-db.js?v=6"></script>
+  <script src="maslog-db.js?v=7"></script>
 
   <script>
     const AVATAR_COLORS = ["#27ae60", "#9b59b6", "#3498db", "#e67e22", "#1abc9c", "#2980b9", "#8e44ad", "#16a085"];
@@ -640,8 +640,8 @@
         showToast("Contact number must contain exactly 11 digits");
         return;
       }
-      if ((!editingId || password) && password.length !== 6) {
-        showToast("Password must be exactly 6 characters");
+      if ((!editingId || password) && password.length !== 8) {
+        showToast("Password must be exactly 8 characters");
         return;
       }
       if (password !== confirm) {
@@ -716,14 +716,11 @@
       let from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       let to = new Date(from);
       if (period === "week") {
-        from.setDate(from.getDate() - from.getDay());
-        to = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 6);
+        from.setDate(from.getDate() - 6);
       } else if (period === "month") {
-        from = new Date(now.getFullYear(), now.getMonth(), 1);
-        to = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+        from.setDate(from.getDate() - 29);
       } else if (period === "year") {
-        from = new Date(now.getFullYear(), 0, 1);
-        to = new Date(now.getFullYear(), 11, 31);
+        from.setDate(from.getDate() - 364);
       } else if (period === "custom") {
         if (!limitPerformanceDates()) return null;
         from = new Date(`${document.getElementById("performanceFrom").value}T00:00:00`);

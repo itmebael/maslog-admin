@@ -123,3 +123,9 @@ html.registration-popup .btn-reject { background:#ff3654; color:white; border-ra
 .registration-personal,.registration-bookings { padding:16px; border:1px solid #deebf2; border-radius:11px; }
 .registration-personal p,.registration-bookings p { display:flex; gap:16px; justify-content:space-between; padding:10px 0; border-bottom:1px solid #edf2f5; font-size:13px; color:#52778c; }
 @media(max-width:500px) { .registration-summary { flex-wrap:wrap; } .registration-status { margin-left:78px; } html.registration-popup .detail-grid { grid-template-columns:1fr; } }
+
+.account-password-field { position:relative; }
+.account-password-field input { width:100%; box-sizing:border-box; padding-right:44px; }
+.account-password-toggle { position:absolute; right:5px; top:50%; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; padding:7px; border:0; background:transparent; color:#23566a; cursor:pointer; }
+.account-password-toggle:focus-visible { outline:2px solid #23566a; border-radius:4px; }
+

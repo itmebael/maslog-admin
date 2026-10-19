@@ -11,9 +11,9 @@
   <link rel="stylesheet" href="admin-extra.css?v=7" />
   <link rel="stylesheet" href="date-range.css?v=2" />
   <script>try{const s=JSON.parse(localStorage.getItem("maslog_session_v2")||"null");localStorage.setItem("portal",s?.role==="staff"?"staff":"admin");}catch{localStorage.setItem("portal","admin");}</script>
-  <script src="portal-nav.js?v=9" defer></script>
+  <script src="portal-nav.js?v=12" defer></script>
   <script src="admin-logout.js?v=5" defer></script>
-  <script src="date-range.js?v=7" defer></script>
+  <script src="date-range.js?v=8" defer></script>
   <link rel="stylesheet" href="admin-responsive.css?v=2" />
 </head>
 <body>
@@ -76,7 +76,7 @@
             <span class="today-badge">Today</span>
             <p class="label">Total Transaction</p>
             <p class="value" id="salesCount">0</p>
-            <p class="meta">All monitored records</p>
+            <p class="meta">Sales transactions only</p>
           </article>
         </section>
 
@@ -257,7 +257,7 @@
         const transactions = await MaslogDB.listAdminTransactions();
         const staff = await MaslogDB.listTransactionStaff(transactions);
         staffNames = new Map(staff.map((person) => [String(person.id), person.name || person.email || `Staff ${person.id}`]));
-        salesRows = transactions.slice()
+        salesRows = transactions.filter(MaslogDB.isRevenueTransaction)
           .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
         const selectedStaff = staffFilter.value;
         const staffCounts = new Map();

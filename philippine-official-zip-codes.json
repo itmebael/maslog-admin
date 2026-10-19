@@ -1,0 +1,5756 @@
+[
+    {
+        "region":  "NCR (National Capital Region)",
+        "province":  "Metro Manila",
+        "city":  "Pandacan",
+        "zip":  "1011"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Apayao",
+        "city":  "Santa Marcela",
+        "zip":  "3811"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Kalinga",
+        "city":  "Tabuk City",
+        "zip":  "3800"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Kalinga",
+        "city":  "Tanudan",
+        "zip":  "3805"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Kalinga",
+        "city":  "Tinglayan",
+        "zip":  "3804"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Kalinga",
+        "city":  "Balbalan",
+        "zip":  "3801"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Apayao",
+        "city":  "Calanasan",
+        "zip":  "3814"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Apayao",
+        "city":  "Conner",
+        "zip":  "3807"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Apayao",
+        "city":  "Flora",
+        "zip":  "3810"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Apayao",
+        "city":  "Kabugao",
+        "zip":  "3809"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Apayao",
+        "city":  "Luna",
+        "zip":  "3813"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Kalinga",
+        "city":  "Lubuagan",
+        "zip":  "3802"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Kalinga",
+        "city":  "Pasil",
+        "zip":  "3803"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Kalinga",
+        "city":  "Pinukpok",
+        "zip":  "3806"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Apayao",
+        "city":  "Pudtol",
+        "zip":  "3812"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Kalinga",
+        "city":  "Rizal",
+        "zip":  "3808"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Ifugao",
+        "city":  "Aguinaldo",
+        "zip":  "3606"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Ifugao",
+        "city":  "Asipulo",
+        "zip":  "3610"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Ifugao",
+        "city":  "Hingyon",
+        "zip":  "3607"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Ifugao",
+        "city":  "Banaue",
+        "zip":  "3601"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Ifugao",
+        "city":  "Hungduan",
+        "zip":  "3603"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Ifugao",
+        "city":  "Kiangan",
+        "zip":  "3604"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Ifugao",
+        "city":  "Lagawe",
+        "zip":  "3600"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Ifugao",
+        "city":  "Lamut",
+        "zip":  "3605"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Ifugao",
+        "city":  "Mayoyao",
+        "zip":  "3602"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Ifugao",
+        "city":  "Tinoc",
+        "zip":  "3609"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Ifugao",
+        "city":  "Alfonso Lista (formerly Potia)",
+        "zip":  "3608"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Tublay",
+        "zip":  "2615"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Sablan",
+        "zip":  "2614"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Tuba",
+        "zip":  "2603"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Philippine Military Academy (PMA)",
+        "zip":  "2602"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Atok",
+        "zip":  "2612"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Baguio City",
+        "zip":  "2600"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Bakun",
+        "zip":  "2610"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Bokod",
+        "zip":  "2605"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Buguias",
+        "zip":  "2607"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Itogon",
+        "zip":  "2604"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Kabayan",
+        "zip":  "2606"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Kapangan",
+        "zip":  "2613"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Kibungan",
+        "zip":  "2611"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "La Trinidad",
+        "zip":  "2601"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Benguet",
+        "city":  "Mankayan",
+        "zip":  "2608"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Peñarrubia",
+        "zip":  "2804"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Pidigan",
+        "zip":  "2806"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Pilar",
+        "zip":  "2812"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Sallapadan",
+        "zip":  "2818"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "San Isidro",
+        "zip":  "2809"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "San Juan",
+        "zip":  "2823"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "San Quintin",
+        "zip":  "2808"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Tayum",
+        "zip":  "2803"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Tineg",
+        "zip":  "2822"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Tubo",
+        "zip":  "2814"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Villaviciosa",
+        "zip":  "2811"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "La Paz",
+        "zip":  "2826"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Lacub",
+        "zip":  "2821"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Lagangilang",
+        "zip":  "2802"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Lagayan",
+        "zip":  "2824"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Langiden",
+        "zip":  "2807"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Licuan-Baay",
+        "zip":  "2819"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Luba",
+        "zip":  "2813"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Malibcong",
+        "zip":  "2820"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Manabo",
+        "zip":  "2810"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Bangued",
+        "zip":  "2800"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Boliney",
+        "zip":  "2815"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Bucay",
+        "zip":  "2805"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Bucloc",
+        "zip":  "2817"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Daguioman",
+        "zip":  "2816"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Danglas",
+        "zip":  "2825"
+    },
+    {
+        "region":  "CAR (Cordillera Administrative Region)",
+        "province":  "Abra",
+        "city":  "Dolores",
+        "zip":  "2801"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Irosin",
+        "zip":  "4707"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Juban",
+        "zip":  "4703"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Magallanes",
+        "zip":  "4705"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Matnog",
+        "zip":  "4708"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Pilar",
+        "zip":  "4714"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Prieto Diaz",
+        "zip":  "4711"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Sorsogon",
+        "zip":  "4700"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Sta. Magdalena",
+        "zip":  "4709"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Bacon",
+        "zip":  "4701"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Barcelona",
+        "zip":  "4712"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Bulan",
+        "zip":  "4706"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Bulusan",
+        "zip":  "4704"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Casiguran",
+        "zip":  "4702"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Castilla",
+        "zip":  "4713"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Donsol",
+        "zip":  "4715"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Sorsogon",
+        "city":  "Gubat",
+        "zip":  "4710"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Mandaon",
+        "zip":  "5411"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Masbate",
+        "zip":  "5400"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Milagros",
+        "zip":  "5410"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Mobo",
+        "zip":  "5401"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Monreal",
+        "zip":  "5418"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Palanas",
+        "zip":  "5404"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Pio V. Corpuz",
+        "zip":  "5406"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Placer",
+        "zip":  "5408"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "San Fernando",
+        "zip":  "5416"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "San Jacinto",
+        "zip":  "5417"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "San Pascual",
+        "zip":  "5420"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Uson",
+        "zip":  "5402"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Claveria",
+        "zip":  "5419"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Aroroy",
+        "zip":  "5414"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Baleno",
+        "zip":  "5413"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Balud",
+        "zip":  "5412"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Batuan",
+        "zip":  "5415"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Cataingan",
+        "zip":  "5405"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Cawayan",
+        "zip":  "5409"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Dimasalang",
+        "zip":  "5403"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Masbate",
+        "city":  "Esperanza",
+        "zip":  "5407"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Catanduanes",
+        "city":  "Bagamanoc",
+        "zip":  "4807"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Catanduanes",
+        "city":  "Baras",
+        "zip":  "4803"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Catanduanes",
+        "city":  "Bato",
+        "zip":  "4801"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Catanduanes",
+        "city":  "Caramoran",
+        "zip":  "4808"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Catanduanes",
+        "city":  "Gigmoto",
+        "zip":  "4804"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Catanduanes",
+        "city":  "Pandan",
+        "zip":  "4809"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Catanduanes",
+        "city":  "Panganiban",
+        "zip":  "4806"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Catanduanes",
+        "city":  "San Andres",
+        "zip":  "4810"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Catanduanes",
+        "city":  "San Miguel",
+        "zip":  "4802"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Catanduanes",
+        "city":  "Viga",
+        "zip":  "4805"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Catanduanes",
+        "city":  "Virac",
+        "zip":  "4800"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Siruma",
+        "zip":  "4427"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Tigaon",
+        "zip":  "4420"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Tinambac",
+        "zip":  "4426"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Sagnay",
+        "zip":  "4421"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "San Fernando",
+        "zip":  "4415"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "San Jose",
+        "zip":  "4423"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Sipocot",
+        "zip":  "4408"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Minalabac",
+        "zip":  "4414"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Nabua",
+        "zip":  "4434"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Naga City",
+        "zip":  "4400"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Ocampo",
+        "zip":  "4419"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Pamplona",
+        "zip":  "4416"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Pasacao",
+        "zip":  "4417"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Pili",
+        "zip":  "4418"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Presentacion",
+        "zip":  "4424"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Ragay",
+        "zip":  "4410"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Caramoan",
+        "zip":  "4429"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Del Gallego",
+        "zip":  "4411"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Gainza",
+        "zip":  "4412"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Garchitorena",
+        "zip":  "4428"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Goa",
+        "zip":  "4422"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Iriga City",
+        "zip":  "4431"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Lagonoy",
+        "zip":  "4425"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Libmanan",
+        "zip":  "4407"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Lupi",
+        "zip":  "4409"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Magarao",
+        "zip":  "4403"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Milaor",
+        "zip":  "4413"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Baao",
+        "zip":  "4432"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Balatan",
+        "zip":  "4436"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Bato",
+        "zip":  "4435"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Bombon",
+        "zip":  "4404"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Buhi",
+        "zip":  "4433"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Bula",
+        "zip":  "4430"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Cabusao",
+        "zip":  "4406"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Calabanga",
+        "zip":  "4405"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Camaligan",
+        "zip":  "4401"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Sur (Camsur)",
+        "city":  "Canaman",
+        "zip":  "4402"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "Basud",
+        "zip":  "4608"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "Capalonga",
+        "zip":  "4607"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "Daet",
+        "zip":  "4600"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "Jose Panganiban",
+        "zip":  "4606"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "Labo",
+        "zip":  "4604"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "Mercedes",
+        "zip":  "4601"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "Paracale",
+        "zip":  "4605"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "San Lorenzo Ruiz (formerly Imelda)",
+        "zip":  "4610"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "San Vicente",
+        "zip":  "4609"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "Sta. Elena",
+        "zip":  "4611"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "Talisay",
+        "zip":  "4602"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "Vinzons",
+        "zip":  "4603"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Camarines Norte",
+        "city":  "Tulay na Lupa",
+        "zip":  "4612"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Oas",
+        "zip":  "4505"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Pio Duran (Malacbalac)",
+        "zip":  "4516"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Polangui",
+        "zip":  "4506"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Rapu-Rapu",
+        "zip":  "4517"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Sto. Domingo",
+        "zip":  "4508"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Tabaco",
+        "zip":  "4511"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Tiwi",
+        "zip":  "4513"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Bacacay",
+        "zip":  "4509"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Camalig",
+        "zip":  "4502"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Daraga (Locsin)",
+        "zip":  "4501"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Guinobatan",
+        "zip":  "4503"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Jovellar",
+        "zip":  "4515"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Legazpi City",
+        "zip":  "4500"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Libon",
+        "zip":  "4507"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Ligao",
+        "zip":  "4504"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Malilipot",
+        "zip":  "4510"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Malinao",
+        "zip":  "4512"
+    },
+    {
+        "region":  "Region 5 (Bicol Region)",
+        "province":  "Albay",
+        "city":  "Manito",
+        "zip":  "4514"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Sta. Maria (formerly Imelda)",
+        "zip":  "5502"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Alcantara",
+        "zip":  "5509"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Banton (Jones)",
+        "zip":  "5515"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Calatrava",
+        "zip":  "5503"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Concepcion",
+        "zip":  "5516"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Corcuera",
+        "zip":  "5514"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Ferrol",
+        "zip":  "5506"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Looc",
+        "zip":  "5507"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Magdiwang",
+        "zip":  "5511"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Odiongan",
+        "zip":  "5505"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Romblon",
+        "zip":  "5500"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "San Agustin",
+        "zip":  "5501"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "San Andres",
+        "zip":  "5504"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "San fernando",
+        "zip":  "5513"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "San Jose",
+        "zip":  "5510"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Romblon",
+        "city":  "Sta. Fe",
+        "zip":  "5508"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Kalayaan",
+        "zip":  "5322"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Linapacan",
+        "zip":  "5314"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Magsaysay",
+        "zip":  "5319"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Narra (Panacan)",
+        "zip":  "5303"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Puerto Princesa City",
+        "zip":  "5300"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Quezon",
+        "zip":  "5304"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Rizal (Marcos)",
+        "zip":  "5323"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Roxas",
+        "zip":  "5308"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "San Vicente",
+        "zip":  "5309"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Sofronio Española",
+        "zip":  "5324"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Taytay",
+        "zip":  "5312"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Iwahig Penal Colony",
+        "zip":  "5301"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Aborlan",
+        "zip":  "5302"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Agutaya",
+        "zip":  "5320"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Araceli",
+        "zip":  "5311"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Balabac",
+        "zip":  "5307"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Batazara",
+        "zip":  "5306"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Brooke\u0027s Point",
+        "zip":  "5305"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Busuanga",
+        "zip":  "5317"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Cagayancillo",
+        "zip":  "5321"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Coron",
+        "zip":  "5316"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Culion",
+        "zip":  "5315"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Cuyo",
+        "zip":  "5318"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "Dumaran",
+        "zip":  "5310"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Palawan",
+        "city":  "El Nido (Baquit)",
+        "zip":  "5313"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Calapan",
+        "zip":  "5200"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Baco",
+        "zip":  "5201"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Bansud",
+        "zip":  "5210"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Bongabong",
+        "zip":  "5211"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Bulalacao",
+        "zip":  "5214"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Gloria",
+        "zip":  "5209"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Mansalay",
+        "zip":  "5213"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Naujan",
+        "zip":  "5204"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Pinamalayan",
+        "zip":  "5208"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Pola",
+        "zip":  "5206"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Puerto Galera",
+        "zip":  "5203"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Roxas",
+        "zip":  "5212"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "San Teodoro",
+        "zip":  "5202"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Socorro",
+        "zip":  "5207"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Oriental Mindoro",
+        "city":  "Victoria",
+        "zip":  "5205"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "Tilik",
+        "zip":  "5110"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "Abra de Ilog",
+        "zip":  "5108"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "Calintaan",
+        "zip":  "5102"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "Looc",
+        "zip":  "5111"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "Lubang",
+        "zip":  "5109"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "Magsaysay",
+        "zip":  "5101"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "Mamburao",
+        "zip":  "5106"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "Palauan",
+        "zip":  "5107"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "Rizal",
+        "zip":  "5103"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "Sablayan",
+        "zip":  "5104"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "San Jose",
+        "zip":  "5100"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Occidental Mindoro",
+        "city":  "Sta. Cruz",
+        "zip":  "5105"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Marinduque",
+        "city":  "Boac",
+        "zip":  "4900"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Marinduque",
+        "city":  "Buenavista",
+        "zip":  "4904"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Marinduque",
+        "city":  "Gasan",
+        "zip":  "4905"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Marinduque",
+        "city":  "Mogpog",
+        "zip":  "4901"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Marinduque",
+        "city":  "Sta. Cruz",
+        "zip":  "4902"
+    },
+    {
+        "region":  "Region 4B (MIMAROPA)",
+        "province":  "Marinduque",
+        "city":  "Torrijos",
+        "zip":  "4903"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Bagong Nayon (Cogeo)",
+        "zip":  "1872"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Langhaya",
+        "zip":  "1874"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Mambagat",
+        "zip":  "1875"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Mayamot",
+        "zip":  "1871"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Angono",
+        "zip":  "1930"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Antipolo",
+        "zip":  "1870"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Baras",
+        "zip":  "1970"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Binangonan",
+        "zip":  "1940"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Cainta",
+        "zip":  "1900"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Cardona",
+        "zip":  "1950"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Jalajala",
+        "zip":  "1990"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Morong",
+        "zip":  "1960"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Pililla",
+        "zip":  "1910"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Rodriguez (Montalban)",
+        "zip":  "1860"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "San Mateo",
+        "zip":  "1850"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Tanay",
+        "zip":  "1980"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Teresa",
+        "zip":  "1880"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Rizal",
+        "city":  "Taytay",
+        "zip":  "1920"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Quezon Capitol",
+        "zip":  "4300"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "San Narciso",
+        "zip":  "4313"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Zumarraga",
+        "zip":  "6725"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Pitogo",
+        "zip":  "4308"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Plaridel",
+        "zip":  "4306"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Polilio",
+        "zip":  "4339"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Quezon",
+        "zip":  "4332"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Real",
+        "zip":  "4335"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Sampaloc",
+        "zip":  "4329"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "San Andres",
+        "zip":  "4314"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "San Antonio",
+        "zip":  "4324"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "San Francisco",
+        "zip":  "4315"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Sariaya",
+        "zip":  "4322"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Tagkawayan",
+        "zip":  "4321"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Tayabas",
+        "zip":  "4327"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Tiaong",
+        "zip":  "4325"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Unisan",
+        "zip":  "4305"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Wright",
+        "zip":  "6703"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Villareal",
+        "zip":  "6717"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Tarangnan",
+        "zip":  "6704"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Talalora",
+        "zip":  "6719"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Tagapul-an",
+        "zip":  "6712"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Sto. Niño",
+        "zip":  "6711"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Sta. Rita",
+        "zip":  "6718"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Sta. Margarita",
+        "zip":  "6709"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "San Sebastian",
+        "zip":  "6714"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "San Jose de Buan",
+        "zip":  "6723"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "San Jorge",
+        "zip":  "6707"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Pinabacdao",
+        "zip":  "6716"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Pagsanghan",
+        "zip":  "6705"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Hondagua",
+        "zip":  "4317"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Motiong",
+        "zip":  "6702"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Matuguinao",
+        "zip":  "6708"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Marabut",
+        "zip":  "6721"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Panukulan",
+        "zip":  "4337"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Gumaca",
+        "zip":  "4307"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Infanta",
+        "zip":  "4336"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Jomalig",
+        "zip":  "4342"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Lopez",
+        "zip":  "4316"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Lucban",
+        "zip":  "4328"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Lucena City",
+        "zip":  "4301"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Macalelon",
+        "zip":  "4309"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Mauban",
+        "zip":  "4330"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Mulanay",
+        "zip":  "4312"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Padre Burgos",
+        "zip":  "4303"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Pagbilao",
+        "zip":  "4302"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Patnanungan",
+        "zip":  "4341"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Perez",
+        "zip":  "4334"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Jiabong",
+        "zip":  "6701"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Hinabangan",
+        "zip":  "6713"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Gandara",
+        "zip":  "6706"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Daram",
+        "zip":  "6722"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Catbalogan",
+        "zip":  "6700"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Calbiga",
+        "zip":  "6715"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Calbayog City",
+        "zip":  "6710"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Basey",
+        "zip":  "6720"
+    },
+    {
+        "region":  "Region 8 (Eastern Visayas)",
+        "province":  "Samar",
+        "city":  "Almagro",
+        "zip":  "6724"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Agdangan",
+        "zip":  "4304"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Alabat",
+        "zip":  "4333"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Atimonan",
+        "zip":  "4331"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Buenavista",
+        "zip":  "4320"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Burdeos",
+        "zip":  "4340"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Calauag",
+        "zip":  "4318"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Candelaria",
+        "zip":  "4323"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Catanauan",
+        "zip":  "4311"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Dolores",
+        "zip":  "4326"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "General Nakar",
+        "zip":  "4338"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "General Luna",
+        "zip":  "4310"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Quezon",
+        "city":  "Guinayangan",
+        "zip":  "4319"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Tandag",
+        "zip":  "8300"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Tago",
+        "zip":  "8302"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Tagbina",
+        "zip":  "8308"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Paete",
+        "zip":  "4016"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Pagsanjan",
+        "zip":  "4008"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Pakil",
+        "zip":  "4017"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Pangil",
+        "zip":  "4018"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Pila",
+        "zip":  "4010"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Rizal",
+        "zip":  "4003"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "San Pablo City",
+        "zip":  "4000"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "San Pedro",
+        "zip":  "4023"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Sta. Cruz",
+        "zip":  "4009"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "San Miguel",
+        "zip":  "8301"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Sta. Maria",
+        "zip":  "4022"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Victoria",
+        "zip":  "4011"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Sta. Rosa",
+        "zip":  "4026"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "San Agustin",
+        "zip":  "8305"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Marihatag",
+        "zip":  "8306"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Siniloan",
+        "zip":  "4019"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Malixi",
+        "zip":  "8319"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Madrid",
+        "zip":  "8316"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Lingig",
+        "zip":  "8312"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Lianga",
+        "zip":  "8307"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Lanuza",
+        "zip":  "8314"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Hinatuan",
+        "zip":  "8310"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Cortez",
+        "zip":  "8313"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "College Los Baños",
+        "zip":  "4031"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Laguna Technopark",
+        "zip":  "4034"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Carrascal",
+        "zip":  "8318"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Alaminos",
+        "zip":  "4001"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Bay",
+        "zip":  "4033"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Biñan",
+        "zip":  "4024"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Cabuyao",
+        "zip":  "4025"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Calamba",
+        "zip":  "4027"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Carmen",
+        "zip":  "8315"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Caluan",
+        "zip":  "4012"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Cavinti",
+        "zip":  "4013"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Famy",
+        "zip":  "4021"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Kalayaan",
+        "zip":  "4015"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Liliw",
+        "zip":  "4004"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Los Baños",
+        "zip":  "4030"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Lumban",
+        "zip":  "4014"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Luisiana",
+        "zip":  "4032"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Mabitac",
+        "zip":  "4020"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Magdalena",
+        "zip":  "4007"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Majayjay",
+        "zip":  "4005"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Nagcarlan",
+        "zip":  "4002"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Cantilan",
+        "zip":  "8317"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Cagwait",
+        "zip":  "8304"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Bislig",
+        "zip":  "8311"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Bayabas",
+        "zip":  "8303"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao Del Sur",
+        "city":  "Barobo",
+        "zip":  "8309"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Dinagat Islands",
+        "city":  "Tubajon",
+        "zip":  "8426"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Dinagat Islands",
+        "city":  "San Jose",
+        "zip":  "8427"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Dinagat Islands",
+        "city":  "Loreto",
+        "zip":  "8415"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Dinagat Islands",
+        "city":  "Libjo (formerly Albor",
+        "zip":  "8414"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Dinagat Islands",
+        "city":  "Dinagat",
+        "zip":  "8412"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Dinagat Islands",
+        "city":  "Cagdianao",
+        "zip":  "8411"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Dinagat Islands",
+        "city":  "Basilisa (formerly Rizal)",
+        "zip":  "8413"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Laguna",
+        "city":  "Botocan",
+        "zip":  "4006"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "Botolan",
+        "zip":  "2202"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "Cabangan",
+        "zip":  "2203"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "Candelaria",
+        "zip":  "2212"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "Castillejos",
+        "zip":  "2208"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "Iba",
+        "zip":  "2201"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "Olongapo City",
+        "zip":  "2200"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "Palauig",
+        "zip":  "2210"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "San Antonio",
+        "zip":  "2206"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "San Felipe",
+        "zip":  "2204"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "San Marcelino",
+        "zip":  "2207"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Tagana-an",
+        "zip":  "8403"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Tubod",
+        "zip":  "8406"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Surigao City",
+        "zip":  "8400"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Sta. Monica",
+        "zip":  "8422"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Socorro",
+        "zip":  "8416"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Sison",
+        "zip":  "8404"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "San Isidro",
+        "zip":  "8421"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "San Francisco",
+        "zip":  "8401"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "San Benito",
+        "zip":  "8423"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Placer",
+        "zip":  "8405"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Pilar",
+        "zip":  "8420"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Malimono",
+        "zip":  "8402"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Mainit",
+        "zip":  "8407"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Gigaquit",
+        "zip":  "8409"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Gen. Luna",
+        "zip":  "8419"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Del Carmen",
+        "zip":  "8418"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Dapa",
+        "zip":  "8417"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Claver",
+        "zip":  "8410"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Burgos",
+        "zip":  "8424"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Bacuag",
+        "zip":  "8408"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Surigao del Norte",
+        "city":  "Alegria",
+        "zip":  "8425"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "Veruela",
+        "zip":  "8509"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "Trento",
+        "zip":  "8505"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "Talacogon",
+        "zip":  "8510"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "Sta. Josefa",
+        "zip":  "8512"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "Sibagat",
+        "zip":  "8503"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "San Luis",
+        "zip":  "8511"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "San Francisco",
+        "zip":  "8501"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "Rosario",
+        "zip":  "8504"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "Prosperidad",
+        "zip":  "8500"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "Loreto",
+        "zip":  "8507"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "La Paz",
+        "zip":  "8508"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "Esperanza",
+        "zip":  "8513"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "Bunawan",
+        "zip":  "8506"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Sur",
+        "city":  "Bayugan",
+        "zip":  "8502"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Tubay",
+        "zip":  "8606"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Santiago",
+        "zip":  "8608"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Remedios T. Romualdez",
+        "zip":  "8611"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Nasipit",
+        "zip":  "8602"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Magallanes",
+        "zip":  "8604"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Las Nieves",
+        "zip":  "8610"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Kitcharao",
+        "zip":  "8609"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Jabonga",
+        "zip":  "8607"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Carmen",
+        "zip":  "8603"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Cabadbaran",
+        "zip":  "8605"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Butuan City",
+        "zip":  "8600"
+    },
+    {
+        "region":  "Region 13 (Caraga Region)",
+        "province":  "Agusan del Norte",
+        "city":  "Buenavista",
+        "zip":  "8601"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Tacurong",
+        "zip":  "9800"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Sen. Ninoy Aquino",
+        "zip":  "9811"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Victoria",
+        "zip":  "2313"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Tarlac",
+        "zip":  "2300"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Sta. Ignacia",
+        "zip":  "2303"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "San Manuel",
+        "zip":  "2309"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "San Jose",
+        "zip":  "2318"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "San Clemente",
+        "zip":  "2305"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Ramos",
+        "zip":  "2311"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Pura",
+        "zip":  "2312"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Paniqui",
+        "zip":  "2307"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Pres. Quirino",
+        "zip":  "9804"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Palimbang",
+        "zip":  "9809"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Mariano Marcos",
+        "zip":  "9802"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Lutayan",
+        "zip":  "9803"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Bamban",
+        "zip":  "2317"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Moncada",
+        "zip":  "2308"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Mayantoc",
+        "zip":  "2304"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "La Paz",
+        "zip":  "2314"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Lebak (Salaman)",
+        "zip":  "9807"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Gerona",
+        "zip":  "2302"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Concepcion",
+        "zip":  "2316"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Capas",
+        "zip":  "2315"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Camiling",
+        "zip":  "2306"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Tarlac",
+        "city":  "Anao",
+        "zip":  "2310"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Kalamansig",
+        "zip":  "9808"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Isulan",
+        "zip":  "9805"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Esperanza (Ampatuan)",
+        "zip":  "9806"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Columbio",
+        "zip":  "9801"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sultan Kudarat",
+        "city":  "Bagumbayan",
+        "zip":  "9810"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Santa Cruz, Lubao",
+        "zip":  "2025"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Sasmuan",
+        "zip":  "2004"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Santo Tomas",
+        "zip":  "2020"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Santa Rita",
+        "zip":  "2002"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Santa Ana",
+        "zip":  "2022"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "San Simon",
+        "zip":  "2015"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "San Luis",
+        "zip":  "2014"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "San Fernando",
+        "zip":  "2000"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Porac",
+        "zip":  "2008"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Dau, Mabalacat",
+        "zip":  "2026"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "CSEZ, Clark",
+        "zip":  "2023"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Basa airbase",
+        "zip":  "2007"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Minalin",
+        "zip":  "2019"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Masantol",
+        "zip":  "2017"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Mexico",
+        "zip":  "2021"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Magalang",
+        "zip":  "2011"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Macabebe",
+        "zip":  "2018"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Mabalacat",
+        "zip":  "2010"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Lubao",
+        "zip":  "2005"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Guagua",
+        "zip":  "2003"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Floridablanca",
+        "zip":  "2006"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Candaba",
+        "zip":  "2013"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Bacolor",
+        "zip":  "2001"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Arayat",
+        "zip":  "2012"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Apalit",
+        "zip":  "2016"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Pampanga",
+        "city":  "Angeles City",
+        "zip":  "2009"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Fort Magsaysay",
+        "zip":  "3130"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Sta. Rosa",
+        "zip":  "3101"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Sto. Domingo",
+        "zip":  "3133"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Talavera",
+        "zip":  "3114"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Talugtog",
+        "zip":  "3118"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Zaragoza",
+        "zip":  "3110"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "San Leonardo",
+        "zip":  "3102"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "San Jose City",
+        "zip":  "3121"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "San Isidro",
+        "zip":  "3106"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Rizal",
+        "zip":  "3127"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "San Antonio",
+        "zip":  "3108"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Quezon",
+        "zip":  "3113"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Peñaranda",
+        "zip":  "3103"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Pantabangan",
+        "zip":  "3124"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Palayan City",
+        "zip":  "3132"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Nampicuan",
+        "zip":  "3116"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Muñoz",
+        "zip":  "3119"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Lupao",
+        "zip":  "3122"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Llanera",
+        "zip":  "3126"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Licab",
+        "zip":  "3112"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Central Luzon State University",
+        "zip":  "3120"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Jaen",
+        "zip":  "3109"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Laur",
+        "zip":  "3129"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Guimba",
+        "zip":  "3115"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Gen. Tinio",
+        "zip":  "3104"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Gen. M. Natividad",
+        "zip":  "3125"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Gapan City",
+        "zip":  "3105"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Gabaldon",
+        "zip":  "3131"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Cuyapo",
+        "zip":  "3117"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Carrangalan",
+        "zip":  "3123"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Cabiao",
+        "zip":  "3107"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Cabanatuan City",
+        "zip":  "3100"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Bongabon",
+        "zip":  "3128"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Nueva Ecija",
+        "city":  "Aliaga",
+        "zip":  "3111"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "South Cotabato",
+        "city":  "Tupi",
+        "zip":  "9505"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Sapang Palay",
+        "zip":  "3024"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Sta. Maria",
+        "zip":  "3022"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "San Rafael",
+        "zip":  "3008"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "San Miguel",
+        "zip":  "3011"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Agusan del Norte",
+        "city":  "T\u0027boli",
+        "zip":  "9513"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "South Cotabato",
+        "city":  "Tantangan",
+        "zip":  "9510"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "South Cotabato",
+        "city":  "Tampakan",
+        "zip":  "9507"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "South Cotabato",
+        "city":  "Surallah",
+        "zip":  "9512"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "South Cotabato",
+        "city":  "Sto. Niño",
+        "zip":  "9509"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Doña Remedios Trinidad",
+        "zip":  "3009"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Guiguinto",
+        "zip":  "3015"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "South Cotabato",
+        "city":  "Polomolok",
+        "zip":  "9504"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Hagonoy",
+        "zip":  "3002"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Malolos",
+        "zip":  "3000"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Marilao",
+        "zip":  "3019"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Meycauayan",
+        "zip":  "3020"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Norzagaray",
+        "zip":  "3013"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Obando",
+        "zip":  "3021"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Pandi",
+        "zip":  "3014"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Paombong",
+        "zip":  "3001"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Plaridel",
+        "zip":  "3004"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Pulilan",
+        "zip":  "3005"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "San Ildefonso",
+        "zip":  "3010"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "San Jose Del Monte",
+        "zip":  "3023"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "South Cotabato",
+        "city":  "Norala",
+        "zip":  "9508"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "South Cotabato",
+        "city":  "Lake Sebu",
+        "zip":  "9518"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "South Cotabato",
+        "city":  "Koronadal",
+        "zip":  "9506"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "South Cotabato",
+        "city":  "Gen. Santos City",
+        "zip":  "9500"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "South Cotabato",
+        "city":  "Banga",
+        "zip":  "9511"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sarangani",
+        "city":  "Malungon",
+        "zip":  "9503"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sarangani",
+        "city":  "Malapatan",
+        "zip":  "9516"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sarangani",
+        "city":  "Maitum",
+        "zip":  "9515"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sarangani",
+        "city":  "Maasim",
+        "zip":  "9502"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Agusan del Norte",
+        "city":  "Kiamba",
+        "zip":  "9514"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Cruz Na Daan",
+        "zip":  "3025"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sarangani",
+        "city":  "Glan",
+        "zip":  "9517"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Sarangani",
+        "city":  "Alabel",
+        "zip":  "9501"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Tulunan",
+        "zip":  "9403"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Pre. Roxas",
+        "zip":  "9405"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Bulacan",
+        "zip":  "3017"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Bustos",
+        "zip":  "3007"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Calumpit",
+        "zip":  "3003"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Pikit",
+        "zip":  "9409"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Bocaue",
+        "zip":  "3018"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Baliuag",
+        "zip":  "3006"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Balagtas",
+        "zip":  "3016"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bulacan",
+        "city":  "Angat",
+        "zip":  "3012"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Pigkawayan",
+        "zip":  "9412"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "M\u0027lang",
+        "zip":  "9402"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Midsayap",
+        "zip":  "9410"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Matalam",
+        "zip":  "9406"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Makilala",
+        "zip":  "9401"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Magpet",
+        "zip":  "9404"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Libungan",
+        "zip":  "9411"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Kidapawan",
+        "zip":  "9400"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Kabacan",
+        "zip":  "9407"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Carmen",
+        "zip":  "9408"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Silang",
+        "zip":  "4118"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Tagaytay",
+        "zip":  "4120"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Tanza",
+        "zip":  "4108"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Ternate",
+        "zip":  "4111"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Trece Martirez City",
+        "zip":  "4109"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Magallanes",
+        "zip":  "4113"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Maragondon",
+        "zip":  "4112"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Mendez",
+        "zip":  "4121"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Noveleta",
+        "zip":  "4105"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Naic",
+        "zip":  "4110"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Rosario",
+        "zip":  "4106"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Banisilan",
+        "zip":  "9416"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Arakan",
+        "zip":  "9417"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Antipas",
+        "zip":  "9414"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Molino",
+        "zip":  "4135"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Aleosan",
+        "zip":  "9415"
+    },
+    {
+        "region":  "Region 12 (SOCCSKSARGEN)",
+        "province":  "Cotabato (North)",
+        "city":  "Alamada",
+        "zip":  "9413"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Gen. Trias",
+        "zip":  "4107"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Gen. Mariano Alvarez",
+        "zip":  "4117"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Imus",
+        "zip":  "4103"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Indang",
+        "zip":  "4122"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Kawit",
+        "zip":  "4104"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Oriental",
+        "city":  "Tarragona",
+        "zip":  "8201"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Dasmariñas Resettlement Area",
+        "zip":  "4115"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Oriental",
+        "city":  "San Isidro",
+        "zip":  "8209"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Gen. Aguinaldo (Bailen)",
+        "zip":  "4124"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Oriental",
+        "city":  "Mati",
+        "zip":  "8200"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Oriental",
+        "city":  "Manay",
+        "zip":  "8202"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Oriental",
+        "city":  "Lupon",
+        "zip":  "8207"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Oriental",
+        "city":  "Gov. Generoso",
+        "zip":  "8210"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Oriental",
+        "city":  "Cateel",
+        "zip":  "8205"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Oriental",
+        "city":  "Caraga",
+        "zip":  "8203"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Oriental",
+        "city":  "Boston",
+        "zip":  "8206"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Oriental",
+        "city":  "Banaybanay",
+        "zip":  "8208"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Oriental",
+        "city":  "Baganga",
+        "zip":  "8204"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Occidental",
+        "city":  "Sarangani",
+        "zip":  "8015"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Occidental",
+        "city":  "Santa Maria",
+        "zip":  "8011"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Occidental",
+        "city":  "Malita",
+        "zip":  "8012"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Occidental",
+        "city":  "Jose Abad Santos",
+        "zip":  "8014"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Occidental",
+        "city":  "Don Marcelino",
+        "zip":  "8013"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Alfonso",
+        "zip":  "4123"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Amadeo",
+        "zip":  "4119"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Bacoor",
+        "zip":  "4102"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Carmona",
+        "zip":  "4116"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Cavite City",
+        "zip":  "4100"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Cavite",
+        "city":  "Dasmariñas",
+        "zip":  "4114"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "University of Mindanao",
+        "zip":  "8026"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Toril",
+        "zip":  "8025"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Tibungco",
+        "zip":  "8024"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Talomo",
+        "zip":  "8023"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Sulop",
+        "zip":  "8009"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Santa Cruz",
+        "zip":  "8001"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Padada",
+        "zip":  "8007"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Mintal",
+        "zip":  "8022"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "San Nicolas",
+        "zip":  "4207"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Matina",
+        "zip":  "8021"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "San Pascual",
+        "zip":  "4204"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Sta. Teresita",
+        "zip":  "4206"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Sto. Tomas",
+        "zip":  "4234"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Taal",
+        "zip":  "4208"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Talisay",
+        "zip":  "4220"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Tanauan",
+        "zip":  "4232"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Taysan",
+        "zip":  "4228"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Tingloy",
+        "zip":  "4203"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Matanao",
+        "zip":  "8003"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Tuy",
+        "zip":  "4214"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Mandug",
+        "zip":  "8020"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Malalag",
+        "zip":  "8010"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Magsaysay",
+        "zip":  "8004"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Kiblawan",
+        "zip":  "8008"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Hagonoy",
+        "zip":  "8006"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Digos",
+        "zip":  "8002"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Davao International Airport",
+        "zip":  "8019"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Davao City",
+        "zip":  "8000"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Lipa City",
+        "zip":  "4217"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Lobo",
+        "zip":  "4229"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Calinan",
+        "zip":  "8018"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Mabini",
+        "zip":  "4202"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Malvar",
+        "zip":  "4233"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Mataas na Kahoy",
+        "zip":  "4223"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Nasugbu",
+        "zip":  "4231"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Padre Garcia",
+        "zip":  "4224"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Rosario",
+        "zip":  "4225"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "San Jose",
+        "zip":  "4227"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "San Juan",
+        "zip":  "4226"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "San Luis",
+        "zip":  "4210"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Bunawan",
+        "zip":  "8017"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Bansalan",
+        "zip":  "8005"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao del Sur",
+        "city":  "Ateneo",
+        "zip":  "8016"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "Talaingod",
+        "zip":  "8107"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "Tagum",
+        "zip":  "8100"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "Santo Tomas",
+        "zip":  "8112"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Fernando Airbase",
+        "zip":  "4218"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "San Isidro",
+        "zip":  "8121"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Agoncillo",
+        "zip":  "4211"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "Samal",
+        "zip":  "8119"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Alitagtag",
+        "zip":  "4205"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Balayan",
+        "zip":  "4213"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Balete",
+        "zip":  "4219"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Batangas City",
+        "zip":  "4200"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Bauan",
+        "zip":  "4201"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Calaca",
+        "zip":  "4212"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Calatagan",
+        "zip":  "4215"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "Panabo",
+        "zip":  "8105"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Cuenca",
+        "zip":  "4222"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Ibaan",
+        "zip":  "4230"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Laurel",
+        "zip":  "4221"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Lemery",
+        "zip":  "4209"
+    },
+    {
+        "region":  "Region 4A (CALABARZON)",
+        "province":  "Batangas",
+        "city":  "Lian",
+        "zip":  "4216"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "New Corella",
+        "zip":  "8104"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "Kaputian",
+        "zip":  "8120"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "Kapalong",
+        "zip":  "8113"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "Carmen",
+        "zip":  "8101"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "Braulio E. Dujali",
+        "zip":  "8106"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "Babak",
+        "zip":  "8118"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao Del Norte",
+        "city":  "Asuncion (formerly Saug)",
+        "zip":  "8102"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao De Oro (Formerly Compostela Valley)",
+        "city":  "Pantukan",
+        "zip":  "8809"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "San Narciso",
+        "zip":  "2205"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "Subic",
+        "zip":  "2209"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Zambales",
+        "city":  "Sta. Cruz",
+        "zip":  "2213"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao De Oro (Formerly Compostela Valley)",
+        "city":  "New Bataan",
+        "zip":  "8804"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao De Oro (Formerly Compostela Valley)",
+        "city":  "Nabunturan",
+        "zip":  "8800"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao De Oro (Formerly Compostela Valley)",
+        "city":  "Montevista",
+        "zip":  "8801"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao De Oro (Formerly Compostela Valley)",
+        "city":  "Monkayo",
+        "zip":  "8805"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bataan",
+        "city":  "Lamao",
+        "zip":  "2104"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao De Oro (Formerly Compostela Valley)",
+        "city":  "Mawab",
+        "zip":  "8802"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao De Oro (Formerly Compostela Valley)",
+        "city":  "Maragusan (formerly San Mariano)",
+        "zip":  "8808"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bataan",
+        "city":  "FAB (Freefort Area of Bataan)",
+        "zip":  "2106"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao De Oro (Formerly Compostela Valley)",
+        "city":  "Maco",
+        "zip":  "8806"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao De Oro (Formerly Compostela Valley)",
+        "city":  "Mabini",
+        "zip":  "8807"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao De Oro (Formerly Compostela Valley)",
+        "city":  "Laak (formerly San Vicente)",
+        "zip":  "8810"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bataan",
+        "city":  "Cabcaben",
+        "zip":  "2109"
+    },
+    {
+        "region":  "Region 11 (Davao Region)",
+        "province":  "Davao De Oro (Formerly Compostela Valley)",
+        "city":  "Compostela",
+        "zip":  "8803"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bataan",
+        "city":  "Limay",
+        "zip":  "2103"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bataan",
+        "city":  "Hermosa",
+        "zip":  "2111"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bataan",
+        "city":  "Dinalupihan",
+        "zip":  "2110"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bataan",
+        "city":  "Balanga",
+        "zip":  "2100"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bataan",
+        "city":  "Bagac",
+        "zip":  "2107"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Villanueva",
+        "zip":  "9002"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Bataan",
+        "city":  "Abucay",
+        "zip":  "2114"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Talisayan",
+        "zip":  "9012"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Aurora",
+        "city":  "Tagoloan",
+        "zip":  "9001"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Sugbongcogon",
+        "zip":  "9009"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Salay",
+        "zip":  "9007"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Opol",
+        "zip":  "9016"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Naawan",
+        "zip":  "9023"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Aurora",
+        "city":  "Casiguran",
+        "zip":  "3204"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Aurora",
+        "city":  "Dilasag",
+        "zip":  "3205"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Aurora",
+        "city":  "Dinalungan",
+        "zip":  "3206"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Aurora",
+        "city":  "Dingalan",
+        "zip":  "3207"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Medina",
+        "zip":  "9013"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Aurora",
+        "city":  "Dipaculao",
+        "zip":  "3203"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Aurora",
+        "city":  "Maria Aurora",
+        "zip":  "3202"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Aurora",
+        "city":  "San Luis",
+        "zip":  "3201"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Manticao",
+        "zip":  "9024"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Magsaysay",
+        "zip":  "9015"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Lugait",
+        "zip":  "9025"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Libertad",
+        "zip":  "9021"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Quirino",
+        "city":  "Aglipay",
+        "zip":  "3403"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Quirino",
+        "city":  "Cabarroguis",
+        "zip":  "3400"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Quirino",
+        "city":  "Diffun",
+        "zip":  "3401"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Lagonglong",
+        "zip":  "9006"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Quirino",
+        "city":  "Maddela",
+        "zip":  "3404"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Quirino",
+        "city":  "Nagtipunan",
+        "zip":  "3405"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Quirino",
+        "city":  "Saguday",
+        "zip":  "3402"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Laguindingan",
+        "zip":  "9019"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Kinoguitan",
+        "zip":  "9010"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Jasaan",
+        "zip":  "9003"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Initao",
+        "zip":  "9022"
+    },
+    {
+        "region":  "Region 3 (Central Luzon)",
+        "province":  "Aurora",
+        "city":  "Baler",
+        "zip":  "3200"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Gitagum",
+        "zip":  "9020"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Gingoog City",
+        "zip":  "9014"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Solano",
+        "zip":  "3709"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Sta. Fe",
+        "zip":  "3705"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Quezon",
+        "zip":  "3713"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Kayapa",
+        "zip":  "3708"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Kasibu",
+        "zip":  "3703"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "El Salvador",
+        "zip":  "9017"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Dupax del Sur",
+        "zip":  "3707"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Dupax del Norte",
+        "zip":  "3706"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Diadi",
+        "zip":  "3712"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Bayombong",
+        "zip":  "3700"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Bambang",
+        "zip":  "3702"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Bagabag",
+        "zip":  "3711"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Aritao",
+        "zip":  "3704"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Ambaguio",
+        "zip":  "3701"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Nueva Vizcaya",
+        "city":  "Alfonso Castañeda",
+        "zip":  "3714"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Claveria",
+        "zip":  "9004"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Cagayan de Oro City",
+        "zip":  "9000"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Binuangan",
+        "zip":  "9008"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Balingoan",
+        "zip":  "9011"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Balingoan",
+        "zip":  "9011"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Balingasag",
+        "zip":  "9005"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "San Guillermo",
+        "zip":  "3308"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "San Isidro",
+        "zip":  "3310"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "San Manuel",
+        "zip":  "3317"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "San Mariano",
+        "zip":  "3332"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "San Mateo",
+        "zip":  "3318"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "San Pablo",
+        "zip":  "3329"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Sta. Maria",
+        "zip":  "3330"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Santiago CIty",
+        "zip":  "3311"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Sto. Tomas",
+        "zip":  "3327"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Tumauini",
+        "zip":  "3325"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Oriental",
+        "city":  "Alubijid",
+        "zip":  "9018"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Tudela",
+        "zip":  "7202"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Tangub City",
+        "zip":  "7214"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Sinacaban",
+        "zip":  "7203"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Aurora",
+        "city":  "Sapang dalaga",
+        "zip":  "7212"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Plaridel",
+        "zip":  "7209"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Panaon",
+        "zip":  "7205"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Ozamis City",
+        "zip":  "7200"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Quirino",
+        "zip":  "3321"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Ramon",
+        "zip":  "3319"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Reina Mercedes",
+        "zip":  "3303"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Roxas",
+        "zip":  "3320"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "San Agustin",
+        "zip":  "3314"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Oroquieta City",
+        "zip":  "7207"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Lopez Jaena",
+        "zip":  "7208"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Jimenez",
+        "zip":  "7204"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Don Victoriano Chiongbian",
+        "zip":  "7216"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Concepcion",
+        "zip":  "7213"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Gamu",
+        "zip":  "3301"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Jones",
+        "zip":  "3313"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Luna",
+        "zip":  "3304"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Maconacon",
+        "zip":  "3333"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Clarin",
+        "zip":  "7201"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Mallig",
+        "zip":  "3323"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Naguillan",
+        "zip":  "3302"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Palanan",
+        "zip":  "3334"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Quezon",
+        "zip":  "3324"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Calamba",
+        "zip":  "7210"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Bonifacio",
+        "zip":  "7215"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Baliangao",
+        "zip":  "7211"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Misamis Occidental",
+        "city":  "Aloran",
+        "zip":  "7206"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Cordon",
+        "zip":  "3312"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Delfin Albano",
+        "zip":  "3326"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Dinapigue",
+        "zip":  "3336"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Divilacan",
+        "zip":  "3335"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Echague",
+        "zip":  "3309"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Tubod",
+        "zip":  "9209"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "City of Ilagan",
+        "zip":  "3300"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Alicia",
+        "zip":  "3306"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Angadanan",
+        "zip":  "3307"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Aurora",
+        "zip":  "3316"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Benito Soliven",
+        "zip":  "3331"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Burgos",
+        "zip":  "3322"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Cabagan",
+        "zip":  "3328"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "Cabatuan",
+        "zip":  "3315"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Isabela",
+        "city":  "City of Cauayan",
+        "zip":  "3305"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Tangcal",
+        "zip":  "9220"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Tagoloan",
+        "zip":  "9222"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Sultan Naga Dimaporo (formerly Karomatan)",
+        "zip":  "9215"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Sapad",
+        "zip":  "9213"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Salvador",
+        "zip":  "9212"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Poona Piagapo",
+        "zip":  "9204"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Pantar",
+        "zip":  "9218"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Sta. Teresita",
+        "zip":  "3512"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Santo Niño",
+        "zip":  "3525"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Tuao",
+        "zip":  "3528"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Tuguegarao City",
+        "zip":  "3500"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Pantao Ragat",
+        "zip":  "9208"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Nunungan",
+        "zip":  "9216"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Santa Praxedes",
+        "zip":  "3521"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Sta. Ana",
+        "zip":  "3514"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Munai",
+        "zip":  "9219"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Matungao",
+        "zip":  "9203"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Solana",
+        "zip":  "3503"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Maigo",
+        "zip":  "9206"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Magsaysay",
+        "zip":  "9221"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Linamon",
+        "zip":  "9201"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Lala",
+        "zip":  "9211"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Kolambugan",
+        "zip":  "9207"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Claveria",
+        "zip":  "3519"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Enrile",
+        "zip":  "3501"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Gattaran",
+        "zip":  "3508"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Gonzaga",
+        "zip":  "3513"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Iguig",
+        "zip":  "3504"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Lal-lo",
+        "zip":  "3509"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Lasam",
+        "zip":  "3524"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Pamplona",
+        "zip":  "3522"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Peñablanca",
+        "zip":  "3502"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Piat",
+        "zip":  "3527"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Rizal",
+        "zip":  "3526"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Sanchez-Mira",
+        "zip":  "3518"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Kauswagan",
+        "zip":  "9202"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Kapatagan",
+        "zip":  "9214"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Iligan City",
+        "zip":  "9200"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Baroy",
+        "zip":  "9210"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Baloi",
+        "zip":  "9217"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Lanao del Norte",
+        "city":  "Bacolod",
+        "zip":  "9205"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Camiguin",
+        "city":  "Sagay",
+        "zip":  "9103"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Camiguin",
+        "city":  "Mambajao",
+        "zip":  "9100"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Abulug",
+        "zip":  "3517"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Alcala",
+        "zip":  "3507"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Allacapan",
+        "zip":  "3523"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Amulung",
+        "zip":  "3505"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Aparri",
+        "zip":  "3515"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Baggao",
+        "zip":  "3506"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Ballesteros",
+        "zip":  "3516"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Buguey",
+        "zip":  "3511"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Calayan",
+        "zip":  "3520"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Cagayan",
+        "city":  "Camalaniugan",
+        "zip":  "3510"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Camiguin",
+        "city":  "Mahinog",
+        "zip":  "9101"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Camiguin",
+        "city":  "Guinsiliban",
+        "zip":  "9102"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Camiguin",
+        "city":  "Catarman",
+        "zip":  "9104"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Valencia",
+        "zip":  "8709"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Talakag",
+        "zip":  "8708"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Batanes",
+        "city":  "Itbayat",
+        "zip":  "3905"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Batanes",
+        "city":  "Basco",
+        "zip":  "3900"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Batanes",
+        "city":  "Ivana",
+        "zip":  "3902"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Batanes",
+        "city":  "Mahatao",
+        "zip":  "3901"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Sumilao",
+        "zip":  "8701"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Batanes",
+        "city":  "Sabtang",
+        "zip":  "3904"
+    },
+    {
+        "region":  "Region 2 (Cagayan Valley)",
+        "province":  "Batanes",
+        "city":  "Uyugan",
+        "zip":  "3903"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "San Fernando",
+        "zip":  "8711"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Quezon",
+        "zip":  "8715"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Sual",
+        "zip":  "2403"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Tayug",
+        "zip":  "2445"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Umingan",
+        "zip":  "2443"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Urbiztondo",
+        "zip":  "2414"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Urdaneta",
+        "zip":  "2428"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Villasis",
+        "zip":  "2427"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Phillips",
+        "zip":  "8705"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Pangantucan",
+        "zip":  "8717"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Musuan",
+        "zip":  "8710"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Santa Barbara",
+        "zip":  "2419"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Santa Maria",
+        "zip":  "2440"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Santo Tomas",
+        "zip":  "2426"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "San Quintin",
+        "zip":  "2444"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "San Nicolas",
+        "zip":  "2447"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Sison",
+        "zip":  "2434"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Maramag",
+        "zip":  "8714"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Manolo Fortich",
+        "zip":  "8703"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "San Manuel",
+        "zip":  "2438"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "San Jacinto",
+        "zip":  "2431"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "San Fabian",
+        "zip":  "2433"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "San Carlos City",
+        "zip":  "2420"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Malitbog",
+        "zip":  "8704"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Malaybalay",
+        "zip":  "8700"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Bukidnon",
+        "city":  "Libona",
+        "zip":  "8706"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Agusan del Norte",
+        "city":  "Lantapan",
+        "zip":  "8722"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Rosales",
+        "zip":  "2441"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Pozorrubio",
+        "zip":  "2435"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Natividad",
+        "zip":  "2446"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Mapandan",
+        "zip":  "2429"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Mangatarem",
+        "zip":  "2413"
+    },
+    {
+        "region":  "Region 1 (Ilocos Region)",
+        "province":  "Pangasinan",
+        "city":  "Mangaldan",
+        "zip":  "2432"
+    },
+    {
+        "region":  "Region 10 (Northern Mindanao)",
+        "province":  "Agusan del Norte",
+        "city":  "Kitaotao",
+        "zip":  "8716"
+    }
+]

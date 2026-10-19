@@ -71,14 +71,14 @@
       <label>First name<input name="firstName" required maxlength="80" autocomplete="given-name"></label>
       <label>Middle name (optional)<input name="middleName" maxlength="80" autocomplete="additional-name"></label>
       <label>Last name<input name="lastName" required maxlength="80" autocomplete="family-name"></label>
-      <label>Email<input name="email" type="email" required maxlength="150" autocomplete="off"></label>
-      <label>Phone<input name="phone" type="tel" required pattern="[0-9]{11}" maxlength="11" placeholder="09XXXXXXXXX"></label>
-      <label>Password<input name="password" type="password" required minlength="6" maxlength="6" autocomplete="new-password" placeholder="6 characters"></label>
-      <label>Confirm Password<input name="confirmPassword" type="password" required minlength="6" maxlength="6" autocomplete="new-password" placeholder="Re-enter password" aria-describedby="passwordMatchMessage"><small id="passwordMatchMessage" class="password-match-message" aria-live="polite"></small></label>
+      <label>Suffix (optional)<select name="suffix"><option value="">None</option><option>Jr.</option><option>Sr.</option><option>II</option><option>III</option><option>IV</option><option>V</option></select></label><label>Email<input name="email" type="email" required maxlength="150" autocomplete="off"></label>
+      <label>Phone<input name="phone" type="tel" inputmode="numeric" required pattern="[0-9]{11}" maxlength="11" placeholder="09XXXXXXXXX"></label>
+      <label>Password<input name="password" type="password" required minlength="8" maxlength="8" autocomplete="new-password" placeholder="8 characters"></label>
+      <label>Confirm Password<input name="confirmPassword" type="password" required minlength="8" maxlength="8" autocomplete="new-password" placeholder="Re-enter password" aria-describedby="passwordMatchMessage"><small id="passwordMatchMessage" class="password-match-message" aria-live="polite"></small></label>
       </div></fieldset>
       <fieldset><legend>Role &amp; Account Details</legend><div class="account-form-grid two-cols"><label>Role <span>*</span><select name="role" required><option value="">Select role</option><option value="staff">Staff</option><option value="admin">Admin</option><option value="client">Customer</option></select></label><label>Status <span>*</span><select name="status"><option value="active">Active</option><option value="inactive">Inactive</option><option value="pending">Pending</option></select></label></div></fieldset>
       <fieldset><legend>Personal Information</legend><div class="account-form-grid"><label>Gender <span>*</span><select name="gender" required><option value="">Select gender</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option><option value="prefer_not_to_say">Prefer not to say</option></select></label><label>Date of Birth <span>*</span><input name="date_of_birth" type="date" required></label><label>Age<input name="age" readonly placeholder="Calculated from birth date"></label></div></fieldset>
-      <fieldset><legend>Address Information</legend><div class="account-form-grid"><label>Province <span>*</span><input name="province" required maxlength="100" placeholder="Enter province"></label><label>City / Municipality <span>*</span><input name="city_municipality" required maxlength="100" placeholder="Enter city / municipality"></label><label>Barangay <span>*</span><input name="barangay" required maxlength="100" placeholder="Enter barangay"></label></div><div class="account-form-grid two-cols"><label>House No. / Street <span>*</span><input name="street_address" required maxlength="250" placeholder="Enter house number / street"></label><label>ZIP Code <span>*</span><input name="zip_code" required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" placeholder="Enter 4-digit ZIP code"></label></div></fieldset>
+      <fieldset><legend>Address Information</legend><div class="account-form-grid"><label>Region <span>*</span><input name="region" required></label><label>Province <span>*</span><input name="province" required maxlength="100" placeholder="Enter province"></label><label>City / Municipality <span>*</span><input name="city_municipality" required maxlength="100" placeholder="Enter city / municipality"></label><label>Barangay <span>*</span><input name="barangay" required maxlength="100" placeholder="Enter barangay"></label></div><div class="account-form-grid two-cols"><label>House No. / Street <span>*</span><input name="street_address" required maxlength="250" placeholder="Enter house number / street"></label><label>ZIP Code <span>*</span><input name="zip_code" required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" placeholder="Enter 4-digit ZIP code"></label></div></fieldset>
       <p data-error role="status"></p><footer><button type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Save Account</button></footer></div></form>`;
     dialog.querySelector('[data-dismiss]').onclick = () => dialog.close();
     const passwordInput = dialog.querySelector('[name="password"]');
@@ -93,10 +93,31 @@
     }
     passwordInput.addEventListener('input', validatePasswords);
     confirmInput.addEventListener('input', validatePasswords);
+    for (const input of [passwordInput, confirmInput]) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'account-password-field';
+      input.before(wrapper); wrapper.append(input);
+      const toggle = document.createElement('button');
+      toggle.type = 'button'; toggle.className = 'account-password-toggle';
+      toggle.setAttribute('aria-label', 'Show password');
+      toggle.setAttribute('aria-pressed', 'false');
+      toggle.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+      toggle.onclick = () => {
+        const visible = input.type === 'password';
+        input.type = visible ? 'text' : 'password';
+        toggle.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+        toggle.setAttribute('aria-pressed', String(visible));
+      };
+      wrapper.append(toggle);
+    }
+    for (const name of ['phone','zip_code']) {
+      const input = dialog.querySelector('[name="' + name + '"]');
+      input.oninput = () => { input.value = input.value.replace(/\D/g, '').slice(0, name === 'phone' ? 11 : 4); };
+    }
     setupAddressDropdowns();
     dialog.querySelectorAll('label').forEach(label => {
       if (label.querySelector('input[required]') && !label.querySelector('span')) {
-        const star = document.createElement('span'); star.textContent = ' *'; label.insertBefore(star,label.querySelector('input'));
+        const star = document.createElement('span'); star.textContent = ' *'; label.insertBefore(star,label.querySelector('input').closest('.account-password-field') || label.querySelector('input'));
       }
     });
     const birthInput = dialog.querySelector('[name="date_of_birth"]');
@@ -114,10 +135,12 @@
       const form = new FormData(event.target);
       const payload = Object.fromEntries(form);
       try {
+        if (payload.password.length !== 8) throw new Error('Password must be exactly 8 characters.');
+        if (!/^[0-9]{11}$/.test(payload.phone)) throw new Error('Phone must contain exactly 11 digits.');
         if (payload.password !== payload.confirmPassword) throw new Error('Passwords do not match.');
         if (MaslogConfig.getSession()?.role !== 'admin') throw new Error('Sign in as an administrator to create accounts.');
-        const profileDetails = Object.fromEntries(['gender','date_of_birth','province','city_municipality','barangay','street_address','zip_code'].map(key => [key,String(payload[key] || '').trim()]));
-        for (const key of ['province','city_municipality','barangay']) {
+        const profileDetails = Object.fromEntries(['suffix','region','gender','date_of_birth','province','city_municipality','barangay','street_address','zip_code'].map(key => [key,String(payload[key] || '').trim()]));
+        for (const key of ['region','province','city_municipality','barangay']) {
           const select = dialog.querySelector(`[name="${key}"]`);
           if (!select.value || select.disabled) throw new Error('Select your province, city / municipality, and barangay.');
           profileDetails[key] = select.selectedOptions[0].textContent;
@@ -132,7 +155,7 @@
           if (names.some((name, index) => (index !== 1 || name) && !/^[\p{L}][\p{L}\p{M} ]{0,79}$/u.test(name))) throw new Error('Names must contain letters and spaces only.');
           const {data:role,error:roleError} = await MaslogConfig.getClient().from('roles').select('id').eq('role_code','client').single();
           if (roleError) throw roleError;
-          const {data,error} = await MaslogConfig.getClient().from('users').insert({role_id:role.id,first_name:names[0],middle_name:names[1] || null,last_name:names[2],full_name:names.filter(Boolean).join(' '),email:payload.email.trim().toLowerCase(),phone:payload.phone,password_hash:await MaslogConfig.sha256(payload.password),status:payload.status,...profileDetails}).select('id').single();
+          const {data,error} = await MaslogConfig.getClient().from('users').insert({role_id:role.id,first_name:names[0],middle_name:names[1] || null,last_name:names[2],full_name:[...names,payload.suffix].filter(Boolean).join(' '),email:payload.email.trim().toLowerCase(),phone:payload.phone,password_hash:await MaslogConfig.sha256(payload.password),status:payload.status,...profileDetails}).select('id').single();
           if(error) throw error; id=data.id;
         } else {
           id = await MaslogDB.saveStaffAccount({...payload,profileDetails,role:payload.role === 'admin' ? 'Admin' : 'Staff',status:payload.status === 'active' ? 'Active' : payload.status === 'pending' ? 'Pending' : 'Inactive'});
@@ -148,15 +171,42 @@
   }
   function setupAddressDropdowns() {
     const selectors = {};
-    for (const name of ['province','city_municipality','barangay']) {
+    for (const name of ['region','province','city_municipality','barangay']) {
       const input = dialog.querySelector(`[name="${name}"]`);
       const select = document.createElement('select'); select.name = name; select.required = true;
       input.replaceWith(select); selectors[name] = select;
     }
-    const {province,city_municipality:city,barangay} = selectors;
+    const {region,province,city_municipality:city,barangay} = selectors;
+    const regionNumbers = {
+      '01': 'I', '02': 'II', '03': 'III', '04': 'IV-A', '05': 'V',
+      '06': 'VI', '07': 'VII', '08': 'VIII', '09': 'IX', '10': 'X',
+      '11': 'XI', '12': 'XII', '16': 'XIII', '17': 'IV-B', '18': 'NIR'
+    };
+    function regionLabel(row) {
+      const number = regionNumbers[String(row.code).slice(0, 2)];
+      return number ? `Region ${number} — ${row.name}` : row.name;
+    }
     function reset(select, label) { select.replaceChildren(new Option(label,'')); select.disabled = true; }
     reset(city,'Select province first'); reset(barangay,'Select city / municipality first');
-    let provinceRequest = 0, cityRequest = 0;
+    reset(province,'Select region first');
+    const zip = dialog.querySelector('[name="zip_code"]');
+    const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\([^)]*\)/g,'').replace(/\bcity of\b|\bcity\b/g,'').replace(/[^a-z0-9]/g,'');
+    // ZIP dataset: karltanjuan/philippine_location; see philippine-zip-LICENSE.txt.
+    const zipData = Promise.all(['philippine-zip-codes.json','philippine-zip-provinces.json','philippine-postal-areas.json','philippine-official-zip-codes.json'].map(url => fetch(url).then(r => { if (!r.ok) throw Error(); return r.json(); }).catch(() => [])));
+    function provinceKey(value) {
+      const key = normalize(value);
+      return ({ compostelavalley:'davaodeoro', northcotabato:'cotabato',
+        maguindanaodelnorte:'maguindanao', maguindanaodelsur:'maguindanao' })[key] || key;
+    }
+    let regionRequest = 0, provinceRequest = 0, cityRequest = 0;
+    region.onchange = () => {
+      const request = ++regionRequest; ++provinceRequest; ++cityRequest; zip.value = '';
+      reset(province,'Select region first'); reset(city,'Select province first'); reset(barangay,'Select city / municipality first');
+      if(region.value.startsWith('13')) {
+        province.replaceChildren(new Option('Metro Manila','metro-manila')); province.disabled = false;
+        load(city,'regions/'+region.value+'/cities-municipalities/','Select city / municipality',()=>request===regionRequest);
+      } else if(region.value) load(province,'regions/'+region.value+'/provinces/','Select province',()=>request===regionRequest);
+    };
     async function load(select,path,label,isCurrent = () => true) {
       reset(select,'Loading…');
       try {
@@ -165,7 +215,7 @@
         const rows = await response.json();
         if(!isCurrent() || !select.isConnected) return;
         if(!Array.isArray(rows) || !rows.length) throw new Error('No locations available');
-        select.replaceChildren(new Option(label,''), ...rows.sort((a,b)=>a.name.localeCompare(b.name)).map(row=>new Option(row.name,row.code)));
+        select.replaceChildren(new Option(label,''), ...rows.sort((a,b)=>select === region ? a.code.localeCompare(b.code) : a.name.localeCompare(b.name)).map(row=>new Option(select === region ? regionLabel(row) : row.name,row.code)));
         select.disabled = false;
       } catch(error) {
         if(!isCurrent() || !select.isConnected) return;
@@ -175,16 +225,55 @@
       }
     }
     province.onchange = () => {
-      const request = ++provinceRequest; ++cityRequest;
+      const request = ++provinceRequest; ++cityRequest; zip.value = '';
       reset(city,'Select province first'); reset(barangay,'Select city / municipality first');
-      if(province.value) load(city,`provinces/${province.value}/cities-municipalities/`,'Select city / municipality',()=>request===provinceRequest);
+      if(province.value === 'metro-manila') load(city,'regions/'+region.value+'/cities-municipalities/','Select city / municipality',()=>request===provinceRequest);
+      else if(province.value) load(city,`provinces/${province.value}/cities-municipalities/`,'Select city / municipality',()=>request===provinceRequest);
     };
     city.onchange = () => {
-      const request = ++cityRequest;
+      const request = ++cityRequest; zip.value = '';
       reset(barangay,'Select city / municipality first');
       if(city.value) load(barangay,`cities-municipalities/${city.value}/barangays/`,'Select barangay',()=>request===cityRequest);
     };
-    load(province,'provinces/','Select province');
+    async function updateZipCode() {
+      const selected = city.value, request = cityRequest;
+      if (!selected) return;
+      const data = await zipData;
+      if (!data || request !== cityRequest || city.value !== selected || !city.isConnected) return;
+      const [cities,provinces,postalAreas,officialRows] = data;
+      const barangayName = barangay.disabled ? '' : normalize(barangay.selectedOptions[0]?.textContent || '');
+      const cityName = normalize(city.selectedOptions[0].textContent);
+      const selectedProvince = provinceKey(province.selectedOptions[0]?.textContent || '');
+      const officialMatches = officialRows.filter(row => provinceKey(row.province) === selectedProvince && normalize(row.city) === cityName);
+      const officialCodes = [...new Set(officialMatches.map(row => row.zip))];
+      if (officialCodes.length === 1) {
+        zip.value = officialCodes[0];
+        zip.placeholder = '4-digit ZIP code';
+        return;
+      }
+      // NCR postal areas are grouped by city rather than by Metro Manila.
+      if (region.value.startsWith('13') && cityName === 'pateros') {
+        zip.value = ['santaana','staana'].includes(barangayName) ? '1621' : '1620';
+        zip.placeholder = '4-digit ZIP code';
+        return;
+      }
+      const provinceRow = provinces.find(row => provinceKey(row.name) === selectedProvince);
+      const matches = cities.filter(row => row.province === provinceRow?.key && normalize(row.name) === cityName && /^\d{4}$/.test(row.zipcode || ''));
+      const provinceNames = [province.selectedOptions[0].textContent, ...provinces.filter(row => provinceKey(row.name) === selectedProvince).map(row => row.name)];
+      const areaNames = provinceNames.map(name => normalize('PH ' + name + ' ' + city.selectedOptions[0].textContent));
+      const cityAreaName = normalize('PH ' + city.selectedOptions[0].textContent);
+      const barangayAreaName = cityAreaName + barangayName;
+      const localMatches = region.value.startsWith('13') && barangayName
+        ? postalAreas.filter(row => normalize(row.area) === barangayAreaName && /^\d{4}$/.test(row.zip)) : [];
+      const areaMatches = localMatches.length ? localMatches : postalAreas.filter(row =>
+        (areaNames.includes(normalize(row.area)) || (region.value.startsWith('13') && normalize(row.area) === cityAreaName)) && /^\d{4}$/.test(row.zip));
+      const codes = [...new Set([...matches.map(row => row.zipcode), ...areaMatches.map(row => row.zip)])];
+      zip.value = codes.length === 1 ? codes[0] : '';
+      zip.placeholder = codes.length === 1 ? '4-digit ZIP code' : 'No unique ZIP found — enter manually';
+    }
+    city.addEventListener('change', updateZipCode);
+    barangay.addEventListener('change', updateZipCode);
+    load(region,'regions/','Select region');
   }
   function openAccount(id, editing) {
     dialog.classList.remove('account-create-dialog');

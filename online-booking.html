@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="admin.css?v=7" />
   <link rel="stylesheet" href="admin-extra.css?v=7" />
   <link rel="stylesheet" href="date-range.css?v=2" />
-  <script src="portal-nav.js?v=9" defer></script>
+  <script src="portal-nav.js?v=12" defer></script>
   <script src="admin-logout.js?v=5" defer></script>
-  <script src="date-range.js?v=6" defer></script>
+  <script src="date-range.js?v=8" defer></script>
   <style>
     .monitor-only { display: none !important; }
     #bookingBody .actions,
@@ -307,7 +307,8 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
-  <script src="maslog-db.js?v=6"></script>
+  <script src="maslog-db.js?v=8"></script>
+  <script src="rejection-dialog.js?v=1"></script>
   <script>
     const bookingBody = document.getElementById("bookingBody");
     const statusFilter = document.getElementById("bookStatus");
@@ -507,12 +508,12 @@
       bookingModalActions.classList.remove("open");
     }
 
-    async function changeSelectedBookingStatus(status) {
+    async function changeSelectedBookingStatus(status, reason = null) {
       if (!selectedBooking?.id) return;
       const buttons = [acceptBookingBtn, rejectBookingBtn, releaseBookingBtn];
       buttons.forEach((btn) => (btn.disabled = true));
       try {
-        await MaslogDB.updateBookingStatus(selectedBooking.id, status);
+        await MaslogDB.updateBookingStatus(selectedBooking.id, status, reason);
         adminBookings = await MaslogDB.listAdminBookings();
         renderBookings();
         window.dispatchEvent(new Event("maslog:booking-status-changed"));
@@ -580,7 +581,13 @@
       renderBookings();
     });
     acceptBookingBtn.addEventListener("click", () => changeSelectedBookingStatus("confirmed"));
-    rejectBookingBtn.addEventListener("click", () => changeSelectedBookingStatus("cancelled"));
+    rejectBookingBtn.addEventListener("click", async () => {
+      const bookingId = selectedBooking?.id;
+      if (!bookingId) return;
+      const reason = await requestRejectionReason("Reject booking");
+      if (reason === null || selectedBooking?.id !== bookingId) return;
+      await changeSelectedBookingStatus("cancelled", reason);
+    });
     releaseBookingBtn.addEventListener("click", () => {
       if (confirm("Release this cottage and mark the booking completed?")) {
         changeSelectedBookingStatus("completed");
@@ -600,6 +607,17 @@
     async function initBookingMonitor() {
       try {
         adminBookings = await MaslogDB.listAdminBookings();
+        const notificationStatus = new URLSearchParams(location.search).get("status");
+        if (["pending", "cancelled"].includes(notificationStatus)) {
+          statusFilter.value = notificationStatus === "pending" ? "Pending" : "Cancelled";
+          const range = document.querySelector("[data-date-range]");
+          const preset = range?.querySelector("[data-preset-select]");
+          if (preset) {
+            if (!preset.querySelector('option[value="all"]')) preset.add(new Option("All time", "all"));
+            preset.value = "all";
+            preset.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        }
         renderBookings();
       } catch (err) {
         bookingBody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#b42318;padding:1.2rem;">${err.message || "Failed to load online bookings"}</td></tr>`;

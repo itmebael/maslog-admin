@@ -36,7 +36,10 @@ db.listAdminWalkIns = async () => [
   vm.createContext(salesContext);
   vm.runInContext(salesHtml.match(/salesRows = transactions[\s\S]*?;/)[0], salesContext);
   assert.equal(salesContext.salesRows.find(row => row.code === 'BK1').date, '2026-09-07T03:00:00Z', 'Sales history uses the date staff processed the booking');
-  assert.equal(salesContext.salesRows.length, 5, 'Sales history includes bookings and walk-ins regardless of revenue status');
+  assert.equal(salesContext.salesRows.length, 3, 'Sales Monitoring counts only revenue transactions');
+  assert.ok(!salesContext.salesRows.some(row => row.code === 'BK2'), 'Cancelled bookings must not appear in sales, even when paid');
+  assert.ok(!salesContext.salesRows.some(row => row.code === 'BK3'), 'Pending bookings must not appear in sales');
+  assert.equal(salesContext.salesRows.reduce((sum, row) => sum + row.total, 0), 800, 'Sales total excludes cancelled and pending amounts');
   assert.deepEqual(Array.from(online.staffUserIds), ['9', '7'], 'Both check-in staff and reviewer can find the booking');
   assert.equal(salesContext.salesRows.find(row => row.code === 'WI1').date, '2026-09-06T02:00:00Z', 'Walk-ins use their transaction date');
   assert.equal(online.entranceTotal, 160, 'Historical fees must survive rate changes');

@@ -4,6 +4,8 @@ ALTER TABLE public.users
   ADD COLUMN IF NOT EXISTS first_name varchar(80),
   ADD COLUMN IF NOT EXISTS middle_name varchar(80),
   ADD COLUMN IF NOT EXISTS last_name varchar(80),
+  ADD COLUMN IF NOT EXISTS suffix varchar(10),
+  ADD COLUMN IF NOT EXISTS region varchar(100),
   ADD COLUMN IF NOT EXISTS gender varchar(30),
   ADD COLUMN IF NOT EXISTS date_of_birth date,
   ADD COLUMN IF NOT EXISTS province varchar(100),

@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="admin.css?v=7" />
   <link rel="stylesheet" href="admin-extra.css?v=7" />
   <link rel="stylesheet" href="date-range.css?v=2" />
-  <script src="portal-nav.js?v=9" defer></script>
+  <script src="portal-nav.js?v=12" defer></script>
   <script src="admin-logout.js?v=5" defer></script>
-  <script src="date-range.js?v=6" defer></script>
+  <script src="date-range.js?v=8" defer></script>
   <link rel="stylesheet" href="admin-responsive.css?v=2" />
 </head>
 <body>
@@ -113,10 +113,12 @@
               <option>Walk-in</option>
             </select>
           </div>
-          <button type="submit" class="btn btn-dark">
-            <svg viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
-            Apply
-          </button>
+          <div class="filter-field">
+            <label for="txStatus">Status</label>
+            <select id="txStatus">
+              <option value="">All Status</option>
+            </select>
+          </div>
           <button type="button" class="btn btn-primary" id="exportExcel">
             <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
             Export Excel
@@ -174,12 +176,13 @@
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
-  <script src="maslog-db.js?v=6"></script>
+  <script src="maslog-db.js?v=7"></script>
   <script>
     const txBody = document.getElementById("txHistoryBody");
     const txQuery = document.getElementById("txQuery");
     const headerSearch = document.querySelector(".top-actions .search-group input[type='search']");
     const txType = document.getElementById("txType");
+    const txStatus = document.getElementById("txStatus");
     const session = MaslogConfig.getSession();
     const isStaffSession = false;
     let adminTransactions = [];
@@ -259,7 +262,8 @@
         const text = [t.code, t.customer, t.source, t.type, t.status].join(" ").toLowerCase();
         const matchesText = !q || text.includes(q);
         const matchesSource = source === "all type" || t.source.toLowerCase() === source;
-        return matchesText && matchesSource && isInActiveRange(t);
+        const matchesStatus = !txStatus.value || String(t.status || "").trim().toLowerCase() === txStatus.value;
+        return matchesText && matchesSource && matchesStatus && isInActiveRange(t);
       });
     }
 
@@ -354,6 +358,11 @@
       renderTransactions();
     });
     txType.addEventListener("change", renderTransactions);
+    txStatus.addEventListener("change", renderTransactions);
+    document.querySelector("form.filters").addEventListener("submit", event => {
+      event.preventDefault();
+      renderTransactions();
+    });
     document.querySelector("[data-date-range]")?.addEventListener("daterangechange", renderTransactions);
     document.getElementById("exportExcel").addEventListener("click", showExportPreview);
     document.getElementById("closeExportPreview").addEventListener("click", () => exportPreview.close());
@@ -364,7 +373,14 @@
         adminTransactions = isStaffSession && MaslogDB.listStaffTransactions
           ? await MaslogDB.listStaffTransactions()
           : await MaslogDB.listAdminTransactions();
-        updateTxStats(adminTransactions);
+        const selectedStatus = txStatus.value;
+        const statuses = [...new Set(adminTransactions.map(t => String(t.status || "").trim().toLowerCase()).filter(Boolean))].sort();
+        txStatus.replaceChildren(new Option("All Status", ""));
+        statuses.forEach(status => {
+          const label = status.replace(/_/g, " ").replace(/\b\w/g, letter => letter.toUpperCase());
+          txStatus.add(new Option(label, status));
+        });
+        txStatus.value = statuses.includes(selectedStatus) ? selectedStatus : "";
         renderTransactions();
       } catch (err) {
         txBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#b42318;padding:1.2rem;">${err.message || "Failed to load transaction history"}</td></tr>`;

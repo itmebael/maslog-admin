@@ -502,6 +502,7 @@
 
   db.updateClientVerification = async function (profileId, userId, patch) {
     const updates = {};
+    if (patch.rejectReason != null) updates.reject_reason = patch.rejectReason;
     if (patch.cameraVerified != null) updates.camera_verified = patch.cameraVerified;
     if (patch.idVerified != null) updates.id_verified = patch.idVerified;
     if (patch.gmailStaffVerified != null) updates.gmail_staff_verified = patch.gmailStaffVerified;
@@ -669,12 +670,12 @@
         throw new Error(`${label} must contain letters and spaces only and be between 1 and 80 characters`);
       }
     }
-    const nameFields = { first_name: firstName, middle_name: middleName || null, last_name: lastName, full_name: [firstName, middleName, lastName].filter(Boolean).join(" ") };
+    const nameFields = { first_name: firstName, middle_name: middleName || null, last_name: lastName, full_name: [firstName, middleName, lastName, payload.suffix].filter(Boolean).join(" ") };
     if (!/^[0-9]{11}$/.test((payload.phone || "").trim())) {
       throw new Error("Contact number must contain exactly 11 digits");
     }
-    if ((!editingId || payload.password) && (payload.password || "").length !== 6) {
-      throw new Error("Password must be exactly 6 characters");
+    if ((!editingId || payload.password) && (payload.password || "").length !== 8) {
+      throw new Error("Password must be exactly 8 characters");
     }
     const email = payload.email.trim().toLowerCase();
     const roleCode = payload.role === "Admin" ? "admin" : "staff";
@@ -682,7 +683,7 @@
     if (roleErr || !role) throw roleErr || new Error("Role not found in database");
     const status = payload.status === "Active" ? "active" : payload.status === "Pending" ? "pending" : "inactive";
     const profileDetails = {};
-    for (const key of ["gender", "date_of_birth", "province", "city_municipality", "barangay", "street_address", "zip_code"]) {
+    for (const key of ["suffix", "region", "gender", "date_of_birth", "province", "city_municipality", "barangay", "street_address", "zip_code"]) {
       if (payload.profileDetails && Object.hasOwn(payload.profileDetails, key)) profileDetails[key] = payload.profileDetails[key];
     }
 
@@ -1461,12 +1462,25 @@
     return count || 0;
   };
 
-  db.updateBookingStatus = async function (bookingId, status) {
+  db.getBookingNotificationCounts = async function () {
+    const session = MaslogConfig.getSession();
+    if (session?.role !== "admin") throw new Error("Only administrators can view booking alerts");
+    const counts = await Promise.all(["pending", "cancelled"].map(async status => {
+      const { count, error } = await sb().from("bookings")
+        .select("id", { count: "exact", head: true }).eq("booking_status", status);
+      if (error) throw error;
+      return count || 0;
+    }));
+    return { pending: counts[0], cancelled: counts[1] };
+  };
+
+  db.updateBookingStatus = async function (bookingId, status, reason = null) {
     const session = MaslogConfig.getSession();
     const updates = {
       booking_status: status,
       reviewed_at: new Date().toISOString(),
     };
+    if (reason != null) updates.reject_reason = reason;
     const reviewerId = Number(session?.userId);
     if (Number.isFinite(reviewerId)) updates.reviewed_by = reviewerId;
 
