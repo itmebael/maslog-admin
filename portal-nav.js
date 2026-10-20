@@ -165,6 +165,28 @@
     document.addEventListener("click", event => { if (!root.contains(event.target) && !panel.contains(event.target)) close(); });
     document.addEventListener("keydown", event => { if (event.key === "Escape" && !panel.hidden) { close(); button.focus(); } });
     let running = false;
+    const readKey = `maslog_notification_reads:admin:${getSavedSession()?.userId || getSavedSession()?.email || "admin"}`;
+    let read = new Set();
+    try { read = new Set(JSON.parse(localStorage.getItem(readKey) || "[]")); } catch { /* Use memory when storage is unavailable. */ }
+    let currentCounts = null;
+    function renderUnread() {
+      if (!currentCounts) return;
+      const pending = (currentCounts.pendingIds || []).filter(id => !read.has(`pending:${id}`)).length;
+      const cancelled = (currentCounts.cancelledIds || []).filter(id => !read.has(`cancelled:${id}`)).length;
+      panel.querySelector("[data-pending]").textContent = pending;
+      panel.querySelector("[data-cancelled]").textContent = cancelled;
+      const total = pending + cancelled;
+      badge.textContent = total > 99 ? "99+" : String(total);badge.hidden = !total;
+      button.setAttribute("aria-label", `Unread booking notifications: ${pending} pending, ${cancelled} cancelled`);
+      message.textContent = total ? "Unread booking updates" : "You're all caught up.";
+    }
+    panel.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      if (!currentCounts) return;
+      const status = link.querySelector("[data-pending]") ? "pending" : "cancelled";
+      (currentCounts[`${status}Ids`] || []).forEach(id => read.add(`${status}:${id}`));
+      try { localStorage.setItem(readKey, JSON.stringify([...read])); } catch { /* Keep read state in memory. */ }
+      renderUnread();
+    }));
     async function refresh() {
       if (running || document.hidden) return;
       running = true;
@@ -172,12 +194,8 @@
         const db = await waitForMaslogDB();
         if (!db?.getBookingNotificationCounts) throw Error("Notifications unavailable");
         const counts = await db.getBookingNotificationCounts();
-        panel.querySelector("[data-pending]").textContent = counts.pending;
-        panel.querySelector("[data-cancelled]").textContent = counts.cancelled;
-        const total = counts.pending + counts.cancelled;
-        badge.textContent = total > 99 ? "99+" : String(total); badge.hidden = !total;
-        button.setAttribute("aria-label", `Booking notifications: ${counts.pending} pending requests, ${counts.cancelled} cancelled bookings`);
-        message.textContent = total ? "Current totals · refreshes every 30 seconds" : "No pending or cancelled bookings.";
+        currentCounts = counts;
+        renderUnread();
         setPendingBookingBadge(counts.pending);
       } catch {
         message.textContent = "Could not refresh notifications. Open the bell to retry.";

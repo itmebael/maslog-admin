@@ -1465,13 +1465,17 @@
   db.getBookingNotificationCounts = async function () {
     const session = MaslogConfig.getSession();
     if (session?.role !== "admin") throw new Error("Only administrators can view booking alerts");
-    const counts = await Promise.all(["pending", "cancelled"].map(async status => {
-      const { count, error } = await sb().from("bookings")
-        .select("id", { count: "exact", head: true }).eq("booking_status", status);
-      if (error) throw error;
-      return count || 0;
+    const ids = await Promise.all(["pending", "cancelled"].map(async status => {
+      const matches = [];
+      for (let offset = 0; ; offset += 1000) {
+        const { data, error } = await sb().from("bookings")
+          .select("id").eq("booking_status", status).order("id").range(offset, offset + 999);
+        if (error) throw error;
+        matches.push(...(data || []).map(row => String(row.id)));
+        if (!data || data.length < 1000) return matches;
+      }
     }));
-    return { pending: counts[0], cancelled: counts[1] };
+    return { pending: ids[0].length, cancelled: ids[1].length, pendingIds: ids[0], cancelledIds: ids[1] };
   };
 
   db.updateBookingStatus = async function (bookingId, status, reason = null) {
