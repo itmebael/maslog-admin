@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="admin.css?v=7" />
   <link rel="stylesheet" href="admin-extra.css?v=7" />
   <script>try{const s=JSON.parse(localStorage.getItem("maslog_session_v2")||"null");localStorage.setItem("portal",s?.role==="staff"?"staff":"admin");}catch{localStorage.setItem("portal","admin");}</script>
-  <script src="portal-nav.js?v=7" defer></script>
+  <script src="portal-nav.js?v=8" defer></script>
   <script src="admin-logout.js?v=6" defer></script>
   <style>
 .list-head {
@@ -63,8 +63,9 @@
 
   </style>
   <link rel="stylesheet" href="admin-property-editor.css" />
-  <link rel="stylesheet" href="admin-responsive.css?v=2" />
-  <link rel="stylesheet" href="system-configuration.css?v=4" />
+  <link rel="stylesheet" href="admin-responsive.css?v=4" />
+  <link rel="stylesheet" href="system-configuration.css?v=6" />
+  <script src="input-capitalization.js?v=2" defer></script>
 </head>
 <body class="configuration-page">
   <div class="shell">
@@ -105,13 +106,7 @@
             <div><strong>Admin</strong><span>Administrator</span></div>
           </div>
         </div>
-          <form class="search-group" onsubmit="return false;">
-            <div class="field">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" placeholder="Search settings..." />
-            </div>
-            <button class="btn-search" type="submit">SEARCH</button>
-          </form>
+          
       </header>
 
       <div class="content">
@@ -157,10 +152,6 @@
                     <label for="email">Email Address</label>
                     <input id="email" type="email" value="admin@maslogcoldspring.com" />
                   </div>
-                </div>
-                <div class="logo-box">
-                  <img src="backg.png" alt="Maslog logo preview" />
-                  <p>MASLOG LOGO</p>
                 </div>
               </div>
             </article>
@@ -365,7 +356,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
   <script src="maslog-db.js?v=8"></script>
-  <script src="admin-password.js?v=1" defer></script>
+  <script src="admin-password.js?v=2" defer></script>
   <script>
     let fees = {
       entrance: { adult: 0, child: 0, senior: 0, infant: 0 },

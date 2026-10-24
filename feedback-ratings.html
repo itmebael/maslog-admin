@@ -19,7 +19,8 @@
     .feedback-date { white-space: nowrap; }
     .feedback-message { color: var(--text-muted); text-align: center; padding: 1.5rem; }
   </style>
-  <link rel="stylesheet" href="admin-responsive.css?v=2" />
+  <link rel="stylesheet" href="admin-responsive.css?v=4" />
+  <script src="input-capitalization.js?v=2" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -41,7 +42,7 @@
     </aside>
 
     <main class="main">
-      <header class="hero"><div class="page-title"><h2>Feedback &amp; Ratings</h2><p>Review customer ratings and comments from completed bookings.</p></div><div class="top-actions"><div class="profile"><div class="avatar-fallback">AD</div><div><strong>Admin</strong><span>Administrator</span></div></div></div><form class="search-group" onsubmit="return false;"><div class="field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="feedbackSearch" type="search" placeholder="Search feedback..." /></div><button class="btn-search" type="submit">SEARCH</button></form></header>
+      <header class="hero"><div class="page-title"><h2>Feedback &amp; Ratings</h2><p>Review customer ratings and comments from completed bookings.</p></div><div class="top-actions"><div class="profile"><div class="avatar-fallback">AD</div><div><strong>Admin</strong><span>Administrator</span></div></div></div></header>
       <div class="content feedback-page">
         <section class="stats-row cols-4">
           <article class="stat-card colored blue"><p class="label">Total Feedback</p><p class="value" id="feedbackTotal">0</p></article>
@@ -56,7 +57,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
   <script src="maslog-db.js?v=8"></script>
-  <script src="portal-nav.js?v=7" defer></script>
+  <script src="portal-nav.js?v=8" defer></script>
   <script src="admin-logout.js?v=6" defer></script>
   <script>
     const feedbackBody = document.getElementById("feedbackBody");
@@ -73,7 +74,7 @@
     }
 
     function renderFeedback() {
-      const query = feedbackSearch.value.trim().toLowerCase();
+      const query = (feedbackSearch?.value || "").trim().toLowerCase();
       const rows = feedbackRows.filter((row) => [row.propertyName, row.comment].join(" ").toLowerCase().includes(query));
       const total = rows.length;
       const average = total ? rows.reduce((sum, row) => sum + row.rating, 0) / total : 0;
@@ -88,7 +89,7 @@
       feedbackBody.innerHTML = rows.map((row, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(row.propertyName)}</td><td>${stars(row.rating)}</td><td class="feedback-comment">${escapeHtml(row.comment || "No comment")}</td><td class="feedback-date">${row.createdAt ? new Date(row.createdAt).toLocaleDateString("en-PH", { month: "short", day: "numeric", year: "numeric" }) : "-"}</td></tr>`).join("");
     }
 
-    feedbackSearch.addEventListener("input", renderFeedback);
+    feedbackSearch?.addEventListener("input", renderFeedback);
     (async () => {
       try {
         feedbackRows = await MaslogDB.listAdminFeedback();

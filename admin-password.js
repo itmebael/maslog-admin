@@ -2,6 +2,29 @@
   const form = document.getElementById("adminPasswordForm");
   const button = document.getElementById("adminPasswordSave");
   const status = document.getElementById("adminPasswordStatus");
+  const passwordControls = [];
+  form.querySelectorAll('input[type="password"]').forEach(input => {
+    const control = document.createElement("div");
+    control.className = "admin-password-control";
+    input.before(control);
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "admin-password-toggle";
+    toggle.setAttribute("aria-controls", input.id);
+    const label = form.querySelector(`label[for="${input.id}"]`).textContent.toLowerCase();
+    toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="M3 3l18 18"/></svg>';
+    function setVisible(visible) {
+      input.type = visible ? "text" : "password";
+      toggle.setAttribute("aria-label", `${visible ? "Hide" : "Show"} ${label}`);
+      toggle.setAttribute("aria-pressed", String(visible));
+      toggle.querySelector(".eye-slash").toggleAttribute("hidden", visible);
+    }
+    setVisible(false);
+    toggle.addEventListener("click", () => setVisible(input.type === "password"));
+    control.append(input, toggle);
+    passwordControls.push(setVisible);
+  });
+  form.addEventListener("reset", () => passwordControls.forEach(setVisible => setVisible(false)));
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (button.disabled) return;

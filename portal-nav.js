@@ -112,8 +112,13 @@
     if (!host || document.querySelector(".booking-notifications")) return;
     const style = document.createElement("style");
     style.textContent = `
-      .hero .top-actions .booking-profile-actions { display:flex; flex-direction:row; align-items:center; justify-content:flex-end; gap:16px; flex:none; align-self:flex-end; max-width:100%; }
+      .shell .hero .top-actions { display:flex; flex-direction:row; align-items:center; justify-content:flex-end; flex:1 1 0; width:auto; min-width:0; margin-left:auto; gap:16px; }
+      .hero .top-actions .booking-profile-actions { display:flex; flex-direction:row; align-items:center; justify-content:flex-end; gap:16px; flex:none; align-self:center; margin-left:auto; max-width:100%; }
       .hero .booking-profile-actions .profile { align-self:center; }
+      @media (max-width:900px) {
+        .shell .hero .top-actions { flex:none; width:100%; gap:12px; }
+        .hero .top-actions .booking-profile-actions { gap:12px; }
+      }
       .booking-notifications { position:relative; color:#243c34; }
       .booking-notification-bell { position:relative; width:44px; height:44px; display:grid; place-items:center; border:1px solid #dce9e2; border-radius:50%; background:white; color:#0d3b2e; cursor:pointer; }
       .booking-notification-bell svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; }
@@ -121,6 +126,12 @@
       .booking-notification-panel { position:fixed; box-sizing:border-box; width:min(350px,calc(100vw - 32px)); z-index:1100; overflow-y:auto; color:#243c34; background:white; border:1px solid #dce9e2; border-radius:12px; box-shadow:0 12px 32px #102f3026; padding:16px; text-align:left; }
       .booking-notification-panel[hidden], .booking-notification-count[hidden] { display:none!important; }
       .booking-notification-panel h3 { font-size:16px; margin:0 0 12px; color:#0d3b2e; }
+      .booking-notification-panel .notification-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px solid #e7eee9; margin-bottom:4px; }
+      .booking-notification-panel .notification-header h3 { margin:0; line-height:1.4; }
+      .booking-notification-panel .notification-close { display:grid; place-items:center; flex:0 0 32px; width:32px; height:32px; padding:0; border:0; border-radius:8px; background:#f2f7f4; color:#365747; font:24px/1 Arial,sans-serif; cursor:pointer; }
+      .booking-notification-panel .notification-close:hover { background:#e2eee6; }
+      .booking-notification-panel .notification-close:focus-visible { outline:2px solid #17643b; outline-offset:2px; }
+      .booking-notification-panel a strong { flex-shrink:0; width:32px; text-align:right; font-variant-numeric:tabular-nums; }
       .booking-notification-panel a { display:flex; justify-content:space-between; gap:16px; padding:12px 4px; color:#243c34; border-bottom:1px solid #eef1f4; text-decoration:none; font-size:14px; }
       .booking-notification-panel a:hover { background:#f0f8f3; }
       .booking-notification-panel p { margin:12px 0 0; font-size:12px; color:#61756a; }
@@ -162,7 +173,16 @@
       button.setAttribute("aria-expanded", String(!panel.hidden));
       if (!panel.hidden) { positionPanel(); refresh(); }
     };
-    document.addEventListener("click", event => { if (!root.contains(event.target) && !panel.contains(event.target)) close(); });
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.setAttribute("aria-label", "Close notifications");
+    closeButton.textContent = "\u00d7";
+    closeButton.className = "notification-close";
+    const notificationHeader = document.createElement("div");
+    notificationHeader.className = "notification-header";
+    notificationHeader.append(panel.querySelector("h3"), closeButton);
+    panel.prepend(notificationHeader);
+    closeButton.addEventListener("click", () => { close(); button.focus(); });
     document.addEventListener("keydown", event => { if (event.key === "Escape" && !panel.hidden) { close(); button.focus(); } });
     let running = false;
     const readKey = `maslog_notification_reads:admin:${getSavedSession()?.userId || getSavedSession()?.email || "admin"}`;

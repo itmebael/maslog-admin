@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="admin.css?v=7" />
   <link rel="stylesheet" href="admin-extra.css?v=7" />
   <script>localStorage.setItem("portal", "staff");</script>
-  <script src="portal-nav.js?v=7" defer></script>
+  <script src="portal-nav.js?v=8" defer></script>
   <script src="admin-logout.js?v=6" defer></script>
   <style>
     .brand p { color: #76c893; }
@@ -319,7 +319,8 @@
       .result-rows strong { max-width: 58%; }
     }
   </style>
-  <link rel="stylesheet" href="admin-responsive.css?v=2" />
+  <link rel="stylesheet" href="admin-responsive.css?v=4" />
+  <script src="input-capitalization.js?v=2" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -361,13 +362,7 @@
             <div><strong>Neneth Fabilla</strong><span>Staff</span></div>
           </div>
         </div>
-          <form class="search-group" onsubmit="return false;">
-            <div class="field">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" placeholder="Search customer by name or ID..." />
-            </div>
-            <button class="btn-search" type="submit">SEARCH</button>
-          </form>
+          
       </header>
 
       <div class="content">

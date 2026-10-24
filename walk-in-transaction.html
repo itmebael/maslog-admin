@@ -587,9 +587,10 @@
       .side-receipt::backdrop { background: transparent; }
     }
   </style>
-  <script src="portal-nav.js?v=7" defer></script>
+  <script src="portal-nav.js?v=8" defer></script>
   <script src="admin-logout.js?v=6" defer></script>
-  <link rel="stylesheet" href="admin-responsive.css?v=2" />
+  <link rel="stylesheet" href="admin-responsive.css?v=4" />
+  <script src="input-capitalization.js?v=2" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -630,13 +631,7 @@
             <div><strong>Admin</strong><span>Administrator</span></div>
           </div>
         </div>
-          <form class="search-group" onsubmit="return false;">
-            <div class="field">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" placeholder="Search fees or rentals..." />
-            </div>
-            <button class="btn-search" type="submit">SEARCH</button>
-          </form>
+          
       </header>
 
       <div class="content">
@@ -978,7 +973,7 @@
       document.getElementById("sideReceipt").close();
       refreshAvailability();
     });
-    const catalogSearch = document.querySelector(".top-actions .search-group input[type='search']");
+    const catalogSearch = document.querySelector(".hero .search-group input[type='search']");
     const money = (n) => "₱" + Number(n || 0).toLocaleString("en-PH");
 
     function renderCatalog() {
@@ -1143,7 +1138,7 @@
     });
 
     catalogSearch?.addEventListener("input", applyCatalogSearch);
-    document.querySelector(".top-actions .search-group")?.addEventListener("submit", applyCatalogSearch);
+    document.querySelector(".hero .search-group")?.addEventListener("submit", applyCatalogSearch);
 
     function receiptApprover() {
       try {

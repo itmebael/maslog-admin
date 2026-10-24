@@ -9,15 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css?v=7" />
   <link rel="stylesheet" href="admin-extra.css?v=7" />
-  <script src="portal-nav.js?v=7" defer></script>
+  <script src="portal-nav.js?v=8" defer></script>
   <script src="admin-logout.js?v=6" defer></script>
   <script>
     const userPageParams = new URLSearchParams(location.search);
     if (userPageParams.get("popup") === "1") document.documentElement.classList.add("registration-popup");
     if (userPageParams.get("view") !== "registrations") document.documentElement.classList.add("account-screen");
   </script>
-  <link rel="stylesheet" href="user-accounts.css?v=12" />
-  <script src="user-accounts.js?v=20" defer></script>
+  <link rel="stylesheet" href="user-accounts.css?v=13" />
+  <script src="user-accounts.js?v=22" defer></script>
   <script src="registration-design.js?v=1" defer></script>
   <style>
     .user-layout {
@@ -236,7 +236,8 @@
       .meta-list { grid-template-columns: 1fr; }
     }
   </style>
-  <link rel="stylesheet" href="admin-responsive.css?v=2" />
+  <link rel="stylesheet" href="admin-responsive.css?v=4" />
+  <script src="input-capitalization.js?v=2" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -277,13 +278,7 @@
             <div><strong>Admin</strong><span>Administrator</span></div>
           </div>
         </div>
-          <form class="search-group" onsubmit="return false;">
-            <div class="field">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" id="userSearch" placeholder="Search name or Gmail..." />
-            </div>
-            <button class="btn-search" type="submit">SEARCH</button>
-          </form>
+          
       </header>
 
       <div class="content">

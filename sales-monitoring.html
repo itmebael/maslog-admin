@@ -11,11 +11,12 @@
   <link rel="stylesheet" href="admin-extra.css?v=7" />
   <link rel="stylesheet" href="date-range.css?v=2" />
   <script>try{const s=JSON.parse(localStorage.getItem("maslog_session_v2")||"null");localStorage.setItem("portal",s?.role==="staff"?"staff":"admin");}catch{localStorage.setItem("portal","admin");}</script>
-  <script src="portal-nav.js?v=7" defer></script>
+  <script src="portal-nav.js?v=8" defer></script>
   <script src="admin-logout.js?v=6" defer></script>
   <script src="date-range.js?v=8" defer></script>
-  <link rel="stylesheet" href="admin-responsive.css?v=2" />
+  <link rel="stylesheet" href="admin-responsive.css?v=4" />
   <link rel="stylesheet" href="sales-monitoring.css?v=2" />
+  <script src="input-capitalization.js?v=2" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -56,13 +57,7 @@
             <div><strong>Admin</strong><span>Administrator</span></div>
           </div>
         </div>
-          <form class="search-group" onsubmit="return false;">
-            <div class="field">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" placeholder="MS-2026-0001" />
-            </div>
-            <button class="btn-search" type="submit">SEARCH</button>
-          </form>
+          
       </header>
 
       <div class="content">
@@ -196,7 +191,7 @@
     }
     const staffFilter = document.getElementById("staff");
     staffFilter.addEventListener("change", renderSales);
-    document.querySelectorAll("form.filters, .top-actions form.search-group").forEach((form) => {
+    document.querySelectorAll("form.filters, .hero form.search-group").forEach((form) => {
       form.addEventListener("submit", (event) => { event.preventDefault(); renderSales(); });
     });
 
@@ -268,7 +263,7 @@
     }
 
     function renderSales() {
-      const q = salesSearch.value.trim().toLowerCase();
+      const q = (salesSearch?.value || "").trim().toLowerCase();
       const selectedType = salesType.value.toLowerCase();
       const filtered = salesRows.filter((row) => {
         const text = [row.code, row.customer, row.source, row.type, row.status].join(" ").toLowerCase();
@@ -326,7 +321,7 @@
         salesBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#b42318;padding:1.2rem;">${err.message || "Failed to load sales transactions"}</td></tr>`;
       }
     }
-    salesSearch.addEventListener("input", renderSales);
+    salesSearch?.addEventListener("input", renderSales);
     salesType.addEventListener("change", renderSales);
     document.querySelector("[data-date-range]")?.addEventListener("daterangechange", renderSales);
     initSalesMonitor();

@@ -6,12 +6,28 @@
   document.body.classList.add('account-directory');
   Array.from(content.children).forEach(child => { child.hidden = true; });
   const section = document.createElement('section');
-  section.innerHTML = `<div class="accounts-heading"><div><h2>User Management</h2><p>Manage all user accounts, staff accounts, and system access.</p></div><a class="btn btn-primary" href="staff-account.html">＋ Add New Account</a></div>
+  section.innerHTML = `<div class="accounts-heading"><a class="btn btn-primary" href="staff-account.html">＋ Add New Account</a></div>
     <div class="accounts-panel"><div class="accounts-tabs" role="tablist" aria-label="Account categories"></div>
     <div class="accounts-filters"><input type="search" aria-label="Search accounts" placeholder="Search by name, email, or role…"><select aria-label="Status"><option value="all">All Status</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="pending">Pending</option><option value="suspended">Suspended</option><option value="archived">Archived</option></select></div>
     <div class="accounts-table-wrap"><table class="accounts-table"><thead><tr><th>Name</th><th>Email Address</th><th>Role</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead><tbody></tbody></table></div><div class="accounts-footer"><span>Loading accounts…</span><div><button type="button" data-prev aria-label="Previous page">‹</button> <span data-page>1</span> <button type="button" data-next aria-label="Next page">›</button></div></div></div>`;
   content.prepend(section);
   const [search, statusSelect] = section.querySelectorAll('.accounts-filters input, .accounts-filters select');
+  const headerSearch = document.querySelector('.hero .search-group input');
+  const headerForm = document.querySelector('.hero .search-group');
+  const subtitle = document.querySelector('.hero .page-title p');
+  if (subtitle) subtitle.textContent = 'Manage all user accounts, staff accounts, and system access.';
+  if (headerSearch) {
+    headerSearch.placeholder = 'Search accounts...';
+    headerSearch.setAttribute('aria-label', 'Search accounts');
+    headerSearch.addEventListener('input', () => { search.value = headerSearch.value; page = 1; render(); });
+    search.addEventListener('input', () => { headerSearch.value = search.value; });
+  }
+  headerForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    search.value = headerSearch?.value || '';
+    page = 1;
+    render();
+  });
   const tabs = section.querySelector('.accounts-tabs'), body = section.querySelector('tbody');
   const info = section.querySelector('.accounts-footer > span');
   let users = [], category = 'all', page = 1;
@@ -140,7 +156,15 @@
       const submit = dialog.querySelector('[type="submit"]'); submit.disabled = true;
       const form = new FormData(event.target);
       const payload = Object.fromEntries(form);
+      for (const [key, value] of Object.entries(payload)) {
+        if (!/password/i.test(key) && typeof value === 'string' && /^n\/a$/i.test(value.trim())) {
+          payload[key] = '';
+          const field = event.target.elements.namedItem(key);
+          if (field) field.value = '';
+        }
+      }
       try {
+        if (!event.target.reportValidity()) return;
         if (payload.password.length !== 8) throw new Error('Password must be exactly 8 characters.');
         if (!/^[0-9]{11}$/.test(payload.phone)) throw new Error('Phone must contain exactly 11 digits.');
         if (payload.password !== payload.confirmPassword) throw new Error('Passwords do not match.');
@@ -168,7 +192,7 @@
         }
         const {data:user,error} = await MaslogConfig.getClient().from('users').select('id, full_name, email, phone, status, last_login_at, roles(role_code), client_profiles!client_profiles_user_id_fkey(review_status)').eq('id',id).single();
         if(error) throw new Error('Account created, but the list could not refresh. Reload the page before trying again.');
-        users.push(user); category=payload.role; statusSelect.value='all'; search.value=''; page=Math.ceil(users.filter(u=>u.roles?.role_code===category).length/8);
+        users.push(user); category=payload.role; statusSelect.value='all'; search.value=''; if (headerSearch) headerSearch.value=''; page=Math.ceil(users.filter(u=>u.roles?.role_code===category).length/8);
         dialog.close(); render();
       } catch(error) { dialog.querySelector('[data-error]').textContent = error.code === '23505' ? 'An account with this email already exists.' : error.message; }
       finally { submit.disabled=false; }
