@@ -71,8 +71,12 @@
     const field = event.target;
     if (!field.matches('input[name="firstName"], input[name="middleName"], input[name="lastName"], input[name="full_name"]')) return;
     const start = field.selectionStart, end = field.selectionEnd;
-    field.value = field.value.replace(/(^|\s)(\p{L})/gu, (_, space, letter) => space + letter.toLocaleUpperCase());
-    if (start !== null) field.setSelectionRange(start, end);
+    const value = field.value;
+    field.value = value.replace(/\p{N}/gu, '').replace(/(^|\s)(\p{L})/gu, (_, space, letter) => space + letter.toLocaleUpperCase());
+    if (start !== null) field.setSelectionRange(
+      value.slice(0, start).replace(/\p{N}/gu, '').length,
+      value.slice(0, end).replace(/\p{N}/gu, '').length
+    );
   });
   const addAccount = section.querySelector('.accounts-heading a');
   addAccount.removeAttribute('href');
@@ -393,3 +397,4 @@
     } catch(error) {info.textContent=error.message || 'Could not load accounts.';}
   })();
 })();
+
