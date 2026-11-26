@@ -47,7 +47,7 @@
       <header class="hero">
         <div class="page-title">
           <h2>Revenue Reports</h2>
-          <p>Live entrance, cottage rental, and total sales breakdown.</p>
+          <p>Entrance fees, cottage rentals, and total sales for the last 7 days.</p>
         </div>
         <div class="top-actions">
           <div class="profile">
@@ -62,19 +62,19 @@
         <section class="stats-row cols-4">
           <article class="stat-card colored blue">
             <p class="label">Total Revenue</p>
-            <p class="value" id="reportTotalRevenue">PHP 0</p>
+            <p class="value" id="reportTotalRevenue">&mdash;</p>
           </article>
           <article class="stat-card colored green">
             <p class="label">Entrance Fees Total</p>
-            <p class="value" id="reportEntranceTotal">PHP 0</p>
+            <p class="value" id="reportEntranceTotal">&mdash;</p>
           </article>
           <article class="stat-card colored teal">
             <p class="label">Cottage Rentals Total</p>
-            <p class="value" id="reportCottageTotal">PHP 0</p>
+            <p class="value" id="reportCottageTotal">&mdash;</p>
           </article>
           <article class="stat-card colored orange">
             <p class="label">Average Daily Sales</p>
-            <p class="value" id="reportAverageSales">PHP 0</p>
+            <p class="value" id="reportAverageSales">&mdash;</p>
           </article>
         </section>
 
@@ -94,6 +94,7 @@
             <span><i class="dot green"></i> Cottage Rentals</span>
             <span><i class="dot yellow"></i> Total Sales</span>
           </div>
+          <p id="revenueReportStatus" role="status">Loading revenue report…</p>
           <div class="chart-wrap">
             <canvas id="trendChart"></canvas>
           </div>
@@ -129,9 +130,8 @@
   <script src="supabase-config.js?v=2"></script>
   <script src="maslog-db.js?v=8"></script>
   <script>
-    const reportSearch = document.getElementById("reportSearch");
     const breakdownBody = document.getElementById("revenueBreakdownBody");
-    let allReportRows = [];
+    const reportStatus = document.getElementById("revenueReportStatus");
 
     const chart = new Chart(document.getElementById("trendChart"), {
       type: "line",
@@ -211,11 +211,6 @@
       });
     }
 
-    function isRevenueStatus(status) {
-      const s = String(status || "").toLowerCase();
-      return ["paid", "confirmed", "approved", "completed"].includes(s);
-    }
-
     function setText(id, value) {
       const el = document.getElementById(id);
       if (el) el.textContent = value;
@@ -237,7 +232,7 @@
         grouped.set(key, { key, label: dateLabel(key), entrance: 0, cottages: 0, total: 0 });
       });
 
-      transactions.filter((t) => isRevenueStatus(t.status)).forEach((t) => {
+      transactions.filter(MaslogDB.isRevenueTransaction).forEach((t) => {
         const key = dateKey(t.date);
         if (!grouped.has(key)) return;
         const row = grouped.get(key);
@@ -247,12 +242,6 @@
       });
 
       return [...grouped.values()];
-    }
-
-    function filteredRows() {
-      const q = reportSearch.value.trim().toLowerCase();
-      if (!q) return allReportRows;
-      return allReportRows.filter((row) => [row.key, row.label, "entrance fees", "cottage rentals", "total sales"].join(" ").toLowerCase().includes(q));
     }
 
     function updateStats(rows) {
@@ -314,8 +303,6 @@
       });
     });
 
-    reportSearch.addEventListener("input", () => renderBreakdown(filteredRows()));
-    document.querySelector(".search-group")?.addEventListener("submit", () => renderBreakdown(filteredRows()));
     breakdownBody.addEventListener("click", (event) => {
       const link = event.target.closest("a[data-transaction-date]");
       if (!link) return;
@@ -326,10 +313,14 @@
     async function initRevenueReport() {
       try {
         const transactions = await MaslogDB.listAdminTransactions();
-        allReportRows = buildRows(transactions);
-        renderBreakdown(allReportRows);
+        const rows = buildRows(transactions);
+        renderBreakdown(rows);
+        reportStatus.textContent = rows.some((row) => row.total > 0)
+          ? ""
+          : "No revenue recorded in the last 7 days.";
       } catch (err) {
-        breakdownBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#b42318;padding:1.2rem;">${err.message || "Failed to load revenue report"}</td></tr>`;
+        reportStatus.textContent = "Could not refresh the revenue report. Please try again.";
+        console.error("Revenue report refresh failed", err);
       }
     }
     initRevenueReport();
@@ -337,4 +328,3 @@
   </script>
 </body>
 </html>
-
