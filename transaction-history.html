@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Transaction History â€” Maslog Cold Spring</title>
+  <title>Transaction History — Maslog Cold Spring</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -134,7 +134,7 @@
                 </tr>
               </thead>
               <tbody id="txHistoryBody"></tbody>
-              <tfoot><tr><th colspan="4">Total Earnings</th><th id="historyTotalEarnings">â‚±0</th><td></td></tr></tfoot>
+              <tfoot><tr><th colspan="4">Total Earnings</th><th id="historyTotalEarnings">₱0</th><td></td></tr></tfoot>
             </table>
           </div>
           <div class="pagination">
@@ -280,7 +280,7 @@
 
     function shortReceiptId(value) {
       const code = String(value || "");
-      return code.length > 12 ? code.slice(0, 10) + "â€¦" : code;
+      return code.length > 12 ? code.slice(0, 10) + "…" : code;
     }
 
     function renderTransactions() {

@@ -447,15 +447,16 @@
   };
 
   // â€”â€”â€” Clients (User Management) â€”â€”â€”
-  db.listPendingClients = async function () {
-    const { data, error } = await sb()
+  db.listPendingClients = async function (userId) {
+    let query = sb()
       .from("client_profiles")
       .select(
         `id, user_id, registration_code, review_status, submitted_at, selfie_path, valid_id_path,
          gmail_verified, camera_verified, id_verified, gmail_staff_verified,
          id_types(name)`
-      )
-      .order("submitted_at", { ascending: false });
+      );
+    if (userId) query = query.eq("user_id", userId);
+    const { data, error } = await query.order("submitted_at", { ascending: false });
     if (error) throw error;
 
     const userIds = [...new Set((data || []).map((row) => row.user_id).filter(Boolean))];

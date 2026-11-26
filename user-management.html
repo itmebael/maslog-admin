@@ -16,8 +16,8 @@
     if (userPageParams.get("popup") === "1") document.documentElement.classList.add("registration-popup");
     if (userPageParams.get("view") !== "registrations") document.documentElement.classList.add("account-screen");
   </script>
-  <link rel="stylesheet" href="user-accounts.css?v=13" />
-  <script src="user-accounts.js?v=22" defer></script>
+  <link rel="stylesheet" href="user-accounts.css?v=14" />
+  <script src="user-accounts.js?v=23" defer></script>
   <script src="registration-design.js?v=1" defer></script>
   <style>
     .user-layout {
@@ -322,7 +322,8 @@
               <p id="documentAccessMessage">If your session has expired, sign out and sign in again to view documents.</p>
               <button type="button" class="btn" id="retryDocuments">Retry images</button>
             </div>
-            <div class="empty-detail" id="emptyDetail">Select a registration to review camera, ID, and Gmail.</div>
+            <div class="empty-detail" id="emptyDetail" role="status"></div>
+            <button type="button" class="btn" id="retryRegistration" hidden>Retry loading registration</button>
             <div id="detailBody" hidden>
               <h3 style="font-size:1.1rem;margin-bottom:0.85rem;" id="detailName">—</h3>
               <div class="meta-list">
@@ -390,7 +391,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
-  <script src="maslog-db.js?v=8"></script>
+  <script src="maslog-db.js?v=9"></script>
   <script src="rejection-dialog.js?v=1"></script>
   <script>
     const session = MaslogConfig.getSession();
@@ -404,6 +405,9 @@
     let users = [];
     let selectedId = null;
     let savingReview = false;
+    const requestedUserId = userPageParams.get("userId");
+    const emptyDetail = document.getElementById("emptyDetail");
+    const retryRegistration = document.getElementById("retryRegistration");
 
     function applyReviewerProfile() {
       const profile = document.querySelector(".profile");
@@ -417,7 +421,7 @@
     }
 
     async function loadUsers() {
-      users = await MaslogDB.listPendingClients();
+      users = await MaslogDB.listPendingClients(requestedUserId);
       document.getElementById("documentAccess").hidden = !users.some(u => u.selfieError || u.validIdError);
     }
 
@@ -639,27 +643,35 @@
     document.getElementById("userSearch").addEventListener("input", renderList);
     document.getElementById("statusFilter").addEventListener("change", renderList);
 
-    (async function init() {
+    async function loadRegistrationView() {
+      retryRegistration.hidden = true;
+      emptyDetail.textContent = requestedUserId ? "Loading account details…" : "Loading registrations…";
       try {
-        applyReviewerProfile();
-        if (new URLSearchParams(location.search).get("view") !== "registrations") return;
         await loadUsers();
         updateStats();
-        renderList();
-        const requestedUserId = new URLSearchParams(location.search).get("userId");
         const requestedUser = requestedUserId ? users.find((u) => String(u.userId) === requestedUserId) : null;
         if (requestedUser) {
           document.getElementById("statusFilter").value = "all";
           document.getElementById("userSearch").value = String(requestedUser.userId);
-          renderList();
         }
         const firstPending = requestedUser || (!requestedUserId && (users.find((u) => u.status === "pending") || users[0]));
         if (firstPending) selectUser(firstPending.id);
-        else if (requestedUserId) document.getElementById("emptyDetail").textContent = "No registration has been submitted for this customer account.";
-      } catch (err) {
-        showToast(err.message || "Failed to load registrations");
+        else {
+          renderList();
+          emptyDetail.textContent = requestedUserId
+            ? "No registration is available for this customer account."
+            : "No registrations found.";
+        }
+      } catch {
+        emptyDetail.hidden = false;
+        emptyDetail.textContent = requestedUserId ? "Could not load account details." : "Could not load registrations.";
+        retryRegistration.hidden = false;
       }
-    })();
+    }
+
+    applyReviewerProfile();
+    retryRegistration.addEventListener("click", loadRegistrationView);
+    if (session?.role === "admin" && userPageParams.get("view") === "registrations") loadRegistrationView();
   </script>
 </body>
 </html>

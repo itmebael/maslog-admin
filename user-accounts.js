@@ -6,8 +6,9 @@
   document.body.classList.add('account-directory');
   Array.from(content.children).forEach(child => { child.hidden = true; });
   const section = document.createElement('section');
-  section.innerHTML = `<div class="accounts-heading"><a class="btn btn-primary" href="staff-account.html">＋ Add New Account</a></div>
-    <div class="accounts-panel"><div class="accounts-tabs" role="tablist" aria-label="Account categories"></div>
+  section.innerHTML = `<div class="card accounts-panel">
+    <div class="accounts-heading"><a class="btn btn-primary" href="staff-account.html">＋ Add New Account</a></div>
+    <div class="accounts-tabs" role="tablist" aria-label="Account categories"></div>
     <div class="accounts-filters"><input type="search" aria-label="Search accounts" placeholder="Search by name, email, or role…"><select aria-label="Status"><option value="all">All Status</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="pending">Pending</option><option value="suspended">Suspended</option><option value="archived">Archived</option></select></div>
     <div class="accounts-table-wrap"><table class="accounts-table"><thead><tr><th>Name</th><th>Email Address</th><th>Role</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead><tbody></tbody></table></div><div class="accounts-footer"><span>Loading accounts…</span><div><button type="button" data-prev aria-label="Previous page">‹</button> <span data-page>1</span> <button type="button" data-next aria-label="Next page">›</button></div></div></div>`;
   content.prepend(section);
@@ -397,4 +398,3 @@
     } catch(error) {info.textContent=error.message || 'Could not load accounts.';}
   })();
 })();
-
