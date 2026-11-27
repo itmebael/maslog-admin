@@ -27,6 +27,15 @@
       align-items: start;
     }
 
+    #userSearch {
+      width: 100%;
+      margin-bottom: 0.85rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #dce8e3;
+      border-radius: 8px;
+      font: inherit;
+    }
+
     .user-list {
       display: flex;
       flex-direction: column;
@@ -314,6 +323,7 @@
                 <option value="rejected">Rejected</option>
               </select>
             </div>
+            <input type="search" id="userSearch" aria-label="Search registrations" placeholder="Search registrations" />
             <div class="user-list" id="userList"></div>
           </section>
 
