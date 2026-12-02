@@ -416,7 +416,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
-  <script src="maslog-db.js?v=8"></script>
+  <script src="maslog-db.js?v=12"></script>
 
   <script>
     const AVATAR_COLORS = ["#27ae60", "#9b59b6", "#3498db", "#e67e22", "#1abc9c", "#2980b9", "#8e44ad", "#16a085"];
@@ -455,9 +455,16 @@
       });
     });
 
+    const staffIdentityFields = {
+      firstName: document.getElementById("staffFirstName"),
+      middleName: document.getElementById("staffMiddleName"),
+      lastName: document.getElementById("staffLastName"),
+      email: document.getElementById("staffEmail"),
+    };
+
     function updatePasswordMatch() {
-      staffPassword.value = staffPassword.value.slice(0, 6);
-      staffConfirm.value = staffConfirm.value.slice(0, 6);
+      const identity = Object.fromEntries(Object.entries(staffIdentityFields).map(([name, field]) => [name, field.value]));
+      staffPassword.setCustomValidity(MaslogDB.staffPasswordError(staffPassword.value, !editingId, identity));
       staffConfirm.required = !editingId || Boolean(staffPassword.value);
       const mismatch = Boolean(staffConfirm.value) && staffPassword.value !== staffConfirm.value;
       staffConfirmField.classList.toggle("mismatch", mismatch);
@@ -466,6 +473,7 @@
 
     staffPassword.addEventListener("input", updatePasswordMatch);
     staffConfirm.addEventListener("input", updatePasswordMatch);
+    Object.values(staffIdentityFields).forEach((field) => field.addEventListener("input", updatePasswordMatch));
 
     function initials(name) {
       return (name || "?").split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -558,10 +566,8 @@
         toggle.querySelector(".eye-slash").removeAttribute("hidden");
         toggle.setAttribute("aria-label", toggle.dataset.passwordTarget === "staffPassword" ? "Show password" : "Show confirm password");
       });
-      staffConfirmField.classList.remove("mismatch");
-      staffConfirm.setCustomValidity("");
       document.getElementById("staffPassword").required = !editingId;
-      document.getElementById("staffConfirm").required = !editingId;
+      updatePasswordMatch();
       document.getElementById("staffModal").classList.add("open");
     }
 
@@ -639,8 +645,9 @@
         showToast("Contact number must contain exactly 11 digits");
         return;
       }
-      if ((!editingId || password) && password.length !== 8) {
-        showToast("Password must be exactly 8 characters");
+      const passwordError = MaslogDB.staffPasswordError(password, !editingId, { firstName, middleName, lastName, email });
+      if (passwordError) {
+        showToast(passwordError);
         return;
       }
       if (password !== confirm) {

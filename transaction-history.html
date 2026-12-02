@@ -138,14 +138,8 @@
             </table>
           </div>
           <div class="pagination">
-            <p class="info">Showing 6 of 184 transactions</p>
-            <div class="pages">
-              <button type="button" aria-label="Previous page">&lsaquo;</button>
-              <button type="button" class="active">1</button>
-              <button type="button">2</button>
-              <button type="button">3</button>
-              <button type="button" aria-label="Next page">&rsaquo;</button>
-            </div>
+            <p class="info" id="txPageInfo" role="status"></p>
+            <nav class="pages" id="txPages" aria-label="Transaction pages"></nav>
           </div>
         </section>
       </div>
@@ -184,6 +178,7 @@
     #exportPreview p { margin: 1rem 0; line-height: 1.5; }
     .export-preview-actions { display: flex; justify-content: flex-end; margin-top: 1rem; }
     #exportPreview tfoot, .table-wrap tfoot { background: #e8f8ef; font-weight: 700; }
+    .pagination .pages button:disabled { opacity: .45; cursor: default; }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
@@ -197,7 +192,10 @@
     const session = MaslogConfig.getSession();
     const isStaffSession = false;
     let adminTransactions = [];
-    let visibleTransactions = [];
+    const txPageInfo = document.getElementById("txPageInfo");
+    const txPages = document.getElementById("txPages");
+    const transactionsPerPage = 6;
+    let transactionPage = 1;
 
     function money(n) {
       return MaslogDB.formatMoney ? MaslogDB.formatMoney(n) : "PHP " + Number(n || 0).toLocaleString("en-PH");
@@ -285,16 +283,22 @@
 
     function renderTransactions() {
       const filtered = getFilteredTransactions();
-      visibleTransactions = filtered;
       updateTxStats(filtered);
+      const pageCount = Math.ceil(filtered.length / transactionsPerPage);
+      transactionPage = Math.min(transactionPage, Math.max(1, pageCount));
+      const start = (transactionPage - 1) * transactionsPerPage;
+      const end = Math.min(start + transactionsPerPage, filtered.length);
+      txPageInfo.textContent = filtered.length
+        ? `Showing ${start + 1}–${end} of ${filtered.length} transactions`
+        : "Showing 0 transactions";
+      renderTransactionPages(pageCount);
 
       if (!filtered.length) {
         txBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6b7280;padding:1.2rem;">No online or walk-in history found in the database</td></tr>';
-        document.querySelector(".pagination .info").textContent = "Showing 0 transactions";
         return;
       }
 
-      txBody.innerHTML = filtered.map((t) => `
+      txBody.innerHTML = filtered.slice(start, end).map((t) => `
         <tr data-date="${dateKey(t.date)}">
           <td>${dateTimeLabel(t.date)}</td>
           <td><span class="link-id" title="${t.code || ""}" aria-label="Receipt ID ${t.code || ""}">${shortReceiptId(t.code)}</span></td>
@@ -304,7 +308,23 @@
           <td><span class="tag ${tagClass(t.source, t.status)}">${t.status || ""}</span></td>
         </tr>
       `).join("");
-      document.querySelector(".pagination .info").textContent = `Showing ${filtered.length} transaction${filtered.length !== 1 ? "s" : ""}`;
+    }
+
+    function renderTransactionPages(pageCount) {
+      if (pageCount <= 1) {
+        txPages.innerHTML = "";
+        return;
+      }
+      const firstPage = Math.max(1, Math.min(transactionPage - 1, pageCount - 2));
+      const numberedButtons = [];
+      for (let page = firstPage; page <= Math.min(firstPage + 2, pageCount); page++) {
+        const current = page === transactionPage ? ' class="active" aria-current="page"' : "";
+        numberedButtons.push(`<button type="button" data-page="${page}" aria-controls="txHistoryBody"${current}>${page}</button>`);
+      }
+      txPages.innerHTML = `
+        <button type="button" data-page="${transactionPage - 1}" aria-label="Previous page" aria-controls="txHistoryBody" ${transactionPage === 1 ? "disabled" : ""}>&lsaquo;</button>
+        ${numberedButtons.join("")}
+        <button type="button" data-page="${transactionPage + 1}" aria-label="Next page" aria-controls="txHistoryBody" ${transactionPage === pageCount ? "disabled" : ""}>&rsaquo;</button>`;
     }
 
     function excelCell(value) {
@@ -360,21 +380,33 @@
       URL.revokeObjectURL(url);
     }
 
+    function applyTransactionFilters() {
+      transactionPage = 1;
+      renderTransactions();
+    }
+
+    txPages.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-page]");
+      if (!button || button.disabled) return;
+      transactionPage = Number(button.dataset.page);
+      renderTransactions();
+      if (event.detail === 0) txPages.querySelector('[aria-current="page"]')?.focus();
+    });
     txQuery.addEventListener("input", () => {
       if (headerSearch) headerSearch.value = txQuery.value;
-      renderTransactions();
+      applyTransactionFilters();
     });
     headerSearch?.addEventListener("input", () => {
       txQuery.value = headerSearch.value;
-      renderTransactions();
+      applyTransactionFilters();
     });
-    txType.addEventListener("change", renderTransactions);
-    txStatus.addEventListener("change", renderTransactions);
+    txType.addEventListener("change", applyTransactionFilters);
+    txStatus.addEventListener("change", applyTransactionFilters);
     document.querySelector("form.filters").addEventListener("submit", event => {
       event.preventDefault();
-      renderTransactions();
+      applyTransactionFilters();
     });
-    document.querySelector("[data-date-range]")?.addEventListener("daterangechange", renderTransactions);
+    document.querySelector("[data-date-range]")?.addEventListener("daterangechange", applyTransactionFilters);
     document.getElementById("exportExcel").addEventListener("click", showExportPreview);
     document.getElementById("closeExportPreview").addEventListener("click", () => exportPreview.close());
     document.getElementById("confirmExport").addEventListener("click", exportVisibleTransactions);

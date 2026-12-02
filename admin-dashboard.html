@@ -773,7 +773,8 @@
       .search-group input { width: 110px; }
     }
   </style>
-  <link rel="stylesheet" href="admin-extra.css?v=7" />
+  <link rel="stylesheet" href="admin-extra.css?v=8" />
+  <script src="table-pagination.js" defer></script>
   <link rel="stylesheet" href="date-range.css?v=2" />
   <script>try{const s=JSON.parse(localStorage.getItem("maslog_session_v2")||"null");localStorage.setItem("portal",s?.role==="staff"?"staff":"admin");}catch{localStorage.setItem("portal","admin");}</script>
   <script src="portal-nav.js?v=8" defer></script>
@@ -1015,7 +1016,7 @@
                   <th>Status</th>
                 </tr>
               </thead>
-              <tbody id="txBody"></tbody>
+              <tbody id="txBody" data-paginate-rows></tbody>
             </table>
           </div>
         </section>
@@ -1260,12 +1261,11 @@
     function renderDashboardRows(list, emptyText = "No online or walk-in history found in the database") {
       updateDashboardMetrics(list);
       updateRevenueChart(list);
-      const rows = list.slice(0, 8);
-      if (!rows.length) {
+      if (!list.length) {
         txBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#6b7280;padding:1.2rem;">${emptyText}</td></tr>`;
         return;
       }
-      txBody.innerHTML = rows.map((t) => `
+      txBody.innerHTML = list.map((t) => `
         <tr data-date="${dateKey(t.date)}">
           <td>${dashDate(t.date)}</td>
           <td class="id-cell">${t.code || ""}</td>

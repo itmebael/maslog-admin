@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const ctx = { MaslogConfig: { getSession() { return {role:'admin', userId:1}; }, getClient() { throw new Error('validated: database reached'); } } };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('maslog-db.js', 'utf8'), ctx);
-const valid = { firstName: 'José', middleName: 'Santos', lastName: 'Dela Cruz', phone: '09123456789', email: 'staff@example.com', password: 'abc12345' };
+const valid = { firstName: 'José', middleName: 'Santos', lastName: 'Dela Cruz', phone: '09123456789', email: 'staff@example.com', password: 'Q7#mP2x!' };
 
 (async () => {
   for (const editingId of [null, 7]) {
@@ -18,8 +18,11 @@ const valid = { firstName: 'José', middleName: 'Santos', lastName: 'Dela Cruz',
     for (const phone of ['0912345678', '091234567890', '0912345678a', '']) {
       await assert.rejects(() => ctx.MaslogDB.saveStaffAccount({ ...valid, phone }, editingId), /exactly 11/);
     }
-    for (const password of ['abc1234', 'abc123456']) {
+    for (const password of ['Q7#mP2x', 'Q7#mP2x!Z']) {
       await assert.rejects(() => ctx.MaslogDB.saveStaffAccount({ ...valid, password }, editingId), /exactly 8/);
+    }
+    for (const password of ['12345678', 'password', 'abc123', 'Password', 'ABC123', 'Juan@1234', 'Ana@4321', 'Ana@1111', 'Admin!29']) {
+      await assert.rejects(() => ctx.MaslogDB.saveStaffAccount({ ...valid, password }, editingId), /too common/);
     }
     await assert.rejects(() => ctx.MaslogDB.saveStaffAccount(valid, editingId), /validated: database reached/);
   }

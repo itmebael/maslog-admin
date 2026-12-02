@@ -104,8 +104,11 @@
     dialog.querySelector('[data-dismiss]').onclick = () => dialog.close();
     const passwordInput = dialog.querySelector('[name="password"]');
     const confirmInput = dialog.querySelector('[name="confirmPassword"]');
+    const identityFields = Array.from(dialog.querySelectorAll('[name="firstName"], [name="middleName"], [name="lastName"], [name="email"]'));
     const matchMessage = dialog.querySelector('#passwordMatchMessage');
     function validatePasswords() {
+      const identity = Object.fromEntries(identityFields.map(field => [field.name, field.value]));
+      passwordInput.setCustomValidity(MaslogDB.staffPasswordError(passwordInput.value, false, identity));
       const mismatch = confirmInput.value.length > 0 && passwordInput.value !== confirmInput.value;
       confirmInput.classList.toggle('password-mismatch', mismatch);
       confirmInput.setAttribute('aria-invalid', String(mismatch));
@@ -114,6 +117,7 @@
     }
     passwordInput.addEventListener('input', validatePasswords);
     confirmInput.addEventListener('input', validatePasswords);
+    identityFields.forEach(field => field.addEventListener('input', validatePasswords));
     for (const input of [passwordInput, confirmInput]) {
       const wrapper = document.createElement('div');
       wrapper.className = 'account-password-field';
@@ -170,7 +174,8 @@
       }
       try {
         if (!event.target.reportValidity()) return;
-        if (payload.password.length !== 8) throw new Error('Password must be exactly 8 characters.');
+        const passwordError = MaslogDB.staffPasswordError(payload.password, true, payload);
+        if (passwordError) throw new Error(passwordError);
         if (!/^[0-9]{11}$/.test(payload.phone)) throw new Error('Phone must contain exactly 11 digits.');
         if (payload.password !== payload.confirmPassword) throw new Error('Passwords do not match.');
         if (MaslogConfig.getSession()?.role !== 'admin') throw new Error('Sign in as an administrator to create accounts.');

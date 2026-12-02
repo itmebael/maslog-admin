@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css?v=7" />
-  <link rel="stylesheet" href="admin-extra.css?v=7" />
+  <link rel="stylesheet" href="admin-extra.css?v=8" />
+  <script src="table-pagination.js" defer></script>
   <link rel="stylesheet" href="date-range.css?v=2" />
   <script src="date-range.js?v=8" defer></script>
   <style>
@@ -702,7 +703,7 @@
                     <th>Amount</th>
                   </tr>
                 </thead>
-                <tbody id="walkinHistoryBody"></tbody>
+                <tbody id="walkinHistoryBody" data-paginate-rows></tbody>
               </table>
             </div>
           </section>

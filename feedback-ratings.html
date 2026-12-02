@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css?v=7" />
-  <link rel="stylesheet" href="admin-extra.css?v=7" />
+  <link rel="stylesheet" href="admin-extra.css?v=8" />
+  <script src="table-pagination.js" defer></script>
   <style>
     .feedback-page { display: flex; flex-direction: column; gap: 1.25rem; }
     .feedback-table { overflow-x: auto; }
@@ -50,7 +51,7 @@
           <article class="stat-card colored teal"><p class="label">5-Star Ratings</p><p class="value" id="feedbackFiveStar">0</p></article>
           <article class="stat-card colored orange"><p class="label">1-Star Ratings</p><p class="value" id="feedbackOneStar">0</p></article>
         </section>
-        <section class="card feedback-table"><table><thead><tr><th scope="col">No.</th><th scope="col">Property / Service</th><th scope="col">Rating</th><th scope="col">Comment</th><th scope="col">Submitted Date</th></tr></thead><tbody id="feedbackBody"><tr><td colspan="5" class="feedback-message">Loading feedback...</td></tr></tbody></table></section>
+        <section class="card feedback-table"><table><thead><tr><th scope="col">No.</th><th scope="col">Property / Service</th><th scope="col">Rating</th><th scope="col">Comment</th><th scope="col">Submitted Date</th></tr></thead><tbody id="feedbackBody" data-paginate-rows><tr><td colspan="5" class="feedback-message">Loading feedback...</td></tr></tbody></table></section>
       </div>
     </main>
   </div>
