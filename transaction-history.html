@@ -182,7 +182,7 @@
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
-  <script src="maslog-db.js?v=8"></script>
+  <script src="maslog-db.js?v=9"></script>
   <script>
     const txBody = document.getElementById("txHistoryBody");
     const txQuery = document.getElementById("txQuery");
@@ -260,7 +260,7 @@
       document.getElementById("statAllTx").textContent = list.length;
       document.getElementById("statOnlineTx").textContent = list.filter((t) => t.source === "Online Booking").length;
       document.getElementById("statWalkInTx").textContent = list.filter((t) => t.source === "Walk-in").length;
-      document.getElementById("statTotalTx").textContent = money(list.filter(MaslogDB.isRevenueTransaction).reduce((sum, t) => sum + Number(t.total || 0), 0));
+      document.getElementById("statTotalTx").textContent = money(list.reduce((sum, t) => sum + MaslogDB.revenueAmount(t), 0));
       document.getElementById("historyTotalEarnings").textContent = money(totalEarnings(list));
     }
 
@@ -338,7 +338,7 @@
     const exportPreview = document.getElementById("exportPreview");
 
     function totalEarnings(rows) {
-      return rows.filter(MaslogDB.isRevenueTransaction).reduce((sum, t) => sum + Number(t.total || 0), 0);
+      return rows.reduce((sum, t) => sum + MaslogDB.revenueAmount(t), 0);
     }
 
     function showExportPreview() {

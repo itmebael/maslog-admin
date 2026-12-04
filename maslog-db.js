@@ -1384,6 +1384,13 @@
       const user = usersById[String(b.client_user_id)] || {};
       const checkIn = (b.qr_verifications || []).filter((q) => q.scan_result === "valid")
         .sort((a, b) => String(a.verified_at).localeCompare(String(b.verified_at)))[0];
+      const paymentStatus = b.payment_status || "pending";
+      const bookingStatus = b.booking_status || "pending";
+      const total = Number(b.total_amount || 0);
+      const savedAmountPaid = b.amount_paid == null ? null : Number(b.amount_paid);
+      const amountPaid = savedAmountPaid != null && savedAmountPaid > 0 ? savedAmountPaid
+        : paymentStatus === "paid" || bookingStatus === "completed" ? total
+        : ["unpaid", "pending"].includes(paymentStatus) ? 0 : null;
       return {
         checkedInAt: checkIn?.verified_at || null,
         checkedInBy: checkIn?.verified_by || null,
@@ -1399,10 +1406,11 @@
         children: Number(b.children || 0),
         seniors: Number(b.seniors || 0),
         guests: Number(b.adults || 0) + Number(b.children || 0) + Number(b.seniors || 0),
-        status: b.booking_status || "pending",
-        paymentStatus: b.payment_status || "pending",
+        status: bookingStatus,
+        paymentStatus,
+        amountPaid,
         payment: b.payment_method || "cash",
-        total: Number(b.total_amount || 0),
+        total,
         reviewedBy: b.reviewed_by,
         reviewedAt: b.reviewed_at,
         approvedBy: usersById[String(b.reviewed_by)]?.full_name || "",
@@ -1754,6 +1762,8 @@
             : ["confirmed", "completed", "approved"].includes(String(b.status).toLowerCase())
               ? (b.checkedInAt ? "completed" : b.status)
               : "awaiting_check_in",
+          paymentStatus: b.paymentStatus,
+          amountPaid: b.amountPaid,
           total,
           entranceTotal: Math.min(entranceTotal, total),
           propertyTotal: Math.max(total - entranceTotal, 0),
@@ -1776,6 +1786,20 @@
         visitorCount: w.visitorCount || 0,
       })),
     ].sort((a, b) => new Date(b.date) - new Date(a.date));
+  };
+
+  db.revenueAmount = (row) => {
+    const source = String(row.source || "").toLowerCase();
+    const status = String(row.status || "").toLowerCase();
+    if (["cancelled", "rejected", "no_show", "refunded"].includes(status)) return 0;
+    if (source === "online booking") {
+      const paymentStatus = String(row.paymentStatus || "").toLowerCase();
+      if (status === "completed") return Number(row.amountPaid || row.total || 0);
+      if (paymentStatus === "paid") return Number(row.amountPaid ?? row.total ?? 0);
+      if (paymentStatus === "partial") return Number(row.amountPaid || 0);
+      return 0;
+    }
+    return status === "completed" ? Number(row.total || 0) : 0;
   };
 
   db.isRevenueTransaction = (row) => ["paid", "confirmed", "approved", "completed"].includes(String(row.status).toLowerCase());
