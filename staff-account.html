@@ -317,6 +317,7 @@
                 <option value="week">This Week</option>
                 <option value="month">This Month</option>
                 <option value="year">This Year</option>
+                <option value="all">All Time</option>
                 <option value="custom">Custom</option>
               </select>
             </label>
@@ -414,7 +415,7 @@
 
   <div class="toast-staff" id="staffToast" role="status"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="vendor/supabase-2.120.0.js"></script>
   <script src="supabase-config.js?v=2"></script>
   <script src="maslog-db.js?v=12"></script>
 
@@ -718,6 +719,7 @@
 
     function performanceRange() {
       const period = document.getElementById("performancePeriod").value;
+      if (period === "all") return { from: null, to: null };
       const now = new Date();
       let from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       let to = new Date(from);
@@ -746,7 +748,7 @@
       const range = performanceRange();
       const rows = performanceTransactions.filter((transaction) => {
         const date = new Date(transaction.date);
-        return String(transaction.cashierUserId) === staffId && range && date >= range.from && date <= range.to;
+        return String(transaction.cashierUserId) === staffId && range && (!range.from || (date >= range.from && date <= range.to));
       });
       document.getElementById("performanceCount").textContent = rows.length;
       document.getElementById("performanceVisitors").textContent = rows.reduce((sum, row) => sum + Number(row.visitorCount || 0), 0);

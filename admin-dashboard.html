@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="vendor/chart-4.4.1.umd.js"></script>
   <style>
     [hidden] { display: none !important; }
     :root {
@@ -872,6 +872,7 @@
                 <option value="day">Day</option>
                 <option value="week">Week</option>
                 <option value="month">Month</option>
+                <option value="all">All Time</option>
                 <option value="custom">Custom</option>
               </select>
               <div class="date-range-custom">
@@ -935,8 +936,8 @@
           </article>
         </section>
 
-        <section class="charts" id="dashboardCharts" aria-label="Analytics" hidden>
-          <article class="card" id="revenueChartCard" hidden>
+        <section class="charts" aria-label="Analytics">
+          <article class="card" id="revenueChartCard">
             <div class="card-head">
               <div>
                 <h3>Revenue Trends</h3>
@@ -961,29 +962,29 @@
             <div class="card-head">
               <div>
                 <h3>Cottage Occupancy</h3>
-                <p>Current booking status.</p>
+                <p id="occupancyStatus" role="status">Loading today's cottage occupancy…</p>
               </div>
             </div>
             <div class="occupancy-wrap">
               <div class="donut-box">
                 <canvas id="occupancyChart"></canvas>
                 <div class="donut-center">
-                  <strong>80%</strong>
-                  <span>Booked</span>
+                  <strong id="occupancyRate">—</strong>
+                  <span>Booked online</span>
                 </div>
               </div>
               <ul class="occ-legend">
                 <li>
-                  <span class="left"><i class="swatch a"></i> Large Family</span>
-                  <span class="pct">45%</span>
+                  <span class="left"><i class="swatch a"></i> Booked online</span>
+                  <span class="pct" id="occupancyBooked">—</span>
                 </li>
                 <li>
-                  <span class="left"><i class="swatch b"></i> Standard</span>
-                  <span class="pct">35%</span>
+                  <span class="left"><i class="swatch b"></i> Available</span>
+                  <span class="pct" id="occupancyAvailable">—</span>
                 </li>
                 <li>
-                  <span class="left"><i class="swatch c"></i> Available</span>
-                  <span class="pct">20%</span>
+                  <span class="left"><i class="swatch c"></i> Unavailable</span>
+                  <span class="pct" id="occupancyUnavailable">—</span>
                 </li>
               </ul>
             </div>
@@ -1024,9 +1025,9 @@
     </main>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="vendor/supabase-2.120.0.js"></script>
   <script src="supabase-config.js?v=2"></script>
-  <script src="maslog-db.js?v=8"></script>
+  <script src="maslog-db.js?v=9"></script>
   <script>
     const weeklyLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
     const weeklyRevenue = [0, 0, 0, 0, 0, 0, 0];
@@ -1116,12 +1117,12 @@
       });
     });
 
-    new Chart(document.getElementById("occupancyChart"), {
+    const occupancyChart = new Chart(document.getElementById("occupancyChart"), {
       type: "doughnut",
       data: {
-        labels: ["Large Family", "Standard", "Available"],
+        labels: ["Booked online", "Available", "Unavailable"],
         datasets: [{
-          data: [45, 35, 20],
+          data: [0, 0, 0],
           backgroundColor: ["#27ae60", "#2ecc71", "#d5dce3"],
           borderWidth: 0,
           hoverOffset: 4,
@@ -1135,10 +1136,37 @@
       },
     });
 
+    async function refreshOccupancy() {
+      const status = document.getElementById("occupancyStatus");
+      let values = [0, 0, 0];
+      let total = 0;
+      try {
+        const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila" }).format(new Date());
+        const counts = await MaslogDB.getTodayPropertyBookings(today);
+        values = [counts.booked, counts.available, counts.unavailable];
+        total = values.reduce((sum, count) => sum + count, 0);
+        status.textContent = total ? "Today's cottage occupancy" : "No cottages listed";
+        ["occupancyBooked", "occupancyAvailable", "occupancyUnavailable"].forEach((id, index) => {
+          document.getElementById(id).textContent = values[index];
+        });
+      } catch (error) {
+        console.error("Failed to load cottage occupancy", error);
+        status.textContent = "Could not load cottage occupancy";
+        ["occupancyBooked", "occupancyAvailable", "occupancyUnavailable"].forEach((id) => {
+          document.getElementById(id).textContent = "—";
+        });
+      }
+      document.getElementById("occupancyRate").textContent = total ? `${Math.round(values[0] / total * 100)}%` : "—";
+      occupancyChart.data.datasets[0].data = values;
+      occupancyChart.update();
+    }
+
     const txSearch = document.getElementById("txSearch");
     const headerSearch = document.querySelector(".hero .search-group input[type='search']");
     const txBody = document.getElementById("txBody");
-    let dashboardTransactions = [];
+    let dashboardTransactions = null;
+    let dashboardLoading = false;
+    let dashboardLoadFailed = false;
 
     function dashMoney(n) {
       return MaslogDB.formatMoney ? MaslogDB.formatMoney(n) : "PHP " + Number(n || 0).toLocaleString("en-PH");
@@ -1197,7 +1225,7 @@
 
     function filteredDashboardTransactions() {
       const q = String(txSearch.value || headerSearch?.value || "").toLowerCase().trim();
-      return dashboardTransactions.filter((t) => {
+      return (dashboardTransactions || []).filter((t) => {
         const text = [t.code, t.customer, t.source, t.type, t.status].join(" ").toLowerCase();
         return (!q || text.includes(q)) && isInActiveRange(t);
       });
@@ -1206,7 +1234,6 @@
     function updateDashboardMetrics(list) {
       const totalAmount = list.filter(MaslogDB.isRevenueTransaction).reduce((sum, t) => sum + Number(t.total || 0), 0);
       document.getElementById("dashTotalAmount").textContent = dashMoney(totalAmount);
-      document.getElementById("dashboardCharts").hidden = totalAmount === 0;
       document.getElementById("dashOnlineCount").textContent = list.filter((t) => t.source === "Online Booking").length;
       const walkInCount = list.filter((t) => t.source === "Walk-in").length;
       const walkInShare = list.length ? (walkInCount / list.length) * 100 : 0;
@@ -1252,13 +1279,17 @@
       revenueChart.data.datasets[0].data = revenue;
       revenueChart.data.datasets[1].data = entrance;
       revenueChart.data.datasets[2].data = cottages;
-      const hasRevenue = [revenue, entrance, cottages].some((values) => values.some((value) => value !== 0));
-      document.getElementById("revenueChartCard").hidden = !hasRevenue;
-      if (hasRevenue) revenueChart.resize();
       revenueChart.update();
     }
 
     function renderDashboardRows(list, emptyText = "No online or walk-in history found in the database") {
+      if (!dashboardTransactions) {
+        const status = dashboardLoadFailed
+          ? 'Could not load transaction history. <button type="button" data-retry-history>Retry</button>'
+          : 'Loading transaction history…';
+        txBody.innerHTML = `<tr><td colspan="6" role="status" style="text-align:center;padding:1.2rem;">${status}</td></tr>`;
+        return;
+      }
       updateDashboardMetrics(list);
       updateRevenueChart(list);
       if (!list.length) {
@@ -1286,24 +1317,28 @@
     }
 
     async function initDashboardMonitor() {
+      if (dashboardLoading) return;
+      dashboardLoading = true;
+      dashboardLoadFailed = false;
+      if (!dashboardTransactions) renderDashboardRows([]);
       try {
-        const [bookings, walkIns, transactions] = await Promise.all([
-          MaslogDB.listAdminBookings(),
-          MaslogDB.listAdminWalkIns(),
-          MaslogDB.listAdminTransactions(),
-        ]);
-        dashboardTransactions = transactions;
+        dashboardTransactions = await MaslogDB.listAdminTransactions();
         renderDashboardRows(filteredDashboardTransactions(), "No transactions found for selected date range");
       } catch (err) {
-        txBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#b42318;padding:1.2rem;">${err.message || "Failed to load dashboard history"}</td></tr>`;
+        console.error("Failed to load dashboard history", err);
+        dashboardLoadFailed = true;
+        if (!dashboardTransactions) renderDashboardRows([]);
+      } finally {
+        dashboardLoading = false;
       }
     }
-    initDashboardMonitor();
-
-    MaslogDB.watchTransactions(async () => {
-      dashboardTransactions = await MaslogDB.listAdminTransactions();
-      renderDashboardRows(filteredDashboardTransactions(), "No transactions found for selected date range");
+    txBody.addEventListener("click", (event) => {
+      if (event.target.closest("[data-retry-history]")) initDashboardMonitor();
     });
+    initDashboardMonitor();
+    refreshOccupancy();
+
+    MaslogDB.watchTransactions(() => Promise.all([initDashboardMonitor(), refreshOccupancy()]));
 
     txSearch.addEventListener("input", () => {
       if (headerSearch) headerSearch.value = txSearch.value;

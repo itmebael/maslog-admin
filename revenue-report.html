@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="admin.css?v=7" />
   <link rel="stylesheet" href="admin-extra.css?v=8" />
   <script src="table-pagination.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="vendor/chart-4.4.1.umd.js"></script>
   <script>try{const s=JSON.parse(localStorage.getItem("maslog_session_v2")||"null");localStorage.setItem("portal",s?.role==="staff"?"staff":"admin");}catch{localStorage.setItem("portal","admin");}</script>
   <script src="portal-nav.js?v=8" defer></script>
   <script src="admin-logout.js?v=6" defer></script>
@@ -127,7 +127,7 @@
       </div>
     </main>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="vendor/supabase-2.120.0.js"></script>
   <script src="supabase-config.js?v=2"></script>
   <script src="maslog-db.js?v=8"></script>
   <script>
@@ -329,3 +329,4 @@
   </script>
 </body>
 </html>
+

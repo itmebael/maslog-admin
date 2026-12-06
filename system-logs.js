@@ -1,7 +1,6 @@
 (function () {
   const rows = document.getElementById("logRows");
   const status = document.getElementById("logStatus");
-  const more = document.getElementById("moreLogs");
   const refresh = document.getElementById("refreshLogs");
   const search = document.getElementById("logSearch");
   const date = document.getElementById("logDate");
@@ -57,29 +56,26 @@
       rows.appendChild(tr);
     }
   }
-  async function load(reset) {
+  async function load() {
     if (busy || window.MaslogConfig?.getSession()?.role !== "admin") return;
     busy = true;
-    refresh.disabled = more.disabled = true;
+    refresh.disabled = true;
     status.hidden = false;
     status.textContent = "Loading logs...";
     try {
-      const batch = await MaslogDB.fetchSystemLogs(reset ? 0 : logs.length);
-      logs = reset ? batch : logs.concat(batch);
-      more.hidden = batch.length < 100;
+      logs = await MaslogDB.fetchSystemLogs();
       render();
     } catch (error) {
       status.textContent = `Could not load system logs: ${error.message || "Please try again."}`;
     } finally {
       busy = false;
-      refresh.disabled = more.disabled = false;
+      refresh.disabled = false;
     }
   }
   search.addEventListener("input", render);
   date.addEventListener("change", render);
-  refresh.addEventListener("click", () => load(true));
-  more.addEventListener("click", () => load(false));
-  load(true);
+  refresh.addEventListener("click", load);
+  load();
 })();
 
 

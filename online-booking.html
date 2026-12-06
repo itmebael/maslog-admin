@@ -232,6 +232,7 @@
                 <option value="day">Day</option>
                 <option value="week">Week</option>
                 <option value="month">Month</option>
+                <option value="all">All Time</option>
                 <option value="custom">Custom</option>
               </select>
               <div class="date-range-custom">
@@ -312,7 +313,7 @@
       </div>
     </article>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="vendor/supabase-2.120.0.js"></script>
   <script src="supabase-config.js?v=2"></script>
   <script src="maslog-db.js?v=8"></script>
   <script src="rejection-dialog.js?v=1"></script>
@@ -630,7 +631,6 @@
           const range = document.querySelector("[data-date-range]");
           const preset = range?.querySelector("[data-preset-select]");
           if (preset) {
-            if (!preset.querySelector('option[value="all"]')) preset.add(new Option("All time", "all"));
             preset.value = "all";
             preset.dispatchEvent(new Event("change", { bubbles: true }));
           }

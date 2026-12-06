@@ -1210,6 +1210,26 @@
     return (await db.listResourceAvailability(bookingDate)).filter((row) => row.key.startsWith("property:")).map((row) => row.key.slice(9));
   };
 
+  db.getTodayPropertyBookings = async function (day) {
+    const [properties, bookings, reservations] = await Promise.all([
+      sb().from("staff_properties").select("id, is_available"),
+      sb().from("bookings").select("property_id").eq("booking_date", day)
+        .eq("property_released", false).in("booking_status", ["confirmed", "completed"]),
+      db.listResourceAvailability(day),
+    ]);
+    if (properties.error) throw properties.error;
+    if (bookings.error) throw bookings.error;
+    const bookedIds = new Set((bookings.data || []).map((row) => String(row.property_id)));
+    const reservedKeys = new Set(reservations.map((row) => row.key));
+    const counts = { booked: 0, available: 0, unavailable: 0 };
+    for (const property of properties.data || []) {
+      if (bookedIds.has(String(property.id))) counts.booked++;
+      else if (property.is_available && !reservedKeys.has(`property:${property.id}`)) counts.available++;
+      else counts.unavailable++;
+    }
+    return counts;
+  };
+
   db.getVisitorCapacity = async function (date) {
     const { data, error } = await sb().rpc("get_visitor_capacity", { p_date: date });
     if (error) throw new Error("Visitor availability could not be checked. Please try again or contact staff.");
