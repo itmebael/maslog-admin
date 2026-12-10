@@ -1214,7 +1214,7 @@
     const [properties, bookings, reservations] = await Promise.all([
       sb().from("staff_properties").select("id, is_available"),
       sb().from("bookings").select("property_id").eq("booking_date", day)
-        .eq("property_released", false).in("booking_status", ["confirmed", "completed"]),
+        .not("property_id", "is", null).in("booking_status", ["confirmed", "completed"]),
       db.listResourceAvailability(day),
     ]);
     if (properties.error) throw properties.error;
@@ -1719,18 +1719,30 @@
     return (await db.listStaffQrVerifications()).filter((row) => row.date >= start && row.date < end);
   };
 
-  db.getTodayPropertyBookings = async function (day) {
-    const [{ data: properties, error: propertyError }, { data: bookings, error: bookingError }] = await Promise.all([
-      sb().from("staff_properties").select("id, is_available"),
-      sb().from("bookings").select("property_id").eq("booking_date", day).in("booking_status", ["confirmed", "completed"]),
-    ]);
+  db.getPropertyBookingsForRange = async function ({ from, to }) {
+    const { data: properties, error: propertyError } = await sb()
+      .from("staff_properties").select("id, is_available");
     if (propertyError) throw propertyError;
-    if (bookingError) throw bookingError;
-    const bookedIds = new Set((bookings || []).map((row) => String(row.property_id)));
+
+    const bookedIds = new Set();
+    const pageSize = 500;
+    for (let offset = 0; ; offset += pageSize) {
+      let query = sb().from("bookings").select("property_id")
+        .not("property_id", "is", null).in("booking_status", ["confirmed", "completed"]);
+      if (from) query = query.gte("booking_date", from);
+      if (to) query = query.lte("booking_date", to);
+      const { data, error } = await query.order("id").range(offset, offset + pageSize - 1);
+      if (error) throw error;
+      for (const row of data || []) bookedIds.add(String(row.property_id));
+      if (!data || data.length < pageSize) break;
+    }
+
     const counts = { booked: 0, available: 0, unavailable: 0 };
-    (properties || []).forEach((row) => {
-      counts[bookedIds.has(String(row.id)) ? "booked" : row.is_available ? "available" : "unavailable"]++;
-    });
+    for (const property of properties || []) {
+      if (bookedIds.has(String(property.id))) counts.booked++;
+      else if (property.is_available) counts.available++;
+      else counts.unavailable++;
+    }
     return counts;
   };
 
