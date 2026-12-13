@@ -766,6 +766,93 @@
   </style>
   <link rel="stylesheet" href="admin-responsive.css?v=4" />
   <script src="input-capitalization.js?v=2" defer></script>
+
+  <style>
+    @media (max-width: 900px) {
+      body .shell .main > .hero {
+        padding-top: calc(.85rem + env(safe-area-inset-top, 0px));
+        padding-bottom: 1.25rem;
+      }
+      body .shell .hero > .top-actions {
+        grid-row: 1;
+        min-height: 44px;
+        width: calc(100% - 56px);
+      }
+      body .shell .hero > .page-title { grid-row: 2; }
+      .charts { grid-template-columns: minmax(0, 1fr); }
+      .card, .chart-wrap, .stats > article { min-width: 0; }
+      .chart-wrap canvas { display: block; max-width: 100%; }
+      .legend-row { flex-wrap: wrap; gap: .65rem 1rem; }
+      .occ-legend li { gap: .75rem; }
+      .occ-legend .pct, .swatch, .dot { flex-shrink: 0; }
+      .date-range-bar .date-range-field, .date-range-custom.open input {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .date-range select, .date-range input, .mini-search input {
+        font-size: 1rem;
+        min-height: 44px;
+      }
+      .toggle button, .table-pagination button { min-height: 44px; min-width: 44px; }
+
+      .table-wrap table, #txBody { display: block; min-width: 0; }
+      .table-wrap thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      #txBody tr:not([hidden]) {
+        display: grid;
+        gap: .5rem;
+        padding: .9rem 0;
+        border-top: 1px solid var(--border);
+      }
+      #txBody td { padding: 0; border: 0; }
+      #txBody td[data-label] {
+        display: grid;
+        grid-template-columns: 34% minmax(0, 1fr);
+        align-items: center;
+        justify-items: end;
+        gap: .5rem;
+        text-align: right;
+        overflow-wrap: anywhere;
+      }
+      #txBody td[data-label]::before {
+        content: attr(data-label);
+        justify-self: start;
+        text-align: left;
+        color: var(--text-muted);
+        font-size: .77rem;
+        font-weight: 500;
+      }
+      #txBody .customer { display: block; }
+      #txBody .av { display: none; }
+      #txBody td:nth-child(5) { font-weight: 650; }
+      .table-pagination { justify-content: center; }
+    }
+
+    @media (max-width: 600px) {
+      .shell .main > .content { gap: .85rem; padding-inline: .8rem; }
+      .card, .date-range-bar { padding: .95rem; }
+      .date-range-custom.open { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .date-range-custom.open input { width: 100%; }
+      .card-head, .tx-head { flex-direction: column; align-items: stretch; gap: .75rem; }
+      .toggle button { flex: 1; font-size: .85rem; }
+      .legend-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .legend-row strong { margin-left: auto; overflow-wrap: anywhere; text-align: right; }
+      .chart-wrap { height: 215px; }
+      .mini-search, .mini-search input { width: 100%; min-width: 0; }
+      .mini-search { padding-block: 0; }
+      .stats .stat .value { font-size: clamp(1.1rem, 4.6vw, 1.55rem); }
+      .stats .stat .meta { font-size: .75rem; }
+    }
+
+    @media (max-width: 359px) {
+      .stats { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
 </head>
 <body>
   <div class="shell">
@@ -1245,9 +1332,9 @@
       }
       txBody.innerHTML = list.map((t) => `
         <tr data-date="${dateKey(t.date)}">
-          <td>${dashDate(t.date)}</td>
-          <td class="id-cell">${t.code || ""}</td>
-          <td>
+          <td data-label="Date">${dashDate(t.date)}</td>
+          <td data-label="Transaction ID" class="id-cell">${t.code || ""}</td>
+          <td data-label="Customer">
             <div class="customer">
               <div class="av">${MaslogDB.initials ? MaslogDB.initials(t.customer) : "MC"}</div>
               <div>
@@ -1256,9 +1343,9 @@
               </div>
             </div>
           </td>
-          <td><span class="tag ${dashTag(t.source, t.status)}">${t.source}</span></td>
-          <td>${dashMoney(t.total)}</td>
-          <td><span class="tag ${dashTag(t.source, t.status)}">${t.status || ""}</span></td>
+          <td data-label="Source"><span class="tag ${dashTag(t.source, t.status)}">${t.source}</span></td>
+          <td data-label="Amount">${dashMoney(t.total)}</td>
+          <td data-label="Status"><span class="tag ${dashTag(t.source, t.status)}">${t.status || ""}</span></td>
         </tr>
       `).join("");
     }
